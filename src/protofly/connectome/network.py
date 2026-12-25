@@ -6,8 +6,10 @@ from brian2 import NeuronGroup, Synapses, mV
 from protofly.neural.lif import (
     DEFAULT_PARAMS,
     EQUATIONS,
+    EQUATIONS_ADAPT,
     THRESHOLD,
     RESET,
+    RESET_ADAPT,
 )
 
 
@@ -20,7 +22,8 @@ NT_SIGN = {
     "OCT": 1,
 }
 
-def build_flywire_network(neuron_ids, neurons_df, connections_df,preserve_synaptic_drive=False,):
+def build_flywire_network(neuron_ids, neurons_df, connections_df,preserve_synaptic_drive=False,
+                          nt_fill_from_connections=False, nt_fill_series=None, adaptation_tau=None,):
     """Build a connectome-constrained Brian2 network."""
 
     # Stable ordering makes runs easier to reproduce.
@@ -76,6 +79,21 @@ def build_flywire_network(neuron_ids, neurons_df, connections_df,preserve_synapt
         .set_index("root_id")["nt_type"]
     )
 
+    if nt_fill_from_connections:
+        # Experiment 32 (diagnostic): neurons without a neuron-level label in neurons.csv get the
+        # label that connections_princeton.csv gives their outgoing rows (one label per neuron there).
+        conn_nt = (
+            connections_df.dropna(subset=["nt_type"])
+            .groupby("pre_root_id")["nt_type"]
+            .first()  # checked 25 Dec 2026: every neuron has a single label across its rows
+        )
+        nt_lookup = nt_lookup.fillna(conn_nt.reindex(nt_lookup.index))
+
+    if nt_fill_series is not None:
+        # Experiment 32 condition C: fill unlabelled neurons from a given root_id -> NT series
+        # (Schlegel et al. top_nt, mapped to ACH/GABA/GLUT/DA/SER/OCT).
+        nt_lookup = nt_lookup.fillna(nt_fill_series.reindex(nt_lookup.index))
+
     circuit["nt_type"] = (
         circuit["pre_root_id"]
         .map(nt_lookup)
@@ -92,14 +110,20 @@ def build_flywire_network(neuron_ids, neurons_df, connections_df,preserve_synapt
     # Create neurons
     # --------------------------------------------------
 
+    if adaptation_tau is None:
+        model, reset, namespace = EQUATIONS, ("v = v_rst" if preserve_synaptic_drive else RESET), DEFAULT_PARAMS
+    else:  # experiment 38: adaptation available, d_a = 0 everywhere until an experiment sets it
+        assert not preserve_synaptic_drive
+        model, reset, namespace = EQUATIONS_ADAPT, RESET_ADAPT, dict(DEFAULT_PARAMS, tau_a=adaptation_tau)
+
     group = NeuronGroup(
         len(neuron_ids),
-        model=EQUATIONS,
+        model=model,
         threshold=THRESHOLD,
-        reset="v = v_rst" if preserve_synaptic_drive else RESET,
+        reset=reset,
         refractory="rfc",
         method="linear",
-        namespace=DEFAULT_PARAMS,
+        namespace=namespace,
     )
 
     group.v = DEFAULT_PARAMS["v_0"]
