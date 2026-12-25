@@ -85,3 +85,53 @@ four DNge054 -> DNg100 connections removed, the whole-brain model steers the bod
 side, and ends nearer to it than without odour. It does not stay at the source: it passes within about 6 mm and
 walks on (nothing in the loop slows or stops the fly at the source). Hand-set elements: the lesion, the
 fixed-total odour input with gain 50, the DNg100 / DNa02 readout, on/off speed. Exploratory, n = 5 per condition.
+
+## Experiment 45 (brain only): sugar stops the walking command and drives feeding
+
+BPN 50 Hz, 1 s, 5 seeds, 20 of Shiu et al.'s 21 sugar GRNs at 100 Hz, odour = all Orco ORNs at 60 Hz. Rule written
+before running: walking stops if DNg100 falls >= 50%; feeding starts if MN9 (L+R) >= 20 spikes/s.
+
+| condition | lesioned brain: DNg100 / MN9 | intact brain: DNg100 / MN9 |
+|---|---|---|
+| BPN | 177.8 / 42.2 | 173.8 / 41.2 |
+| BPN + sugar | 25.8 / 194.4 | 25.8 / 194.4 |
+| BPN + odour | 91.0 / 11.8 | 0.0 / 14.6 |
+| BPN + odour + sugar | 0.0 / 65.8 | 0.0 / 61.2 |
+
+Sugar meets both criteria in both brains (DNg100 -85% without odour, -100% with odour). Note: BPN alone already
+drives MN9 at about 42 spikes/s; sugar raises it 4.6-fold.
+
+## Experiment 46 (written before running): odour source with a food patch
+
+As exp. 43d (lesioned brain, gate control, fixed-total odour input), plus a food patch of radius 3 mm at the source;
+sugar GRNs at 100 Hz while the thorax is on it. 8 s, seeds 1-5, source left (20, 8) and right (20, -8).
+Readouts per run: reached the patch (yes/no), time on the patch, whether the fly stops on it (drive < 0.25 in >= 80%
+of windows on the patch), MN9 on vs off the patch.
+
+## Experiment 46 result (25 Dec 2026)
+
+| run | reached patch (t) | stopped on patch | MN9 per 50 ms on / off | final distance (mm) |
+|---|---|---|---|---:|
+| L s1, s2 | no | - | - / 0.7-0.8 | 16.6, 17.4 |
+| L s3, s4, s5 | yes (1.10, 1.25, 1.15 s) | 99% of windows; stayed 98-100% | 2.4-3.9 / 0.6-0.8 | 3.9, 1.4, 1.4 |
+| R s1, s2 | no | - | - / 0.8 | 16.6, 12.8 |
+| R s3, s4, s5 | yes (1.25, 1.40, 1.55 s) | 98-99%; stayed 100% | 2.9-3.3 / 0.8-0.9 | 2.8, 0.8, 2.3 |
+
+6 of 10 flies reach the patch; every one that reaches it stops, stays and drives MN9 3-5 times above its off-patch
+level, with no rule for stopping other than the brain's own response to sugar. In three of the four misses (L s1,
+R s1, R s2) the body slips about 4 mm sideways at about 0.6 s and sinks to z = 0.45-0.55 mm (normal about 1.0-1.3),
+after which it no longer moves although the brain still commands walking: a body failure, most likely from the gait
+switching on and off between 50 ms windows mid-stride. **Exp. 46b (written before running):** same runs with the
+gate_smooth control (hysteresis, 100 ms turn filter) and body tilt recorded; same readouts.
+
+**Exp. 42c result:** stronger turning, 30 generations from 42b's best: 20.3 mm forward in 1 s, straight heading
+change -0.34 rad, turn +1 / -1 -> 2.10 / 2.09 rad in 1 s (about 120 deg/s each way), upright (up 0.97).
+**Exp. 46c (written before running):** exp. 46b repeated with the exp. 42c gait and turn limit +-1.0; same readouts.
+
+**Exp. 46c result** (exp. 42c gait, turn limit 1.0, 8 s, seeds 1-5): source left 4/5 reached the patch (3 within
+1.1 s), all four stopped (91-99% of windows) and stayed (100%), MN9 0.5-0.8 -> 2.8-5.2 spikes per window; source right
+0/5. No falls (min up 0.92). The right-source flies do turn right (mean turn -0.31 to -0.39, DNa02 L-R about -2) and
+pass within 6-11 mm of the source in the first second, then orbit it at 15-19 mm: with DNa02 counts of about 2 per
+window, the gain of 0.15 commands only a third of the available turn, too little to close in at 20 mm/s.
+**Exp. 46d (written before running):** exp. 46c with turn gain 0.4 (E43_TURNGAIN); prediction: right-source flies
+reach the patch in >= 3/5; left stays >= 4/5. Same readouts.
