@@ -35,3 +35,32 @@ No body failures (minimum up 0.95 in every run). Source left: 5/5 reached the pa
 windows) and stayed (100%), MN9 per window 2.4-3.9 on vs 0.7-0.9 off. Source right: 0/5 reached it (closest
 8.7-13.7 mm): the brain commanded right turns throughout (mean turn -0.34), but the gait's strongest turn
 (about 34 deg/s) was too slow to come round. Exp. 42c (running) trains stronger turning.
+
+## Night plan, 26 Dec 2026 (written before running)
+Joel asked for an overnight push on ProtoFly towards roadmap steps 3-4 (learning in a single fly). Steps, each
+written up before it runs:
+- Exp. 48 (screen): which glomeruli give sparse, odour-specific KC sets in substrate A (the default)? 12 glomeruli,
+  38 ORNs each at 100 Hz, 1 s. Pick a pair with KC fraction 1-20% and Jaccard < 0.5 as odours CS+ and CS-.
+- Exp. 49 (learning in the brain, no body): hand-set reward + a plasticity rule from fly physiology (Hige et al. 2015:
+  KC activity paired with dopamine depresses that KC's synapses onto MBONs in the same compartment). Implementation:
+  during training, CS+ is presented with the reward; KC -> MBON weights from KCs active in that trial are multiplied
+  by (1 - eta) onto MBONs that receive PAM input in the connectome (PAM compartments). CS- trials: no reward, no
+  change. Readout: MBON spikes to CS+ and CS- before and after training; downstream DNa02 / DNg100.
+  Pass: MBON response to CS+ falls by >= 30% and CS- by < 10%.
+- Exp. 50 (learning in the body), only if 49 passes: same rule in the closed loop; a choice between a CS+ and a CS-
+  source. Hand-set elements named in every result.
+
+### Exp. 49 result (26 Dec 2026): fail
+CS+ (DM1) PAM-compartment MBON spikes 95 -> 88 (-7%), CS- (DM4) 79 -> 74 (-6%). Pass needed -30% / under -10%.
+Not met. Log: results/exp49.log.
+
+### Exp. 49b (diagnostic, 26 Dec 2026): why 49 failed
+Script: experiments/05_learning/49b_mb_diagnostic.py; log: results/exp49b.log.
+- KC -> MBON synapses are 71% of the input synapses to PAM-compartment MBONs.
+- KC sets are stable across seeds (Jaccard of active KCs, test vs training seeds, 0.64-0.87), so the training seeds
+  were not the problem.
+- Setting ALL KC -> PAM-compartment MBON weights to zero changes CS+ MBON spikes only from 95 to 89 (-6%).
+Reading: in this model the MBONs' firing does not depend on KC input, so no rule at KC -> MBON synapses can show
+learning. 49 failed for a structural reason, not because of eta or the number of trials. Likely cause, still to test:
+only about 4.5% of KCs spike, too weakly to drive MBONs over threshold, while non-KC inputs drive the MBONs' firing.
+Next (exp. 49c): measure which inputs actually drive MBON spikes, and how much KC drive is needed.
