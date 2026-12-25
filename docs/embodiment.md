@@ -135,3 +135,11 @@ pass within 6-11 mm of the source in the first second, then orbit it at 15-19 mm
 window, the gain of 0.15 commands only a third of the available turn, too little to close in at 20 mm/s.
 **Exp. 46d (written before running):** exp. 46c with turn gain 0.4 (E43_TURNGAIN); prediction: right-source flies
 reach the patch in >= 3/5; left stays >= 4/5. Same readouts.
+
+**Exp. 46d result** (turn gain 0.4, exp. 42c gait, 8 s, seeds 1-5): **prediction met.** Source left 5/5 reached the
+patch (4 within 1.9 s), stopped (93-99% of windows) and stayed (100%). Source right 3/5 reached it (1.6-3.4 s); two
+stopped and stayed (98%), one left the patch and came back (on food 34% of the time after first contact, back on it
+at the end); the two misses came within 3.3 and 4.0 mm of the source (patch radius 3 mm) and ended 9-10 mm away.
+MN9 rose 3-6x on food. No falls (min up 0.90). Overall 8/10 reach food, against 4/10 in exp. 46c.
+Hand-set elements remain: the DNge054 -> DNg100 lesion, the readout (drive from DNg100, turn from DNa02 with gain
+0.4) and the gait (trained in simulation, not fitted to fly kinematics).
