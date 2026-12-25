@@ -64,3 +64,20 @@ Reading: in this model the MBONs' firing does not depend on KC input, so no rule
 learning. 49 failed for a structural reason, not because of eta or the number of trials. Likely cause, still to test:
 only about 4.5% of KCs spike, too weakly to drive MBONs over threshold, while non-KC inputs drive the MBONs' firing.
 Next (exp. 49c): measure which inputs actually drive MBON spikes, and how much KC drive is needed.
+
+### Exp. 49c (26 Dec 2026): what drives PAM-compartment MBON spikes
+Script: experiments/05_learning/49c_mbon_drive.py; log: results/exp49c.log. CS+ = DM1, mean of seeds 1-3, spikes of
+PAM-compartment MBONs (baseline 94.7).
+| condition | MBON spikes |
+|---|---:|
+| KC -> MBON weights x2 | 131 |
+| x5 | 336 |
+| x10 | 604 |
+| x20 | 978 |
+| non-KC inputs to these MBONs removed (KC x1) | 132 |
+| non-KC removed + KC x5 | 734 |
+| (from 49b) all KC weights zeroed | 89 |
+Facts: at KC x1 the MBON response is nearly the same with or without KC input (89 vs 95), but it rises steeply when
+KC weights are scaled (x2 = +38%, x5 = 3.5 times). Removing the non-KC inputs raises spikes (95 -> 132).
+Nothing changed in the model; these are scaling tests only, not a new substrate.
+Next: exp. 50 plan is on hold; decision needed on how the KC -> MBON weight scale is set (hand-set, to be labelled).
