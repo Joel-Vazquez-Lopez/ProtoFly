@@ -153,3 +153,22 @@ set of seeds (1-3) and one odour pair (DM1 / DM4). (4) The scale of 5 and factor
 beforehand as the winner.
 Decision: exp. 50 (learning in the body) stays NOT started. Its condition was that exp. 49 passes with the plain rule;
 it did not. What exists is an odour-specific effect that needs a hand-set lesion.
+
+### Exp. 49g plan (26 Dec 2026, written before running): does the single 49f pass hold on new seeds?
+KCSCALE 5 (hand-set). The CS+-only KC set is the one defined from seeds 1-3 (as 49f). Test on NEW trial seeds 4-6 (not
+used so far): pre-test, then B at factor 0 and factor 0.25, and the control C at factor 0. Pass as before (CS+ <= -30%,
+CS- within -10%, C within +-5%). Whatever it shows is reported; a result under -30% means the 49f pass did not replicate.
+Script: experiments/05_learning/49g_replicate.py.
+
+### Exp. 49g result (26 Dec 2026): the 49f pass replicates on new seeds
+Log: results/exp49g.log. KCSCALE 5 (hand-set), CS+-only set from seeds 1-3 (113 KCs), tested on new trial seeds 4-6
+(pre: CS+ 314, CS- 291 spikes).
+| condition | CS+ | CS- |
+|---|---|---|
+| B factor 0 | 314 -> 215 (-32%) | 291 -> 295 (+2%) |
+| B factor 0.25 | 314 -> 240 (-23%) | 291 -> 284 (-2%) |
+| C random control, factor 0 | 0% | 0% |
+Pass rule met for B at factor 0 (CS+ -32%, CS- +2%, control 0%), same as seeds 1-3; B at 0.25 stays below -30% as before.
+This confirms a stable, odour-specific, KC-set-dependent effect of about -32% under the hand-set lesion. Caveats of 49f stand
+(hand-set lesion defined with knowledge of the CS- response; factor 0 = synapses removed; one odour pair DM1/DM4).
+Trial seeds are the only thing that changed; the KC set and the network are the same.
