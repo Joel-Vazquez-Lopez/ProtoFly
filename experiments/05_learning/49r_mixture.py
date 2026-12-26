@@ -29,11 +29,11 @@ def add_common(brain):
     return pg, sides
 
 
-def report():
+def report(seeds=SEEDS, tag="49r"):
     trials = []
     for name in ("DM1", "DM4"):
-        with np.load(f"results/exp49r_{name}.npz") as rec:
-            np.testing.assert_array_equal(rec["seeds"], list(SEEDS))
+        with np.load(f"results/exp{tag}_{name}.npz") as rec:
+            np.testing.assert_array_equal(rec["seeds"], list(seeds))
             lateral.report(name, rec["windows"])
             trials.append(rec["activity"])
             print(name, "KC fraction", (trials[-1] > 0).mean(axis=(0, 2)))
@@ -58,15 +58,19 @@ def report():
         else:
             print("control", control)
     for k, row in enumerate(zip(*fractions)):
-        print(f"| {49604+k//2} {'LR'[k%2]} | " +
+        print(f"| {seeds[3+k//2]} {'LR'[k%2]} | " +
               " | ".join(f"{u:.2%} / {v:.2%}" for u, v in row) + " |")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("condition", choices=["DM1", "DM4", "report"])
-    condition = parser.parse_args().condition
+    parser.add_argument("--stronger", action="store_true", help="Run the fixed 49t protocol")
+    args = parser.parse_args()
+    condition = args.condition
+    seeds, rates, tag = ((range(49701, 49707), (50, 10), "49t") if args.stronger
+                         else (SEEDS, (20, 4), "49r"))
     if condition == "report":
-        report()
+        report(seeds, tag)
     else:
-        lateral.run(condition, seeds=SEEDS, common=add_common)
+        lateral.run(condition, seeds=seeds, common=add_common, rates=rates, tag=tag)

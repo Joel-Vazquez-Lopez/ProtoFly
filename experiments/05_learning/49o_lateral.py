@@ -8,7 +8,7 @@ controller = import_module("49l_controller").controller
 SEEDS = range(49501, 49507)
 
 
-def run(odour, seeds=SEEDS, common=None):
+def run(odour, seeds=SEEDS, common=None, rates=(20, 4), tag="49r"):
     from brian2 import PoissonGroup, Synapses, Hz, ms, seed
     from protofly.connectome.known_neurons import BOLT_PROTOCEREBRAL_NEURONS
 
@@ -44,7 +44,7 @@ def run(odour, seeds=SEEDS, common=None):
             seed(sd)
             brain.pgs[odour].rates = np.where(sides == source, 100, 20) * Hz
             if common:
-                pg.rates = np.where(common_sides == source, 20, 4) * Hz
+                pg.rates = np.where(common_sides == source, *rates) * Hz
             brain.net.run(1000 * ms)
             times = np.asarray(brain.mon.t / ms)
             cells = np.asarray(brain.mon.i)
@@ -56,7 +56,7 @@ def run(odour, seeds=SEEDS, common=None):
                 assert windows[k, j, i].sum() == (selected >= 100).sum()
         print(sd, windows[k].sum(axis=-1).tolist(), flush=True)
     if common:
-        np.savez_compressed(f"results/exp49r_{odour}.npz", windows=windows,
+        np.savez_compressed(f"results/exp{tag}_{odour}.npz", windows=windows,
                             seeds=list(seeds), activity=activity)
     else:
         np.savez_compressed(f"results/exp49o_{odour}.npz", windows=windows, seeds=list(seeds))

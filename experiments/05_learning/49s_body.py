@@ -7,7 +7,7 @@ from flygym.anatomy import BodySegment
 from flygym.compose import ActuatorType
 from protofly.agents.nmf_gait import Gait, build_sim, _yaw
 
-CASES = ("49o_DM1", "49o_DM4", "49o_broad", "49r_DM1", "49r_DM4")
+CASES = ("49o_DM1", "49o_DM4", "49o_broad", "49r_DM1", "49r_DM4", "49t_DM1", "49t_DM4")
 
 
 def trajectory(model, params, windows):
