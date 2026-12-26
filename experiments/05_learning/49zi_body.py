@@ -45,6 +45,13 @@ def simulate():
     np.savez_compressed(OUTPUT, points=points, branch=branch, left=left, matched=matched, walk=walk, gait=params)
 
 
+def progress(points):
+    # The last two trial axes are source side and odour.
+    angle = points[..., 0, 2] + np.array([[1], [-1]]) * np.pi/2
+    goal = points[..., 0, :2]+15*np.stack((np.cos(angle), np.sin(angle)), axis=-1)
+    return 15-np.linalg.norm(goal-points[..., -1, :2], axis=-1)
+
+
 def report():
     import pandas as pd
     h = import_module("49zh_active")
@@ -56,7 +63,7 @@ def report():
         np.testing.assert_array_equal(r["gait"], np.load("results/exp42c_best.npy"))
         pts = r["points"]
     assert pts.shape == (2, 3, 10, 2, 2, 19, 4)
-    contrasts = []
+    contrasts, gains = [], []
     rows = []
     for blind, points in enumerate(pts):
         yaw, path, up, _ = body.metrics(points)
@@ -66,10 +73,16 @@ def report():
         contrasts.append(match-opposite)
         print("blind", blind, "mean yaw baseline matched opposite", np.round(np.stack(split(yaw)).mean(1), 3))
         print("correct", (np.stack(split(yaw)) > 0).sum(1), "min mean path", path.mean(1).min(), "up", up.min())
-        for label, y, length, z in zip(("baseline", "matched", "opposite"), split(yaw), split(path), split(up)):
+        distance = progress(points)
+        _, pm, po = split(distance)
+        gains.append(pm-po)
+        print("progress baseline matched opposite", np.stack(split(distance)).mean(1))
+        if not blind:
+            closer = pm.mean(0).min() > 0
+        for label, y, length, z, pr in zip(("baseline", "matched", "opposite"), split(yaw), split(path), split(up), split(distance)):
             for seed, side, o in np.ndindex(y.shape):
                 i = seed, side, o
-                rows.append([blind, label, h.SEEDS[seed], "LR"[side], h.p.trials.OD[o], y[i], length[i], z[i]])
+                rows.append([blind, label, h.SEEDS[seed], "LR"[side], h.p.trials.OD[o], y[i], length[i], z[i], pr[i]])
         if not blind:
             ok = ((match > 0).sum(0).min() >= 9 and path.mean(1).min() >= 5 and up.min() >= .8)
     d, control = contrasts
@@ -77,7 +90,12 @@ def report():
     print("advantage, positives, seed wins, blind", d.mean(0), (d > 0).sum(0), wins, control.mean(0))
     print("pass", ok and d.mean(0).min() >= .1 and (d > 0).sum(0).min() >= 8 and
           wins >= 9 and abs(control.mean(0)).max() < .1)
-    pd.DataFrame(rows, columns="blind condition seed side odour signed_yaw path min_up".split()).to_csv(
+    gain, null = gains
+    wins = (gain.mean((1, 2)) > 0).sum()
+    print("gain, positives, seed wins, blind", gain.mean(0), (gain > 0).sum(0), wins, null.mean(0))
+    print("distance pass", closer and gain.mean(0).min() >= 1 and (gain > 0).sum(0).min() >= 8 and
+          wins >= 9 and abs(null.mean(0)).max() < 1)
+    pd.DataFrame(rows, columns="blind condition seed side odour signed_yaw path min_up progress".split()).to_csv(
         "docs/49zi-body.csv", index=False)
 
 

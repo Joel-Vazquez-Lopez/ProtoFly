@@ -58,3 +58,20 @@ def test_gate_and_blinding():
                 walking = True
             expected.append(walking)
         assert tuple(expected) == body.walking_key(w)
+
+
+def test_lateral_distance_in_body_frame():
+    pts = np.zeros((2, 2, 19, 4))
+    pts[..., 0, 2] = np.pi/2
+    pts[..., -1, 0] = -5
+    np.testing.assert_allclose(body.progress(pts), [[5, 5], [-5, -5]])
+
+
+def test_portable_readout_reorders_roots(tmp_path):
+    from protofly.agents.conditional_readout import ConditionalReadout
+    path = tmp_path / "weights.csv"
+    path.write_text("model,root,center,beta\nside,101,2,1\ndescending,202,5,-2\n")
+    model = ConditionalReadout(path, {101: 1, 202: 0}, branch="descending")
+    decision = model.observe([3, 5])
+    assert decision.turn_target() == .8 and decision.turn_target(blind=True) == .2
+    assert model.observe([9, 0]).turn_target() == -.2

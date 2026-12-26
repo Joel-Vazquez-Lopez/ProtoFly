@@ -21,3 +21,23 @@ The two classifiers are supervised engineering additions. Ridge training uses 12
 ### Secondary distance test specified before validation results
 
 A larger turn may not bring the fly closer. For each physical replay, locate a virtual point 15 mm directly lateral to the initial heading on the actual source side. This evaluation point never enters the controller. Report initial minus final planar distance and compare matched versus opposite progress. Require mean gain ≥1 mm in each stimulus, ≥8/10 positive pairs per stimulus, ≥9/10 positive seed averages, mean matched progress above zero in each stimulus and absolute blind gain below 1 mm in each. These hand-set geometric criteria do not simulate an odour field or sensor feedback.
+
+## Reproduction
+
+Use the local 49z environment and the same annotation and result files as 49zc. Keep the published weights fixed for validation. Only rerun discovery to check that the historical data reproduce the lock.
+
+```sh
+.venv/bin/python experiments/05_learning/49zh_active.py
+git diff --exit-code docs/49zh-weights.csv docs/49zh-routes.csv
+PYTHONPATH=src .venv/bin/python experiments/05_learning/49z_trials.py baseline,local_DM1,local_DM4 --downstream --active
+PYTHONPATH=src .venv/bin/python experiments/05_learning/49zh_validate.py
+```
+
+Only after a passing branch is exported, run the physical test.
+
+```sh
+PYTHONPATH=src .venv-body/bin/python experiments/05_learning/49zi_body.py
+PYTHONPATH=src .venv/bin/python experiments/05_learning/49zi_body.py --report
+```
+
+The optional [readout](../src/protofly/agents/conditional_readout.py) aligns model coefficients by exact integer root ID. The validator compares single-observation inference to the batch scores and steering targets on every trial for a selected branch. The existing default steering readout stays unchanged.
