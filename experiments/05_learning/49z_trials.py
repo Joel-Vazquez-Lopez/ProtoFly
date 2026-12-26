@@ -13,8 +13,9 @@ RESULTS = Path("results")
 TRANSFER_SEEDS = tuple(range(490101, 490107))
 
 
-def run(block, total, case, skip=(), transfer=False):
-    tag = "49za" if transfer else "49z"
+def run(block, total, case, skip=(), transfer=False, downstream=False):
+    assert not (transfer and downstream)
+    tag = "49zc" if downstream else "49za" if transfer else "49z"
     intensity = .5 if transfer else 1.
     from brian2 import Hz, ms, seed
 
@@ -33,7 +34,14 @@ def run(block, total, case, skip=(), transfer=False):
     gc.collect()
     brain.net.store("start")
     conditions = case.split(",")
-    if transfer:
+    tracked = np.array([], dtype=int)
+    if downstream:
+        import csv
+        with open("docs/49zc-candidates.csv") as handle:
+            rows = list(csv.DictReader(handle))
+        tracked = np.array([int(r["index"]) for r in rows])
+        np.testing.assert_array_equal(roots[tracked], [int(r["root"]) for r in rows])
+    if transfer or downstream:
         assert conditions[0] == "baseline"
     else:
         assert len(conditions) == 1 or "baseline" not in conditions
@@ -65,6 +73,11 @@ def run(block, total, case, skip=(), transfer=False):
             ref = np.load(RESULTS / f"exp49w_{odour}.npz")
             np.testing.assert_array_equal(ref["activity"][3, j], full[kc])
             np.testing.assert_array_equal(ref["windows"][3, j], windows)
+        if downstream:
+            bins = np.stack([np.histogram(times[cells == cell], np.arange(100, 1001, 50))[0]
+                             for cell in tracked])
+            np.testing.assert_array_equal(bins.sum(-1), full[tracked])
+            return full, prefix, windows, bins
         return full, prefix, windows
 
     if case == "baseline" and not transfer:
@@ -72,7 +85,7 @@ def run(block, total, case, skip=(), transfer=False):
             for j in range(2):
                 simulate(49804, o, j, check=True)
         print("Reference counts and windows passed", flush=True)
-    seeds = TRANSFER_SEEDS if transfer else (SEEDS if case == "baseline" else SEEDS[6:])
+    seeds = range(490201, 490211) if downstream else TRANSFER_SEEDS if transfer else (SEEDS if case == "baseline" else SEEDS[6:])
     for sd in seeds[block::total]:
         if sd in skip:
             continue
@@ -82,9 +95,9 @@ def run(block, total, case, skip=(), transfer=False):
                 continue
             data = [simulate(sd, o, j, policy=policies.get(name)) for j in range(2) for o in range(2)]
             arrays = {key: np.stack(rows).reshape(2, 2, *rows[0].shape).astype(np.int32)
-                      for key, rows in zip(("counts", "prefix", "windows"), zip(*data))}
+                      for key, rows in zip(("counts", "prefix", "windows", "bins"), zip(*data))}
             temp = path.with_suffix(".tmp.npz")
-            np.savez_compressed(temp, **arrays, seed=sd, motor=motor, kc=kc, targets=targets)
+            np.savez_compressed(temp, **arrays, tracked=tracked, seed=sd, motor=motor, kc=kc, targets=targets)
             temp.replace(path)
             print(name, sd, "saved", flush=True)
 
@@ -96,6 +109,7 @@ if __name__ == "__main__":
     parser.add_argument("--total", type=int, default=1)
     parser.add_argument("--skip", nargs="*", type=int, default=[])
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--downstream", action="store_true")
     args = parser.parse_args()
     assert 0 <= args.block < args.total
-    run(args.block, args.total, args.case, args.skip, args.transfer)
+    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream)
