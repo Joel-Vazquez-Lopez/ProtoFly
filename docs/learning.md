@@ -16,6 +16,11 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [Physical replay](49z-body.md) | Failed. The DM4 left-source baseline weakness persisted under DM1 reward. Neither odour showed consistent reward-directed turns. |
 | [49za · Half intensity](49za-transfer.md) | The same rule passed the pooled spike criteria with new seeds and no training changes. Unrewarded loss reached 6.24% on average under DM1 reward, with larger losses on individual trials. The body tests failed. |
 | [49zb · Motor stages](49zb-motor.md) | Matched reward failed to produce a reliable source-directed advantage at DNa02, before the controller and physics. |
+| [49zc · Downstream](49zc-downstream.md) | All four direct targets passed on ten new seeds. All three descending nominees failed right-source DM1. |
+| [49zd · Actions](49zd-action.md) | Steering commands changed in 40/40 pairs. None of four movement endpoints passed. |
+| [49ze · Edge intervention](49ze-edge.md) | Disabling MBON09 → AL-MBDL1 removed 64–65% of the reward contrast at AL-MBDL1 in all four conditions. |
+| [49zf · Bilateral comparison](49zf-bilateral.md) | Neither bilateral averaging nor source-relative differences recovered a consistent descending effect. |
+| [49zg · Relay audit](49zg-relays.md) | The three shortest descending routes started at MBONs with identical counts across assignments. One route was silent. |
 
 **Decision.** Preserve 49z as an engineering reference. It demonstrates conditional memory with a direct reward signal and a local detector. Biologically grounded learning and a working link to choice remain unresolved. Experiment 50 stays on hold.
 

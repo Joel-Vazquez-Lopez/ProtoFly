@@ -64,3 +64,10 @@ def test_ipsilateral_reverses_with_source():
     data = combine(np.array([[[5, 6], [1, 2]]]), np.array([[[1, 2], [5, 6]]]))
     np.testing.assert_array_equal(data["ipsi_minus_contra"], np.full((1, 2, 2), 4))
     np.testing.assert_array_equal(data["common"], [[[3, 4], [3, 4]]])
+
+
+def test_relay_requires_consistent_comparators():
+    classify = import_module("49zg_relays").classify
+    assert classify(np.array([-2, -2, -2, -2])) == "pass"
+    assert classify(np.array([-2, -2, 3, -2])) == "weak"
+    assert classify(np.array([-2, -2, 0, 0])) == "inconclusive"

@@ -32,6 +32,8 @@ The detector uses hand-set timing, offline training, direct reward, a fivefold s
 
 At [half intensity](docs/49za-transfer.md), the frozen rule still passed the pooled spike thresholds, though interference returned on some trials. [The motor comparison](docs/49zb-motor.md) found that reward failed to improve steering consistently even before the controller applied its turn limits. Learned navigation and group communication remain open.
 
+[Ten fresh seeds](docs/49zc-downstream.md) confirmed four downstream memory responses. Disabling [MBON09 → AL-MBDL1](docs/49ze-edge.md) reduced the reward contrast in AL-MBDL1 by 64–65% across both odours and both source sides. [Physical replay](docs/49zd-action.md) found no consistent change in speed, stopping, turn frequency or persistence.
+
 ## Run locally
 
 The [unit tests](tests/) need only Python 3.11+ and pytest. From the repository root, run

@@ -7,3 +7,9 @@ Use the three frozen two-edge 49zc routes ending at left descending cells. For e
 ### Zero-mean diagnostic specified after seeing the means
 
 For each zero-mean stage, check whether baseline and both assignments produced zero spikes in every trial. Label silent only if the maximum is zero. Otherwise report the maximum and count pairs with unequal totals. Identical counts cannot exclude timing changes.
+
+## Results · 26 December 2026
+
+**No clean localisation.** None of the three structurally nominated routes showed a consistent count change at its starting MBON. The two routes from MBON05 had identical source totals across reward assignments in all 40 pairs, with at most one spike per trial across all 120 recordings. AOTU063a had the same maximum and pair equality. MBON21 and CRE100 were silent throughout the counted interval, ruling out spiking through that route during the memory update. MBON33 did change, with DM1 left/right differences of −6.0/−1.7 and DM4 left/right differences of −6.9/−1.0. Both right means were weak.
+
+This explains why the anatomical routes in 49zc cannot be treated as evidence of transmission. A subsequent search should start with active MBONs and require a changing relay before testing an edge. Verify on fresh seeds. Run `.venv/bin/python experiments/05_learning/49zg_relays.py` for the [stage table](49zg-test.csv) and silence checks.
