@@ -27,22 +27,24 @@ def run(block, total, case, skip=()):
     del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
     gc.collect()
     brain.net.store("start")
-    if case != "baseline":
-        policy = import_module("49z_policy").prepare(brain, case)
+    conditions = case.split(",")
+    assert len(conditions) == 1 or "baseline" not in conditions
+    policies = {name: import_module("49z_policy").prepare(brain, name)
+                for name in conditions if name != "baseline"}
 
-    def simulate(sd, o, j, check=False):
+    def simulate(sd, o, j, check=False, policy=None):
         odour = OD[o]
         source = ("left", "right")[j]
         brain.net.restore("start")
         seed(sd)
         brain.pgs[odour].rates = np.where(sides[odour] == source, 100, 20) * Hz
         pg.rates = np.where(common_sides == source, 50, 10) * Hz
-        if not check and case != "baseline":
+        if policy is not None:
             policy.before()
         brain.net.run(300 * ms)
         times = np.asarray(brain.mon.t / ms)
         prefix = np.bincount(np.asarray(brain.mon.i)[times >= 100], minlength=len(roots))[kc]
-        if not check and case != "baseline":
+        if policy is not None:
             policy.after(prefix, sd, o, j)
         brain.net.run(700 * ms)
         times = np.asarray(brain.mon.t / ms)
@@ -66,16 +68,17 @@ def run(block, total, case, skip=()):
     for sd in seeds[block::total]:
         if sd in skip:
             continue
-        path = RESULTS / f"exp49z_{case}_{sd}.npz"
-        if path.exists():
-            continue
-        data = [simulate(sd, o, j) for j in range(2) for o in range(2)]
-        arrays = {key: np.stack(rows).reshape(2, 2, *rows[0].shape).astype(np.int32)
-                  for key, rows in zip(("counts", "prefix", "windows"), zip(*data))}
-        temp = path.with_suffix(".tmp.npz")
-        np.savez_compressed(temp, **arrays, seed=sd, motor=motor, kc=kc, targets=targets)
-        temp.replace(path)
-        print(case, sd, "saved", flush=True)
+        for name in conditions:
+            path = RESULTS / f"exp49z_{name}_{sd}.npz"
+            if path.exists():
+                continue
+            data = [simulate(sd, o, j, policy=policies.get(name)) for j in range(2) for o in range(2)]
+            arrays = {key: np.stack(rows).reshape(2, 2, *rows[0].shape).astype(np.int32)
+                      for key, rows in zip(("counts", "prefix", "windows"), zip(*data))}
+            temp = path.with_suffix(".tmp.npz")
+            np.savez_compressed(temp, **arrays, seed=sd, motor=motor, kc=kc, targets=targets)
+            temp.replace(path)
+            print(name, sd, "saved", flush=True)
 
 
 if __name__ == "__main__":

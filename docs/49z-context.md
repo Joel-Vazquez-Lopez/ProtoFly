@@ -23,3 +23,29 @@ This is an engineered local pattern detector with trial timing, stored training 
 3. **Contribution check.** If the brain gate passes, replay the conditional rule with shared inputs protected from depression (analysis-only ablation using training labels). Require a smaller rewarded spike reduction by ≥5 percentage points in each assignment to conclude shared changes contributed materially in the model. An ablation does not define the learning rule.
 
 If a gate fails, isolate its cause before any new design. Do not tune on test seeds. Even a pass is a controlled memory demonstration, not learned navigation. Keep experiment 50 on hold pending movement and learning integration.
+
+## Input result · 26 December 2026
+
+**Passed in both reward directions.** All four reference conditions reproduced the 49w KC counts and every 50 ms motor window. The 12 new seeds produced 48 baseline recordings. The training half contained 415 shared KCs. The model contained 15,535 nonzero KC → target connections.
+
+Shares below use the full baseline input for the indicated odour as denominator. The shared columns are contributions to those totals. These are spike-weight products, not changes in MBON spikes.
+
+| Reward | Rule | Rewarded loss | From shared KCs | Unrewarded loss | From shared KCs |
+|---|---|---:|---:|---:|---:|
+| DM1 | 49x counts | 21.352% | 17.440% | 8.698% | 8.637% |
+| DM1 | 49z local | 59.401% | 56.774% | 0.082% | 0.082% |
+| DM4 | 49x counts | 16.366% | 10.427% | 3.005% | 2.941% |
+| DM4 | 49z local | 58.699% | 54.997% | 0.000% | 0.000% |
+
+Seventeen of the 30 MBONs qualified in each assignment. Of 204 possible target activations per odour (17 targets × 12 tests), DM1 reward activated the rule 204 times for DM1 and three times for DM4. DM4 reward activated it 201 times for DM4 and zero times for DM1. All 924 balanced schedules produced zero estimated loss for both odours. The strict training validation can disable a target entirely under inconsistent reward, so a zero control is partly a property of the decision rule.
+
+| Held-out seed | DM1 reward gap L / R (points) | DM4 reward gap L / R (points) |
+|---|---:|---:|
+| 49907 | 56.00 / 61.05 | 59.01 / 59.04 |
+| 49908 | 58.14 / 61.41 | 56.99 / 59.25 |
+| 49909 | 57.34 / 61.19 | 57.10 / 59.98 |
+| 49910 | 57.85 / 60.99 | 55.69 / 60.70 |
+| 49911 | 57.70 / 60.43 | 57.77 / 60.01 |
+| 49912 | 58.35 / 60.66 | 57.82 / 60.43 |
+
+The [body check](49z-body.md) has its own criteria. All 49z results are for hand-set trial times, an artificial reward bit and one fixed model.
