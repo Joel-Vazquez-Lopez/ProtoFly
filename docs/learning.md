@@ -106,3 +106,25 @@ Facts: CS+ and CS- activate overlapping KC sets (exp. 48: Jaccard 0.38); about 2
 changed the plastic weights by a mean factor of about 0.95-0.96. Exp. 50 does NOT start (it was conditional on 49).
 Next: find how much of the CS- fall comes from KCs shared with CS+ (exp. 49e: depress only the CS+-only KCs; and a
 control that depresses a random KC set of the same size).
+
+### Exp. 49e plan (26 Dec 2026, written before running): where does the CS- fall come from?
+KCSCALE = 3 (hand-set, as 49d). KC sets from the pre-test: a KC belongs to an odour's set if it spiked in >= 2 of the 3
+pre-test seeds. Three conditions, each starting from the original weights, depression factor 0.5 applied once to
+the KC -> PAM-compartment MBON weights of the chosen KCs (fixed set, no per-trial draws), then post-test seeds 1-3:
+ A all CS+ KCs (the rule of 49/49d, fixed-set version);
+ B CS+-only KCs (in the CS+ set, not in the CS- set);
+ C control: a random KC set of the same size as B, drawn from KCs in neither odour's set.
+Prediction (stated now): B lowers CS+ clearly and CS- less than A does; C changes neither odour. Pass for odour-specific
+learning, as before: CS+ falls >= 30% and CS- falls < 10%. Script: experiments/05_learning/49e_kc_sets.py.
+
+### Exp. 49e result (26 Dec 2026)
+Log: results/exp49e.log. KCSCALE 3 (hand-set). KC sets: CS+ 230 KCs, CS- 190, Jaccard 0.38 (so about 116 KCs are shared with
+CS-). PAM-compartment MBON spikes, depression factor 0.5, seeds 1-3:
+| condition | KCs depressed | CS+ | CS- |
+|---|---:|---|---|
+| A all CS+ KCs | 230 | 193 -> 119 (-38%) | 162 -> 109 (-33%) |
+| B CS+-only KCs | 114 | 193 -> 175 (-9%) | 162 -> 160 (-1%) |
+| C random control, same size as B | 114 | 193 -> 193 (0%) | 162 -> 162 (0%) |
+Against the stated prediction: B hits CS- less than A (yes: -1% vs -33%); C changes nothing (yes); B lowers CS+ "clearly"
+(no: -9%). Pass for odour-specific learning (CS+ >= -30%, CS- > -10%): not met by A or B. About 1/4 of the CS+ drop
+in A comes from CS+-only KCs; the rest comes through shared KCs.
