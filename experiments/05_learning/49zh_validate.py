@@ -6,7 +6,6 @@ import pandas as pd
 
 h = import_module("49zh_active")
 v = h.v
-INPUT = "results/exp49zh_decisions.npz"
 
 
 def predict(counts, model):
@@ -43,7 +42,11 @@ def main():
     routes["test_min"] = (diff[..., routes["index"].to_numpy()]*routes.sign.to_numpy()).min((0, 1))
     print("paths retained", (routes.groupby("end").test_min.min() >= .5).sum())
     routes.to_csv("docs/49zh-path-test.csv", index=False)
-    models = pd.read_csv(h.LOCK)
+    evaluate(c, h.SEEDS, "49zh", h.LOCK, "49zh", ("descending", "direct"))
+
+
+def evaluate(c, seeds, tag, lock, output, priority, export=True):
+    models = pd.read_csv(lock)
     roots = np.load("results/exp49j.npz")["roots"]
     np.testing.assert_array_equal(roots[models["index"].to_numpy()], models.root)
     scores, passed = {}, {}
@@ -52,23 +55,23 @@ def main():
         scores[key] = predict(c, model)
         passed[key] = check(scores[key], key == "side")
         print("pass", passed[key])
-    table = pd.MultiIndex.from_product([v.CASES, h.SEEDS, list("LR"),
+    table = pd.MultiIndex.from_product([v.CASES, seeds, list("LR"),
                                         h.p.trials.OD], names=["case", "seed", "source", "odour"]).to_frame(index=False)
     for name, score in scores.items():
         table[name] = score.ravel()
-    table.to_csv("docs/49zh-scores.csv", index=False)
-    branch = next((k for k in ("descending", "direct") if passed.get(k)), "")
-    if passed["side"] and branch:
+    table.to_csv(f"docs/{output}-scores.csv", index=False)
+    branch = next((k for k in priority if passed.get(k)), "")
+    if export and passed["side"] and branch:
         from protofly.agents.conditional_readout import ConditionalReadout
-        readout = ConditionalReadout(h.LOCK, dict(zip(roots, range(len(roots)))), branch=branch)
+        readout = ConditionalReadout(lock, dict(zip(roots, range(len(roots)))), branch=branch)
         for i in np.ndindex(c.shape[:-1]):
             decision = readout.observe(c[i])
             np.testing.assert_allclose([decision.side_score, decision.match_score],
                                        [scores["side"][i], scores[branch][i]], atol=1e-10)
             assert decision.turn_target() == import_module("49zi_body").target(
                 scores["side"][i] > 0, scores[branch][i] > 0, False)
-        w = np.stack([h.p.read(case, h.SEEDS, "49zh")[2] for case in v.CASES])
-        np.savez_compressed(INPUT, branch=branch, left=scores["side"] > 0,
+        w = np.stack([h.p.read(case, seeds, tag)[2] for case in v.CASES])
+        np.savez_compressed(f"results/exp{output}_decisions.npz", branch=branch, left=scores["side"] > 0,
                             matched=scores[branch] > 0, walk=w[..., 2:, :])
         print("selected", branch)
 

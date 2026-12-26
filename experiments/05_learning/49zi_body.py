@@ -52,7 +52,7 @@ def progress(points):
     return 15-np.linalg.norm(goal-points[..., -1, :2], axis=-1)
 
 
-def report():
+def report(mixed=False):
     import pandas as pd
     h = import_module("49zh_active")
     body = import_module("49z_body")
@@ -62,6 +62,7 @@ def report():
             np.testing.assert_array_equal(data[k], r[k])
         np.testing.assert_array_equal(r["gait"], np.load("results/exp42c_best.npy"))
         pts = r["points"]
+    seeds = import_module("49zk_mixed").SEEDS if mixed else h.SEEDS
     assert pts.shape == (2, 3, 10, 2, 2, 19, 4)
     contrasts, gains = [], []
     rows = []
@@ -82,7 +83,7 @@ def report():
         for label, y, length, z, pr in zip(("baseline", "matched", "opposite"), split(yaw), split(path), split(up), split(distance)):
             for seed, side, o in np.ndindex(y.shape):
                 i = seed, side, o
-                rows.append([blind, label, h.SEEDS[seed], "LR"[side], h.p.trials.OD[o], y[i], length[i], z[i], pr[i]])
+                rows.append([blind, label, seeds[seed], "LR"[side], h.p.trials.OD[o], y[i], length[i], z[i], pr[i]])
         if not blind:
             ok = ((match > 0).sum(0).min() >= 9 and path.mean(1).min() >= 5 and up.min() >= .8)
     d, control = contrasts
@@ -96,13 +97,18 @@ def report():
     print("distance pass", closer and gain.mean(0).min() >= 1 and (gain > 0).sum(0).min() >= 8 and
           wins >= 9 and abs(null.mean(0)).max() < 1)
     pd.DataFrame(rows, columns="blind condition seed side odour signed_yaw path min_up progress".split()).to_csv(
-        "docs/49zi-body.csv", index=False)
+        "docs/49zk-body.csv" if mixed else "docs/49zi-body.csv", index=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", action="store_true")
-    if parser.parse_args().report:
-        report()
+    parser.add_argument("--mixed", action="store_true")
+    args = parser.parse_args()
+    if args.mixed:
+        INPUT = "results/exp49zk_decisions.npz"
+        OUTPUT = "results/exp49zk_points.npz"
+    if args.report:
+        report(args.mixed)
     else:
         simulate()

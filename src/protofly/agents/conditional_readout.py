@@ -20,8 +20,8 @@ class ConditionalReadout:
     """Map one 900 ms sample to scores using a frozen, root-ID aligned CSV."""
 
     def __init__(self, path, root_to_index, *, branch):
-        if branch not in ("descending", "direct"):
-            raise ValueError("Choose descending or direct")
+        if branch not in ("descending", "direct", "mixed"):
+            raise ValueError("Choose descending, direct or mixed")
         with open(path, newline="") as stream:
             rows = list(csv.DictReader(stream))
         self.models = []

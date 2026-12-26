@@ -41,3 +41,36 @@ PYTHONPATH=src .venv/bin/python experiments/05_learning/49zi_body.py --report
 ```
 
 The optional [readout](../src/protofly/agents/conditional_readout.py) aligns model coefficients by exact integer root ID. The validator compares single-observation inference to the batch scores and steering targets on every trial for a selected branch. The existing default steering readout stays unchanged.
+
+## 49zh results · 26 December 2026
+
+**The side decoder and direct-cell control passed. The descending match decoder failed.** Across 120 fresh observations the prefixes and early motor and monitored windows agreed. Target MBON activity dropped 53.11% for DM1 reward and 50.64% for DM4 reward, each decreasing on 20/20 matched trials. Both unrewarded totals were unchanged.
+
+| Locked score | Correct assignment observations | Correct baseline | Correct paired switches, DM1 L/R | DM4 L/R |
+|---|---:|---:|---:|---:|
+| Side from descending population | 80/80 | 40/40 | — | — |
+| Match from 20 descending cells | 58/80 | 26/40 | 8/10, 4/10 | 5/10, 3/10 |
+| Match from four direct cells | 80/80 | 40/40 | 10/10, 10/10 | 10/10, 10/10 |
+
+Both match scores rose on all ten seed averages. Only the four-cell score reliably classified individual observations. The [trial scores](49zh-scores.csv) are signed linear outputs, not probabilities. Positive predicts left for side or matched for either memory readout. The match control uses AL-MBDL1, CRE050, LHPV7c1 and PPL107.
+
+[Five of the 20 paths](49zh-path-test.csv) kept at least half a signed spike per condition at every node. The paths were right MBON09 through left CRE100 to both DNg104 cells and DNge150, right MBON09 through right LAL193 to DNge138, and right MBON02 through right CRE011 to left DNg13. Left CRE100 is distinct from the silent right CRE100 in 49zg. This exploratory result does not establish a causal relay.
+
+## 49zi results · 26 December 2026
+
+**Delayed steering and the secondary distance test passed with the direct-cell bypass.** All matched, opposite and baseline trials turned toward the stimulus. Blind replay also turned correctly on every trial. The improvement is in turn magnitude and proximity, not binary direction accuracy. Every stimulus had 10/10 positive pairs for yaw and for progress. All ten seed averages improved on both measures.
+
+| Stimulus | Yaw matched / opposite (rad) | Yaw gain (rad) | Progress matched / opposite (mm) | Progress gain (mm) |
+|---|---:|---:|---:|---:|
+| DM1 L | 2.053 / 0.134 | 1.919 | 10.191 / −2.318 | 12.509 |
+| DM1 R | 1.624 / 0.614 | 1.010 | 2.531 / −7.231 | 9.762 |
+| DM4 L | 2.053 / 0.134 | 1.919 | 10.191 / −2.318 | 12.509 |
+| DM4 R | 1.645 / 0.616 | 1.029 | 2.537 / −7.265 | 9.802 |
+
+Baseline means equalled opposite means. The largest absolute blind differences were 0.0027 rad and 0.0073 mm. Minimum mean path was 11.60 mm and minimum upright score was 0.926. Rightward progress was substantially smaller than leftward progress despite identical gain settings.
+
+The [240 observation rows](49zi-body.csv) correspond to seven distinct gait inputs, including controls. Deterministic replay reuses the same trajectory for identical inputs. The repeated successes principally measure decoding across seeds. The controller explicitly assigns greater steering gain to predicted matches. This demonstrates that the model carries usable information, while leaving native action selection, two-source preference, feedback control and reversal unresolved. [Half-strength transfer](49zj-transfer.md) failed.
+
+![Trajectories for both source sides under matched and opposite reward](49zi-paths.png)
+
+The plotted paths use the recorded positions in the initial body frame. Many traces overlap because identical commands give identical trajectories. The stars are evaluation points only. Regenerate with `.venv/bin/python experiments/05_learning/49zi_plot.py`.

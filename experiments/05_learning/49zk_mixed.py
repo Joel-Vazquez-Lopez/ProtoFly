@@ -26,5 +26,27 @@ def fit():
     pd.concat([base[base.model == "side"], model]).to_csv(LOCK, index=False)
 
 
+def validate():
+    idx = pd.read_csv(h.v.s.LOCK)["index"].to_numpy()
+    print("full intensity regression")
+    c, _, _ = h.v.records("49zh", h.SEEDS, idx)
+    val.evaluate(c, h.SEEDS, "49zh", LOCK, "49zk-full", ("mixed",), export=False)
+    print("independent half intensity")
+    c, targets, _ = h.v.records("49zk", SEEDS, idx)
+    try:
+        h.v.memory(c, targets)
+    except AssertionError:
+        print("Memory gate failed. No body export.")
+        val.evaluate(c, SEEDS, "49zk", LOCK, "49zk", ("mixed",), export=False)
+        return
+    val.evaluate(c, SEEDS, "49zk", LOCK, "49zk", ("mixed",))
+
+
 if __name__ == "__main__":
-    fit()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--validate", action="store_true")
+    if parser.parse_args().validate:
+        validate()
+    else:
+        fit()
