@@ -195,3 +195,7 @@ the body, so a closed-loop choice between a CS+ and a CS- source (exp. 50) canno
 Status of the learning phase: (1) KC -> MBON depression with the plain rule: fails on specificity (49, 49d, 49e-A);
 (2) hand-set CS+-only lesion: odour-specific MBON effect of -32%, replicated (49f, 49g); (3) that effect does not reach
 DNa02 / DNg100 (49h). The loop brain -> body -> choice is therefore not closed for learning.
+
+### [49i · Structural path trace](49i-paths.md)
+
+28 of 30 target MBONs can reach all four descending neurons in the model. Left MBON03 and MBON05 have zero outgoing weights. The next check is which cells contributed to the pooled change in 49h.

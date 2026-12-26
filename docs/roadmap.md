@@ -23,5 +23,4 @@ Last updated 26 December 2026.
 - That MBON change does not reach the steering (DNa02) or walking (DNg100) neurons (49h), so a closed-loop choice
   test with the body (experiment 50) is not run.
 
-Open: why the MBON output does not reach the descending neurons in this model, and a learning rule that is
-odour-specific without being told which neurons to change.
+[Experiment 49i](49i-paths.md) found short routes to all four descending neurons. The next step is to check which MBONs changed during 49h and whether their relays were active. An odour-specific learning rule remains open.

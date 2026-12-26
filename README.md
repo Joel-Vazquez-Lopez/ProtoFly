@@ -26,6 +26,8 @@ Experiment 49h measured responses to the same odour before and after a hand-set 
 
 The experimenters multiplied Kenyon cell → MBON weights by five and then set selected weights to zero. Selecting those cells required knowing the responses to **both** odours. Earlier learning trials applied reward directly and used hand-set depression factors. [Experiments 47–49h](docs/learning.md) explain why these results fall short of learned behaviour.
 
+[Tracing the wiring](docs/49i-paths.md) showed that 28 of 30 target MBONs have paths to all four steering and walking neurons in the model. Which of those paths carried activity during the trials remains open.
+
 ## Run locally
 
 The [unit tests](tests/) need only Python 3.11+ and pytest. From the repository root, run
