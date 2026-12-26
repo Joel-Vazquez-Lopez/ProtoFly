@@ -9,10 +9,10 @@ SEEDS, RESULTS = trials.SEEDS, trials.RESULTS
 TOL = 1e-12  # Numerical ties in normalised coordinates do not qualify.
 
 
-def read(case, seeds):
+def read(case, seeds, tag="49z"):
     rows = []
     for sd in seeds:
-        with np.load(RESULTS / f"exp49z_{case}_{sd}.npz") as r:
+        with np.load(RESULTS / f"exp{tag}_{case}_{sd}.npz") as r:
             assert r["seed"] == sd
             ids = [r[k] for k in ("kc", "targets", "motor")]
             if rows:
@@ -149,10 +149,10 @@ class Expression:
         if self.mode == "count":
             self.brain.synapses.w_[self.edges] = self.base * self.scale
 
-    def after(self, prefix, sd, o, j):
+    def after(self, prefix, sd, o, j, tag="49z"):
         if self.mode == "count":
             return
-        with np.load(RESULTS / f"exp49z_baseline_{sd}.npz") as ref:
+        with np.load(RESULTS / f"exp{tag}_baseline_{sd}.npz") as ref:
             np.testing.assert_array_equal(prefix, ref["prefix"][j, o])
         opened = self.detector.predict(prefix)[0, 0]
         self.brain.synapses.w_[self.edges] = self.base * (1 - .8 * (self.active & opened[self.j]))

@@ -10,7 +10,12 @@ SEEDS = tuple(range(49901, 49913))
 RESULTS = Path("results")
 
 
-def run(block, total, case, skip=()):
+TRANSFER_SEEDS = tuple(range(490101, 490107))
+
+
+def run(block, total, case, skip=(), transfer=False):
+    tag = "49za" if transfer else "49z"
+    intensity = .5 if transfer else 1.
     from brian2 import Hz, ms, seed
 
     brain = import_module("49l_replay")
@@ -28,7 +33,10 @@ def run(block, total, case, skip=()):
     gc.collect()
     brain.net.store("start")
     conditions = case.split(",")
-    assert len(conditions) == 1 or "baseline" not in conditions
+    if transfer:
+        assert conditions[0] == "baseline"
+    else:
+        assert len(conditions) == 1 or "baseline" not in conditions
     policies = {name: import_module("49z_policy").prepare(brain, name)
                 for name in conditions if name != "baseline"}
 
@@ -37,15 +45,15 @@ def run(block, total, case, skip=()):
         source = ("left", "right")[j]
         brain.net.restore("start")
         seed(sd)
-        brain.pgs[odour].rates = np.where(sides[odour] == source, 100, 20) * Hz
-        pg.rates = np.where(common_sides == source, 50, 10) * Hz
+        brain.pgs[odour].rates = np.where(sides[odour] == source, 100, 20) * intensity * Hz
+        pg.rates = np.where(common_sides == source, 50, 10) * intensity * Hz
         if policy is not None:
             policy.before()
         brain.net.run(300 * ms)
         times = np.asarray(brain.mon.t / ms)
         prefix = np.bincount(np.asarray(brain.mon.i)[times >= 100], minlength=len(roots))[kc]
         if policy is not None:
-            policy.after(prefix, sd, o, j)
+            policy.after(prefix, sd, o, j, tag)
         brain.net.run(700 * ms)
         times = np.asarray(brain.mon.t / ms)
         cells = np.asarray(brain.mon.i)
@@ -59,17 +67,17 @@ def run(block, total, case, skip=()):
             np.testing.assert_array_equal(ref["windows"][3, j], windows)
         return full, prefix, windows
 
-    if case == "baseline":
+    if case == "baseline" and not transfer:
         for o in range(2):
             for j in range(2):
                 simulate(49804, o, j, check=True)
         print("Reference counts and windows passed", flush=True)
-    seeds = SEEDS if case == "baseline" else SEEDS[6:]
+    seeds = TRANSFER_SEEDS if transfer else (SEEDS if case == "baseline" else SEEDS[6:])
     for sd in seeds[block::total]:
         if sd in skip:
             continue
         for name in conditions:
-            path = RESULTS / f"exp49z_{name}_{sd}.npz"
+            path = RESULTS / f"exp{tag}_{name}_{sd}.npz"
             if path.exists():
                 continue
             data = [simulate(sd, o, j, policy=policies.get(name)) for j in range(2) for o in range(2)]
@@ -87,6 +95,7 @@ if __name__ == "__main__":
     parser.add_argument("--block", type=int, default=0)
     parser.add_argument("--total", type=int, default=1)
     parser.add_argument("--skip", nargs="*", type=int, default=[])
+    parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
     assert 0 <= args.block < args.total
-    run(args.block, args.total, args.case, args.skip)
+    run(args.block, args.total, args.case, args.skip, args.transfer)

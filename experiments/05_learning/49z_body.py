@@ -9,14 +9,14 @@ SEEDS = policy.SEEDS[6:]
 NAMES = ("baseline", "local_DM1", "local_DM4")
 
 
-def simulate():
+def simulate(seeds=SEEDS, tag="49z"):
     body = import_module("49s_body")
     model = body.build_sim()
     params = np.load("results/exp42c_best.npy")
     for condition in NAMES:
-        for sd in SEEDS:
-            path = policy.RESULTS / f"exp49z_body_{condition}_{sd}.npz"
-            with np.load(policy.RESULTS / f"exp49z_{condition}_{sd}.npz") as r:
+        for sd in seeds:
+            path = policy.RESULTS / f"exp{tag}_body_{condition}_{sd}.npz"
+            with np.load(policy.RESULTS / f"exp{tag}_{condition}_{sd}.npz") as r:
                 assert r["seed"] == sd
                 windows = r["windows"]
             if path.exists():
@@ -33,18 +33,18 @@ def simulate():
             print(condition, sd, "saved", flush=True)
 
 
-def load_points():
+def load_points(seeds=SEEDS, tag="49z"):
     rows = []
     for condition in NAMES:
-        seeds = []
-        for sd in SEEDS:
-            with np.load(policy.RESULTS / f"exp49z_body_{condition}_{sd}.npz") as r:
+        series = []
+        for sd in seeds:
+            with np.load(policy.RESULTS / f"exp{tag}_body_{condition}_{sd}.npz") as r:
                 assert r["seed"] == sd
                 np.testing.assert_array_equal(r["gait"], np.load("results/exp42c_best.npy"))
-                with np.load(policy.RESULTS / f"exp49z_{condition}_{sd}.npz") as source:
+                with np.load(policy.RESULTS / f"exp{tag}_{condition}_{sd}.npz") as source:
                     np.testing.assert_array_equal(source["windows"], r["windows"])
-                seeds.append(r["points"])
-        rows.append(seeds)
+                series.append(r["points"])
+        rows.append(series)
     return np.array(rows)
 
 
@@ -67,8 +67,8 @@ def transfer(signed):
     return diff, gate
 
 
-def report():
-    signed, paths, up, passed = metrics(load_points())
+def report(seeds=SEEDS, tag="49z"):
+    signed, paths, up, passed = metrics(load_points(seeds, tag))
     for k, condition in enumerate(NAMES):
         for o, odour in enumerate(("DM1", "DM4")):
             for j, side in enumerate("LR"):
@@ -88,6 +88,9 @@ def report():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--report-only", action="store_true")
-    if not parser.parse_args().report_only:
-        simulate()
-    report()
+    parser.add_argument("--transfer", action="store_true")
+    args = parser.parse_args()
+    settings = (policy.trials.TRANSFER_SEEDS, "49za") if args.transfer else (SEEDS, "49z")
+    if not args.report_only:
+        simulate(*settings)
+    report(*settings)
