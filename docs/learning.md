@@ -4,6 +4,37 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## Learning and movement · experiments 49l–49s
+
+The original steering difference disappeared on fresh seeds. A new rule can distinguish which odour earned reward, but the size of the change in output spikes falls short. Turning is also sensitive to which sensory neurons receive input.
+
+| Test | Result | What it establishes |
+|---|---|---|
+| [49l · Fresh seeds](49l-fresh.md) | Upstream pass, steering fail | The diagnostic deletion cut DM1 output 32.09%. Steering changed in the predicted direction on 5/12 pairs. |
+| [49l · Controller replay](49l-controller.md) | Fail | The intact learning setup barely commands walking. In contrast, the movement experiments add 50 Hz BPN input and disable four connections. |
+| [49m · Local memory](49m-memory.md) | Input proxy pass | Active KCs accumulate a hand-set reward or omission trace. Estimated input removal favoured the rewarded odour for both assignments. |
+| [49n · Whole brain](49n-network.md) | Fail | On six held-out pairs the rewarded output fell 29.62% for DM1 and 27.12% for DM4, below 30%. Other-odour changes stayed below 4%. |
+| [49o · Narrow sensory inputs](49o-lateral.md) | Fail | The average motor command pointed right for both source sides under both odours. |
+| [49p · Broad input](49p-broad.md) | Pass | A large population of sensory neurons supported left and right steering with walking enabled throughout. |
+| [49q · Matched comparison](49q-attribution.md) | Secondary specificity pass | Switching reward reversed the larger response reduction for each odour in 6/6 pairs. The original deletion and new rule each removed 571 DM1 spikes on that split. |
+| [49r · 20/4 Hz mixture](49r-mixture.md) | Joint fail | Both identities passed the input test. Only DM1 could steer in both directions. |
+| [49s · Physics replay](49s-body.md) | Partial | Broad steering turned the body correctly in 12/12 trials and the DM1 blend in 11/12. The DM4 blend missed four left turns. |
+| [49t · 50/10 Hz mixture](49t-stronger.md) | Joint fail | Neural steering passed. The body turned correctly in 22/24 trials, including just 4/6 on DM4 left. Binary input specificity fell below threshold. |
+| [49u · Balanced schedules](49u-controls.md) | Pass | All 20 balanced reward schedules had smaller gaps than consistent reward on both mixtures. |
+| [49v · Spike-count trace](49v-rates.md) | Exploratory proxy pass | A count-based update recovered the input-level distinction for the stronger mixture on the same recordings. |
+| [49w · Fresh replication](49w-repeat.md) | Component tests passed | Both odours steered, all 24 body replays turned correctly and the count rule separated estimated KC inputs. Body replays used the baseline brain. |
+| [49x · Count rule in the walking model](49x-expression.md) | Fail | Both reward effects fell short of 30%. Rewarding DM1 also reduced the DM4 response by 12.39%. |
+
+**Decision.** Keep experiment 50 on hold. The input proxy is useful for screening candidates but overstates how close this model is to the output criterion. Preserve the movement configuration as a baseline for future memory tests. The next question is how much of the unrewarded change is already present in overlapping KC input and how much appears downstream. Use independent seeds for any new rule.
+
+### Reproducing this sequence
+
+Use the [local files and environment](../README.md#run-locally). Run [49j](49j-activity.md#reproduction) and [49l](49l-fresh.md#reproduction-and-run-details) first. The reports above give the subsequent commands and dependencies. Raw counts, logs and body trajectories stay under the ignored `results/` directory. The movement tests require the local 42c gait. The data-free experiment checks need NumPy, pandas, SciPy and pytest in the brain environment.
+
+```sh
+PYTHONPATH=src python -m pytest -q tests experiments/05_learning/*_checks.py
+```
+
 ## Experiment 47 (written before running): are the ingredients present?
 
 See the experiment header for conditions. Ready for plasticity if KC coding is sparse (< 20% of KCs per odour) and

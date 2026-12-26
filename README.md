@@ -12,21 +12,21 @@
 | :--- | :--- |
 | [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
-| [Learning](docs/learning.md) | **Blocked at step 3 of 9.** The learning rule also weakened the response to the unrewarded odour. The two-source choice test and group experiments remain unrun. |
+| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** Changing which odour earned reward changed the mushroom body response. The two-source learned choice test and group experiments remain unrun. |
 
-### Where the learning signal stops
+### Steering with two distinct odours
 
-Experiment 49h measured responses to the same odour before and after a hand-set change to mushroom body inputs. The criterion for a downstream effect required at least a 20% change in steering or walking neuron activity.
+**46 of 48 body replays turned toward the stimulated side.** Each odour combined its own sensory channel with a shared component. The first run missed two left turns for DM4. On [fresh seeds](docs/49w-repeat.md), all 24 turns were correct. The brain received fixed sensory input for each trial, then a simulated body replayed the recorded commands for 0.9 seconds. These trials test steering without live sensory feedback or learned preference.
 
-| Response to the rewarded odour | Before → after, mean spikes | Change |
-| :--- | ---: | ---: |
-| Target mushroom body output neurons (MBONs) | 314 → 215 | **−32%** |
-| Steering (DNa02, both sides) | 125 → 128 | +3% |
-| Walking (DNg100, both sides) | 2.3 → 2.3 | 0% |
+![Body trajectories for both odours in the initial and repeated tests](docs/49w-trajectories.png)
 
-The experimenters multiplied Kenyon cell → MBON weights by five and then set selected weights to zero. Selecting those cells required knowing the responses to **both** odours. Earlier learning trials applied reward directly and used hand-set depression factors. [Experiments 47–49h](docs/learning.md) explain why these results fall short of learned behaviour.
+### Testing odour memory
 
-[Tracing the wiring](docs/49i-paths.md) showed that 28 of 30 target MBONs have paths to all four steering and walking neurons in the model. The [cell-by-cell replay](docs/49j-activity.md) traced **48% of the net spike loss to four MBON07 cells**. Left steering activity fell 6.2% and right activity rose 9.4%. Neither cleared the threshold. [The input audit](docs/49k-inputs.md) explains why the side with more lost spikes had the smaller proportional drop.
+An early hand-set deletion reduced the target mushroom body output by 32%. Its apparent steering effect [failed to replicate](docs/49l-fresh.md) on 12 new seed pairs. Later tests supplied a reward bit directly and updated weights using each Kenyon cell’s own activity. The model still needs a working route from sugar sensing to reward.
+
+In [49n](docs/49n-network.md), the response fell more for the rewarded odour in all six paired comparisons for each assignment. The reductions of 29.62% and 27.12% both missed the 30% criterion. [The matched comparison](docs/49q-attribution.md) shows that the earlier deletion missed the same criterion on these seeds.
+
+[49x](docs/49x-expression.md) tested a spike-count rule in the movement setup. Rewarding DM1 reduced its response by **21.50%** and the other odour by **12.39%**. Rewarding DM4 reduced its response by **19.69%** and the other odour by **4.36%**. Neither assignment passed. [Read the experiment sequence](docs/learning.md) for the controls, settings and trial tables.
 
 ## Run locally
 
