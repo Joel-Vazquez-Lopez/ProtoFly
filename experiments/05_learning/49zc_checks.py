@@ -57,3 +57,10 @@ def test_edge_loss_requires_every_stratum_and_nine_seeds():
     cut[:] = 0
     cut[:2] = intact[:2]
     assert not gate(intact, cut)[2]
+
+
+def test_ipsilateral_reverses_with_source():
+    combine = import_module("49zf_bilateral").summaries
+    data = combine(np.array([[[5, 6], [1, 2]]]), np.array([[[1, 2], [5, 6]]]))
+    np.testing.assert_array_equal(data["ipsi_minus_contra"], np.full((1, 2, 2), 4))
+    np.testing.assert_array_equal(data["common"], [[[3, 4], [3, 4]]])
