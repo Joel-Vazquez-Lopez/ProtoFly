@@ -61,3 +61,39 @@ def test_prefix_and_shared_accounting():
     np.testing.assert_allclose(shared[0, ::2], .8 * 9)
     assert not total[0, 1::2].any()
     assert np.array_equal(opened, detector.predict(x))
+
+
+def test_output_bounds():
+    report = import_module("49z_report")
+    base = np.full((12, 2), 100)
+    count = np.tile([[75, 108], [92, 75]], (12, 1, 1)).transpose(1, 0, 2)
+    local = np.tile([[70, 96], [104, 70]], (12, 1, 1)).transpose(1, 0, 2)
+    assert report.evaluate(base, count, local, base) == [True, True, True]
+    local[0, 0, 1] -= 1
+    local[1, 0, 1] += 1
+    assert report.evaluate(base, count, local, base-10) == [False, False, False]
+
+
+def test_body_signs_and_transfer():
+    body = import_module("49z_body")
+    points = np.zeros((3, 6, 2, 2, 19, 4))
+    points[..., 0] = np.linspace(0, 6, 19)
+    points[..., 3] = 1.
+    points[:, :, 0, :, -1, 2] = .3
+    points[:, :, 1, :, -1, 2] = -.3
+    scores, _, _, sides = body.metrics(points)
+    assert sides.all()
+    assert not body.transfer(scores)[1].any()
+    scores[1, :, :, 0] += .2
+    scores[2, :, :, 1] += .2
+    assert body.transfer(scores)[1].all()
+    scores[1, :3, 1, 0] -= .2
+    assert body.transfer(scores)[1].tolist() == [False, True]
+
+
+def test_literal_validation_on_all_balanced_masks():
+    # A perfectly separable odour code must not classify arbitrary pair labels.
+    bits = policy.schedules()
+    features = np.tile(np.eye(2), (12,1))
+    assert not policy.eligible(features, bits).any()
+    assert not any(explicit(features, b) for b in bits)
