@@ -11,3 +11,7 @@ Count [100,1000) ms. Primary effect per seed is B minus A in DNa02 left minus ri
 - Upstream gate from 49h on pooled counts, DM1 target MBON loss ≥30% and absolute DM4 change <10%. Report this separately even if steering fails.
 
 Report paired values, mean and 95% Student t intervals across seed differences, exact one-sided sign tails against probability 0.5 (ties treated as failures), side-specific means, walking totals and individual sides. Save 18 consecutive 50 ms windows and whole-brain counts locally. Treat failure as lack of replication at these criteria, not proof of no effect. If steering passes, check whether the signal survives the movement controller. If steering fails, test whether the same inputs can support reward-specific memory in held-out trials before more body work. This diagnostic cannot unlock experiment 50.
+
+### Seed correction before any new paired result
+
+The initial process was launched with 49101–49112. On reviewing 49 and 49d, I found 49101–2 were used for training there. Exclude both unconditionally and shift the entire fixed range to **49103–49114**. The first process may finish its original range, with only 49103–12 retained, then the corrected script resumes for 49113–14. No outcomes informed this correction. All other criteria stand.
