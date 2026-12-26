@@ -1,0 +1,9 @@
+# 49ze · Does a direct MBON connection carry the effect?
+
+## Plan before intervention
+
+Run if at least one of the four direct targets passes 49zc. Pick the first passing direct target in the frozen discovery ranking. Test only its listed strongest direct edge. This tests neural transmission even if 49zd fails. If an action also passes 49zd, replay the intervention through the same gait for that endpoint. Do not infer behavioural mediation from neural effects alone.
+
+Preserve paired draws, training, weights and all settings from 49zc through 300 ms. At the same boundary as the memory update, set the selected edge weight to zero for the remaining 700 ms. Run both reward assignments in all four conditions for all ten seeds (80 trials). Use intact 49zc trials as paired controls. Verify the edge endpoints, nonzero weight, identical KC prefixes and first four motor and candidate bins against intact trials. Do not assume the opposite reward response stays at the intact baseline after cutting the edge.
+
+Primary quantity is the signed matched-minus-opposite contrast intact minus the same contrast cut. Orient by the discovery sign. Require loss of ≥50% of the intact mean contrast in each odour × source-side combination and positive loss in ≥9 of 10 seed averages (one-sided sign tail 11/1024 or smaller, ties against). Require that the matched-versus-opposite reduction in pooled target MBON spikes stays ≥30% for both odours under the cut. Report raw means under both assignments to identify floor or ceiling effects. These cutoffs are hand-set. Apply the same loss criteria separately to any passing action, oriented by its intact direction. A pass establishes dependence under this manipulation in these simulated trials only. The same seeds are deliberately reused for paired contrasts, so this is not independent replication. A failed gate does not rule out parallel inputs.
