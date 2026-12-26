@@ -13,7 +13,9 @@ RESULTS = Path("results")
 TRANSFER_SEEDS = tuple(range(490101, 490107))
 
 
-def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False, active=False, mixed=False):
+def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False, active=False, mixed=False, bank=None):
+    if bank:
+        assert downstream and not any((transfer, cut, active, mixed))
     if mixed:
         assert downstream and not cut and not active
     if active:
@@ -28,7 +30,9 @@ def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False
         tag = "49zh"
     if mixed:
         tag = "49zk"
-    intensity = .5 if transfer or mixed else 1.
+    if bank:
+        tag = "49zl_"+bank
+    intensity = .5 if transfer or mixed or bank == "far" else 1.
     from brian2 import Hz, ms, seed
 
     brain = import_module("49l_replay")
@@ -113,6 +117,9 @@ def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False
         seeds = import_module("49zh_active").SEEDS
     if mixed:
         seeds = import_module("49zk_mixed").SEEDS
+    if bank:
+        start = 490501 if bank == "near" else 490601
+        seeds = range(start, start+10)
     for sd in seeds[block::total]:
         if sd in skip:
             continue
@@ -142,6 +149,7 @@ if __name__ == "__main__":
     parser.add_argument("--cut", action="store_true")
     parser.add_argument("--active", action="store_true")
     parser.add_argument("--mixed", action="store_true")
+    parser.add_argument("--bank", choices=["near", "far"])
     args = parser.parse_args()
     assert 0 <= args.block < args.total
-    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream, args.cut, args.active, args.mixed)
+    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream, args.cut, args.active, args.mixed, args.bank)
