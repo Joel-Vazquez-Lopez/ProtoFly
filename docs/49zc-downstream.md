@@ -38,3 +38,21 @@ git diff --exit-code docs/49zc-candidates.csv
 PYTHONPATH=src .venv/bin/python experiments/05_learning/49z_trials.py baseline,local_DM1,local_DM4 --downstream
 .venv/bin/python experiments/05_learning/49zc_validate.py
 ```
+
+## Fresh results · 26 December 2026
+
+**Four direct targets replicated. No descending nominee passed.** The 120 simulations matched through the prefix checks, including candidate and motor bins. Rewarded target MBON spikes decreased by 51.56% and 51.39% under DM1 and DM4 reward respectively, with 20/20 decreases each. Unrewarded spikes increased by 0.041% and 0% respectively. Both assignments passed.
+
+Values are matched minus opposite spike counts. L and R refer to the source. Hits count seed averages in the predicted direction. Onsets give the start of the first qualifying 50 ms window in simulation time, with the update at 300 ms. A dash means no window qualified. The [full table](49zc-test.csv) includes both baseline comparisons and uses −1 for absent onset.
+
+| Anatomical target | DM1 L | DM1 R | DM4 L | DM4 R | Hits | Onset ms | Result |
+|---|---:|---:|---:|---:|---:|---:|---|
+| AL-MBDL1 left | +21.1 | +31.0 | +21.8 | +28.9 | 10 | 300 | pass |
+| CRE050 right | +16.7 | +13.1 | +15.3 | +11.6 | 10 | 300 | pass |
+| LHPV7c1 right | +9.9 | +9.0 | +10.7 | +9.9 | 10 | 300 | pass |
+| PPL107 right | −19.1 | −7.8 | −19.1 | −11.1 | 10 | 350 | pass |
+| DNp68 left | −3.3 | −1.6 | −3.9 | −2.6 | 10 | — | fail |
+| DNa10 left | −5.1 | 0.0 | −3.8 | −3.6 | 8 | 350 | fail |
+| DNg104 left | −6.1 | −1.6 | −4.1 | −3.5 | 10 | 450 | fail |
+
+Every descending nominee missed the two-spike minimum on right-source DM1. DNa10 also missed the seed test. This screen can miss distributed or side-specific effects. The locked shortest paths were MBON09 → AL-MBDL1 and LHPV7c1, MBON24 → CRE050, MBON04 → PPL107, MBON05 → MBON33 → DNp68, MBON05 → AOTU063a → DNa10 and MBON21 → CRE100 → DNg104. Only the first connection is tested by [49ze](49ze-edge.md).

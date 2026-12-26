@@ -16,3 +16,18 @@ Run after 49zc. The body script verifies cached gait parameters and neural input
 PYTHONPATH=src:experiments/05_learning .venv-body/bin/python -c 'import importlib; importlib.import_module("49z_body").simulate(range(490201,490211),"49zc")'
 .venv/bin/python experiments/05_learning/49zd_action.py
 ```
+
+## Results · 26 December 2026
+
+**No endpoint passed.** The fresh simulations passed the memory checks. The body positions and orientations agreed through 300 ms. The minimum upright score was 0.903. In 40/40 matched pairs at least one clipped steering target changed. Walking state changed in only 1/40 pairs. The controller spent 0%, 0% and 0.36% of post-update windows stopped under baseline, DM1 reward and DM4 reward respectively.
+
+| Matched minus opposite | DM1 L | DM1 R | DM4 L | DM4 R | Seeds positive / negative / tied |
+|---|---:|---:|---:|---:|---:|
+| Speed, mm/s | +0.037 | +0.167 | −0.172 | +0.544 | 5 / 5 / 0 |
+| Fraction below 1 mm/s | 0 | −0.029 | −0.007 | +0.043 | 3 / 3 / 4 |
+| Turn onsets/s | −0.143 | 0 | −1.286 | −0.429 | 5 / 5 / 0 |
+| Persistence | −0.004 | +0.011 | +0.007 | +0.044 | 6 / 4 / 0 |
+
+All four opposite controls stayed below the limits. A change in the steering sequence does not imply a reliable action. The walking gate was almost continuously open, leaving little room to detect an increase in walking time. There is no qualifying outcome for behavioural mediation.
+
+The [complete comparison](49zd-test.csv) includes both historical sets as descriptive rows. L1, L4, R1, R4 label source and odour. In 49z, steering changed in 23/24 pairs and walking in 2/24, with 23/24 changing either. In 49za these counts were 24, 2 and 24. Minimum upright scores were 0.913 and 0.905 respectively. Stop fractions in baseline, DM1 and DM4 order were 0%, 0.30%, 0.89% at full intensity and 0.60%, 0%, 0.60% at half intensity.

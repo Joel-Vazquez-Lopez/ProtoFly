@@ -13,9 +13,13 @@ RESULTS = Path("results")
 TRANSFER_SEEDS = tuple(range(490101, 490107))
 
 
-def run(block, total, case, skip=(), transfer=False, downstream=False):
+def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False):
+    assert not cut or downstream
     assert not (transfer and downstream)
     tag = "49zc" if downstream else "49za" if transfer else "49z"
+    if cut:
+        assert case == "local_DM1,local_DM4"
+        tag = "49ze"
     intensity = .5 if transfer else 1.
     from brian2 import Hz, ms, seed
 
@@ -28,6 +32,13 @@ def run(block, total, case, skip=(), transfer=False, downstream=False):
     np.testing.assert_array_equal(targets, np.load(RESULTS / "exp49j.npz")["sources"])
     sides = {o: brain.ann.set_index("root_id").side.reindex(roots[brain.glom[o]]).to_numpy()
              for o in OD}
+    if cut:
+        choice = import_module("49ze_edge").choice()
+        source_root = int(choice.path.split(" / ")[0])
+        edge = np.flatnonzero((brain.circ.pre_root_id.to_numpy() == source_root) &
+                              (brain.circ.post_root_id.to_numpy() == choice.root))
+        assert len(edge) == 1 and brain.synapses.w_[edge[0]] != 0
+        print("Cut after prefix", source_root, choice.root, edge, flush=True)
     # The simulator owns the compiled connections. Release the raw frames.
     import gc
     del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
@@ -41,7 +52,7 @@ def run(block, total, case, skip=(), transfer=False, downstream=False):
             rows = list(csv.DictReader(handle))
         tracked = np.array([int(r["index"]) for r in rows])
         np.testing.assert_array_equal(roots[tracked], [int(r["root"]) for r in rows])
-    if transfer or downstream:
+    if (transfer or downstream) and not cut:
         assert conditions[0] == "baseline"
     else:
         assert len(conditions) == 1 or "baseline" not in conditions
@@ -61,7 +72,11 @@ def run(block, total, case, skip=(), transfer=False, downstream=False):
         times = np.asarray(brain.mon.t / ms)
         prefix = np.bincount(np.asarray(brain.mon.i)[times >= 100], minlength=len(roots))[kc]
         if policy is not None:
-            policy.after(prefix, sd, o, j, tag)
+            policy.after(prefix, sd, o, j, "49zc" if cut else tag)
+        if cut:
+            assert brain.synapses.w_[edge[0]] != 0
+            brain.synapses.w_[edge] = 0
+            assert brain.synapses.w_[edge[0]] == 0
         brain.net.run(700 * ms)
         times = np.asarray(brain.mon.t / ms)
         cells = np.asarray(brain.mon.i)
@@ -96,6 +111,8 @@ def run(block, total, case, skip=(), transfer=False, downstream=False):
             data = [simulate(sd, o, j, policy=policies.get(name)) for j in range(2) for o in range(2)]
             arrays = {key: np.stack(rows).reshape(2, 2, *rows[0].shape).astype(np.int32)
                       for key, rows in zip(("counts", "prefix", "windows", "bins"), zip(*data))}
+            if cut:
+                arrays["cut_roots"] = np.array([source_root, choice.root])
             temp = path.with_suffix(".tmp.npz")
             np.savez_compressed(temp, **arrays, tracked=tracked, seed=sd, motor=motor, kc=kc, targets=targets)
             temp.replace(path)
@@ -110,6 +127,7 @@ if __name__ == "__main__":
     parser.add_argument("--skip", nargs="*", type=int, default=[])
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--downstream", action="store_true")
+    parser.add_argument("--cut", action="store_true")
     args = parser.parse_args()
     assert 0 <= args.block < args.total
-    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream)
+    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream, args.cut)

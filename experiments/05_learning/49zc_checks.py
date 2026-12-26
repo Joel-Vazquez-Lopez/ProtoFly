@@ -44,3 +44,16 @@ def test_hysteresis():
     walk, turn = a.commands(w)
     assert walk[:4].tolist() == [True, False, False, True]
     assert turn[0] == 1
+
+
+def test_edge_loss_requires_every_stratum_and_nine_seeds():
+    gate = import_module("49ze_edge").loss_gate
+    intact = np.full((10, 2, 2), 10.)
+    cut = intact*.4
+    cut[0] = intact[0]
+    assert gate(intact, cut)[2]
+    cut[:, 0, 0] = 6
+    assert not gate(intact, cut)[2]
+    cut[:] = 0
+    cut[:2] = intact[:2]
+    assert not gate(intact, cut)[2]
