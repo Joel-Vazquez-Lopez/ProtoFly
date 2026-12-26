@@ -7,3 +7,12 @@ Use the unchanged 49s gait and motor mapping, with no input from the seven candi
 On the final 700 ms (14 windows), measure mean planar path speed in mm/s, fraction of windows below 1 mm/s as a stopping proxy, rate of entries into turns (absolute yaw change ≥0.1 rad per window, include the preceding window for onset detection) per second and persistence (net displacement divided by path length, zero for zero path). Hand-set minimum changes are respectively 1 mm/s, 0.10, 1 onset/s and 0.05. Report the fraction of windows with the controller in stop mode and the fraction of trials with any changed steering command or walking state to locate losses in the mapping.
 
 For a pass require the same direction and at least the minimum change for all four odour × side means of matched minus opposite. Require all ten seed averages to agree strictly in sign (two-sided sign test, ties against, Bonferroni 0.05/4). Require opposite minus baseline below half the minimum in absolute value per odour. Do not select or tune thresholds after inspection. Only a passing endpoint can motivate behavioural mediation in 49ze. Otherwise test neural transmission if 49zc replicates. These open-loop measurements cannot establish choice.
+
+## Reproduction
+
+Run after 49zc. The body script verifies cached gait parameters and neural inputs. Replays can also run one completed seed at a time.
+
+```sh
+PYTHONPATH=src:experiments/05_learning .venv-body/bin/python -c 'import importlib; importlib.import_module("49z_body").simulate(range(490201,490211),"49zc")'
+.venv/bin/python experiments/05_learning/49zd_action.py
+```

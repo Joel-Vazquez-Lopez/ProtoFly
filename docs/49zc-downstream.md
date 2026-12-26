@@ -17,3 +17,24 @@ Per candidate require ≥2 signed mean spikes in **each** of the four combinatio
 ### Decision
 
 A replicated signal outside the MBON population supports a downstream readout. A replicated descending signal motivates a test of the effect of those cells on actions. If the descending gate fails, check other motor measures before intervening. Keep the two-source choice and reversal experiments gated. The simulated animal has no body feedback during these recordings.
+
+## Discovery
+
+The table gives eligible cells screened and the number meeting both thresholds. Sensory exclusions include sensory ascending neurons.
+
+| Edges | Other screened | Other qualified | Descending screened | Descending qualified |
+|---|---:|---:|---:|---:|
+| 1 | 959 | 69 | 1 | 0 |
+| 2 | 10,892 | 104 | 306 | 3 |
+| 3 | 31,693 | 1 | 716 | 0 |
+
+The [locked list](49zc-candidates.csv) contains IDs, signed routes, directions, seed counts and minimum signed means at both intensities. AL-MBDL1, CRE050 and LHPV7c1 were predicted to increase and PPL107 to decrease. The three descending nominees DNp68, DNa10 and DNg104 were all annotated left and predicted to decrease. At half intensity only AL-MBDL1 still cleared the two-spike minimum across all four combinations. DNa10 reversed in at least one combination. Anatomical side and stimulus side are separate variables.
+
+From the repository root with the same local inputs as 49z, run these steps in order. The screen regenerates the lock, so compare against the committed file before validation.
+
+```sh
+.venv/bin/python experiments/05_learning/49zc_screen.py
+git diff --exit-code docs/49zc-candidates.csv
+PYTHONPATH=src .venv/bin/python experiments/05_learning/49z_trials.py baseline,local_DM1,local_DM4 --downstream
+.venv/bin/python experiments/05_learning/49zc_validate.py
+```
