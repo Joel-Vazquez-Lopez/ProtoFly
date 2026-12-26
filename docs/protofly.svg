@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="276" viewBox="0 0 1120 276" role="img" aria-label="ProtoFly — From connectome to communication">
+<defs>
+  <linearGradient id="sky"><stop stop-color="#081627"/><stop offset="1" stop-color="#103645"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#94efdf" opacity=".19"/></pattern>
+  <g id="half" stroke="#8befd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 -43L46 -65 62 -101 84 -115M18 -17L74 -34 119 -23 146 -32M13 -3L70 22 107 84 135 99M7 -88L19 -109" fill="none"/>
+    <ellipse cx="22" cy="-69" rx="14" ry="19" fill="#ff956e" stroke="#ffc3a0" transform="rotate(-18 22 -69)"/>
+    <path d="M16 -33C44 -23 146 41 156 85C165 129 97 120 68 78Q36 39 16 -33Z" fill="#185568"/>
+    <path d="M16 -33L87 29 147 104M87 29L114 22M50 0L63 43 118 109M63 43L87 29M103 88L125 76 147 64" fill="none" stroke-width="1.5"/>
+    <g fill="#ccfff3" stroke="none"><circle cx="87" cy="29" r="5"/><circle cx="63" cy="43" r="4"/><circle cx="125" cy="76" r="4"/><circle cx="46" cy="-65" r="4"/><circle cx="74" cy="-34" r="4"/><circle cx="84" cy="-115" r="3"/></g>
+  </g>
+</defs>
+<rect width="1120" height="276" rx="18" fill="url(#sky)"/>
+<rect width="1120" height="276" rx="18" fill="url(#grid)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+  <text x="60" y="146" font-size="102" font-weight="700" letter-spacing="-5" fill="#f3faf9">Proto<tspan fill="#84efd6">Fly</tspan></text>
+  <text x="65" y="202" font-size="30" fill="#d3e6ee">From connectome to communication</text>
+</g>
+<g transform="translate(857 138) rotate(3)">
+  <g fill="#102938" stroke="#8befd6" stroke-width="3">
+    <ellipse cy="45" rx="24" ry="55"/>
+    <path d="M-23 34Q0 45 23 34M-23 52Q0 63 23 52M-20 70Q0 81 20 70M-14 86Q0 93 14 86" fill="none" stroke-width="6"/>
+    <ellipse cy="-20" rx="30" ry="42"/><ellipse cy="-70" rx="28" ry="23"/>
+  </g>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#half"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#half" transform="scale(-1 1)"/>
+</g>
+</svg>

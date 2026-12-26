@@ -1,89 +1,60 @@
-# ProtoFly
+# ![ProtoFly — From connectome to communication](docs/protofly.svg)
 
-**From connectome to communication.**
+**Can digital fruit flies invent signals together?** ProtoFly starts with the wiring of a fruit fly brain. The long-term test is whether five flies can learn to coordinate without a shared vocabulary, predefined signals or a language-specific objective.
 
-ProtoFly explores whether populations of connectome-constrained digital
-*Drosophila* can develop structured communication through non-linguistic
-interaction alone.
+[Research question](docs/research_question.md) · [Roadmap](docs/roadmap.md) · [Experiment log](docs/learning.md) · [Run locally](#run-locally)
 
-## Core question
+## What one fly can do
 
-Can communication emerge in artificial agents whose neural architecture is
-constrained by the biological connectome of the fruit fly, without providing
-predefined words, symbols, syntax, or linguistic representations?
+**8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
 
-## Principle
+| Stage | What the experiments show |
+| :--- | :--- |
+| [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
+| [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
+| [Learning](docs/learning.md) | **Blocked at step 3 of 9.** The learning rule also weakened the response to the unrewarded odour. The two-source choice test and group experiments remain unrun. |
 
-ProtoFly begins with **no language**.
+### Where the learning signal stops
 
-The agents are not given:
+Experiment 49h measured responses to the same odour before and after a hand-set change to mushroom body inputs. The criterion for a downstream effect required at least a 20% change in steering or walking neuron activity.
 
-- words or tokens
-- semantic labels
-- predefined signals
-- grammar
-- language-specific objectives
+| Response to the rewarded odour | Before → after, mean spikes | Change |
+| :--- | ---: | ---: |
+| Target mushroom body output neurons (MBONs) | 314 → 215 | **−32%** |
+| Steering (DNa02, both sides) | 125 → 128 | +3% |
+| Walking (DNg100, both sides) | 2.3 → 2.3 | 0% |
 
-Any communicative convention must emerge through interaction, learning, and
-the need to coordinate behaviour.
+The experimenters multiplied Kenyon cell → MBON weights by five and then set selected weights to zero. Selecting those cells required knowing the responses to **both** odours. Earlier learning trials applied reward directly and used hand-set depression factors. [Experiments 47–49h](docs/learning.md) explain why these results fall short of learned behaviour.
 
-## Roadmap
+## Run locally
 
-1. Reconstruct a connectome-constrained digital Drosophila.
-2. Validate neural and sensory dynamics.
-3. Introduce biologically plausible learning.
-4. Validate learning in a single digital fly.
-5. Create a population of five independently learning flies.
-6. Introduce tasks requiring information transfer.
-7. Measure the emergence of shared signalling conventions.
-8. Test compositionality, productivity, and other language-like properties.
-9. Identify the neural mechanisms and architectural limits underlying these transitions.
+The [unit tests](tests/) need only Python 3.11+ and pytest. From the repository root, run
 
-## Status
+```sh
+PYTHONPATH=src python -m pytest -q
+```
 
-Phase 0 (a connectome-constrained digital fly, validated as far as the data allow) is closed out, a NeuroMechFly body
-works, and the project is at **step 3, learning, which is blocked**. Details and numbers are in
-[docs/roadmap.md](docs/roadmap.md).
+For brain experiments, supply the following files separately. Paths are relative to the repository root.
 
-What works:
+```text
+data/raw/flywire/neurons.csv.gz
+data/raw/flywire/connections_princeton.csv.gz
+../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv
+```
 
-- A whole-brain leaky integrate-and-fire model built from the FlyWire connectome (Brian2).
-- A body (NeuroMechFly, flygym 2.1.1) with a gait trained here. With a documented diagnostic lesion the brain steers
-  the body towards an odour source, and 8 of 10 flies reach a food patch, stop on it and feed
-  ([docs/embodiment.md](docs/embodiment.md)).
+To reproduce the first learning test in a Python environment, run
 
-What does not work yet:
+```sh
+python -m pip install -e .
+PYTHONPATH=src python experiments/05_learning/49_mb_learning.py
+```
 
-- Odour-reward learning. The plain mushroom-body plasticity rule is not odour-specific, and a hand-set odour-specific
-  lesion does not change steering or walking ([docs/learning.md](docs/learning.md)).
+Body experiments also require FlyGym 2.1.1. We used a separate environment for them.
 
-Every experiment has its plan and pass criteria written before it runs, failures are reported as failures, and
-anything set by hand is labelled as such in the result that uses it.
+## Explore the project
 
-## Repository layout
+- [Model code](src/protofly/) covers the connectome, neurons, sensors, environment and body.
+- [Experiment scripts](experiments/) are numbered by phase. Match the number to the [research notes](docs/) for the plan, pass criteria, hand-set parameters and results.
+- [Archived outputs](docs/archive/) cover experiments 22–24. Current raw logs stay local in `results/`.
 
-| Path | Contents |
-|---|---|
-| `src/protofly/` | Library: connectome loading and network building, LIF neurons, sensory and environment modules, body and gait code |
-| `experiments/` | Numbered experiment scripts, grouped by phase. Each script's header states its question and how to run it |
-| `docs/` | Research question, roadmap, and the write-up of each phase, with all results tables |
-| `docs/archive/` | Early raw result files (experiments 22-24) |
-| `tests/` | Unit tests for the pure modules (`PYTHONPATH=src pytest`) |
-
-## Running experiments
-
-The data are not in this repository. Experiments expect, relative to the repository root:
-
-- `data/raw/flywire/neurons.csv.gz` and `data/raw/flywire/connections_princeton.csv.gz` (FlyWire connectivity),
-- `../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv` (FlyWire annotations).
-
-Brain-only experiments run in a Python 3.11+ environment with `pip install -e .`. Body experiments additionally need
-flygym 2.1.1 (the scripts were run in a separate environment). Each script is run from the repository root, for example:
-
-    PYTHONPATH=src python experiments/05_learning/49_mb_learning.py
-
-Raw per-run outputs go to `results/`, which is git-ignored; the tables that matter are in `docs/`.
-
-## Licence
-
-See [LICENSE](LICENSE).
+The [licence file](LICENSE) is currently empty.
