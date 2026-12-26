@@ -1,0 +1,7 @@
+# 49r · Can a common odour component support steering while preserving identity?
+
+## Conditional plan before running
+
+If either narrow channel in 49o fails but broad input in 49p passes, test one fixed mixture. Early 49o trials suggested right bias and early broad trials showed large steering contrasts. Use six new paired seeds 49601–6. Keep the 49o movement settings and narrow cells at 100/20 Hz. Add a common component on the broad antennal population excluding both DM1 and DM4 types, at 20/4 Hz (one fifth of the narrow rate, hand-set). Use the same common component for both odours and both reward assignments. This is a designed sensory stimulus. It gives no reward or correct action to the motor circuit.
+
+Require all 49o walking and steering gates separately for both mixtures. Additionally check whether KC activity still distinguishes the odours under the 49m input proxy. Train on both sides for seeds 49601–3 (six pairs ordered by seed, then left/right), test both sides for 49604–6. Keep the 49m update and gates unchanged for both reward assignments and alternating control. Report the six held-out values per assignment. There are only three independent test seeds because the sides are paired. Report KC active fraction per mixture and side. No MBON weights are changed in the spiking simulation. A joint pass supports a subsequent test of reward learning in a movement context. A failure leaves that combination unvalidated.
