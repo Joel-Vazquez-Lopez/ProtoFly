@@ -128,3 +128,28 @@ CS-). PAM-compartment MBON spikes, depression factor 0.5, seeds 1-3:
 Against the stated prediction: B hits CS- less than A (yes: -1% vs -33%); C changes nothing (yes); B lowers CS+ "clearly"
 (no: -9%). Pass for odour-specific learning (CS+ >= -30%, CS- > -10%): not met by A or B. About 1/4 of the CS+ drop
 in A comes from CS+-only KCs; the rest comes through shared KCs.
+
+### Exp. 49f plan (26 Dec 2026, written before running): stronger depression on the CS+-only KCs
+A sweep, all results reported whatever they show: condition B (CS+-only KCs) and its control C (random, same size) at
+depression factors 0.25 and 0 (0.5 done in 49e), for KCSCALE 3 and 5 (hand-set). Pass as before: CS+ falls >= 30% and
+CS- falls < 10% in B, with C unchanged (within +-5%). Script: experiments/05_learning/49f_sweep.py.
+
+### Exp. 49f result (26 Dec 2026)
+Logs: results/exp49f_kc3.log, results/exp49f_kc5.log. B = depress CS+-only KCs (114 KCs), C = random size-matched control.
+| KCSCALE | factor | B: CS+ | B: CS- | C: CS+ / CS- |
+|---:|---:|---|---|---|
+| 3 | 0.5 (49e) | -9% | -1% | 0% / 0% |
+| 3 | 0.25 | -21% | +3% | 0% / 0% |
+| 3 | 0 | -19% | +1% | 0% / 0% |
+| 5 | 0.5 | not run | not run | not run |
+| 5 | 0.25 | -26% | 0% | 0% / 0% |
+| 5 | 0 | -32% | 0% | 0% / 0% |
+Pass rule (CS+ <= -30%, CS- within -10%, control within +-5%): met in exactly one of five cells tried: KCSCALE 5, factor 0
+(the strongest setting of both knobs), CS+ -32%, CS- 0%, control 0%. The margin over the threshold is 2 points.
+Caveats, stated plainly: (1) the depressed set (CS+-only KCs) is defined using the CS- response too, which a fly cannot
+know, so this is a hand-set odour-specific lesion, not the plain plasticity rule; the plain rule (49, 49d, 49e-A) always
+lowered CS- by 33-56%. (2) factor 0 removes those synapses completely, which is not a depression of 50%. (3) Single
+set of seeds (1-3) and one odour pair (DM1 / DM4). (4) The scale of 5 and factor 0 were picked from a sweep, not stated
+beforehand as the winner.
+Decision: exp. 50 (learning in the body) stays NOT started. Its condition was that exp. 49 passes with the plain rule;
+it did not. What exists is an odour-specific effect that needs a hand-set lesion.
