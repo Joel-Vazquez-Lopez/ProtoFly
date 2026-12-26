@@ -1,0 +1,89 @@
+"""Paired movement-configured Brian2 trials. See docs/49z-context.md."""
+import argparse
+from importlib import import_module
+from pathlib import Path
+
+import numpy as np
+
+OD = ("DM1", "DM4")
+SEEDS = tuple(range(49901, 49913))
+RESULTS = Path("results")
+
+
+def run(block, total, case, skip=()):
+    from brian2 import Hz, ms, seed
+
+    brain = import_module("49l_replay")
+    mix = import_module("49r_mixture")
+    motor, pg, common_sides = mix.lateral.prepare(brain, mix.add_common)
+    roots = np.array(sorted(brain.index))
+    kc, targets = brain.kc, brain.mb_pam
+    np.testing.assert_array_equal(kc, np.load(RESULTS / "exp49l_49103.npz")["kc"])
+    np.testing.assert_array_equal(targets, np.load(RESULTS / "exp49j.npz")["sources"])
+    sides = {o: brain.ann.set_index("root_id").side.reindex(roots[brain.glom[o]]).to_numpy()
+             for o in OD}
+    # The simulator owns the compiled connections. Release the raw frames.
+    import gc
+    del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
+    gc.collect()
+    brain.net.store("start")
+    if case != "baseline":
+        policy = import_module("49z_policy").prepare(brain, case)
+
+    def simulate(sd, o, j, check=False):
+        odour = OD[o]
+        source = ("left", "right")[j]
+        brain.net.restore("start")
+        seed(sd)
+        brain.pgs[odour].rates = np.where(sides[odour] == source, 100, 20) * Hz
+        pg.rates = np.where(common_sides == source, 50, 10) * Hz
+        if not check and case != "baseline":
+            policy.before()
+        brain.net.run(300 * ms)
+        times = np.asarray(brain.mon.t / ms)
+        prefix = np.bincount(np.asarray(brain.mon.i)[times >= 100], minlength=len(roots))[kc]
+        if not check and case != "baseline":
+            policy.after(prefix, sd, o, j)
+        brain.net.run(700 * ms)
+        times = np.asarray(brain.mon.t / ms)
+        cells = np.asarray(brain.mon.i)
+        full = np.bincount(cells[times >= 100], minlength=len(roots))
+        windows = np.stack([np.histogram(times[cells == cell], np.arange(100, 1001, 50))[0]
+                            for cell in motor])
+        np.testing.assert_array_equal(windows.sum(axis=-1), full[motor])
+        if check:
+            ref = np.load(RESULTS / f"exp49w_{odour}.npz")
+            np.testing.assert_array_equal(ref["activity"][3, j], full[kc])
+            np.testing.assert_array_equal(ref["windows"][3, j], windows)
+        return full, prefix, windows
+
+    if case == "baseline":
+        for o in range(2):
+            for j in range(2):
+                simulate(49804, o, j, check=True)
+        print("Reference counts and windows passed", flush=True)
+    seeds = SEEDS if case == "baseline" else SEEDS[6:]
+    for sd in seeds[block::total]:
+        if sd in skip:
+            continue
+        path = RESULTS / f"exp49z_{case}_{sd}.npz"
+        if path.exists():
+            continue
+        data = [simulate(sd, o, j) for j in range(2) for o in range(2)]
+        arrays = {key: np.stack(rows).reshape(2, 2, *rows[0].shape).astype(np.int32)
+                  for key, rows in zip(("counts", "prefix", "windows"), zip(*data))}
+        temp = path.with_suffix(".tmp.npz")
+        np.savez_compressed(temp, **arrays, seed=sd, motor=motor, kc=kc, targets=targets)
+        temp.replace(path)
+        print(case, sd, "saved", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("case")
+    parser.add_argument("--block", type=int, default=0)
+    parser.add_argument("--total", type=int, default=1)
+    parser.add_argument("--skip", nargs="*", type=int, default=[])
+    args = parser.parse_args()
+    assert 0 <= args.block < args.total
+    run(args.block, args.total, args.case, args.skip)
