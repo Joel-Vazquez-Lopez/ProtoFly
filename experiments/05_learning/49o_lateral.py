@@ -8,11 +8,10 @@ controller = import_module("49l_controller").controller
 SEEDS = range(49501, 49507)
 
 
-def run(odour, seeds=SEEDS, common=None, rates=(20, 4), tag="49r"):
-    from brian2 import PoissonGroup, Synapses, Hz, ms, seed
+def prepare(brain, common):
+    from brian2 import PoissonGroup, Synapses, Hz, ms
     from protofly.connectome.known_neurons import BOLT_PROTOCEREBRAL_NEURONS
 
-    brain = import_module("49l_replay")
     motor = np.load("results/exp49l_49103.npz")["motor"]
     roots = np.array(sorted(brain.index))
     np.testing.assert_array_equal(roots[motor], [720575940629327659, 720575940604737708,
@@ -30,7 +29,17 @@ def run(odour, seeds=SEEDS, common=None, rates=(20, 4), tag="49r"):
     brain.neurons.rfc[targets] = 0 * ms
     brain.net.add(bpn, links)
     if common:
-        pg, common_sides = common(brain)
+        return (motor, *common(brain))
+    return motor, None, None
+
+
+def run(odour, seeds=SEEDS, common=None, rates=(20, 4), tag="49r"):
+    from brian2 import Hz, ms, seed
+
+    brain = import_module("49l_replay")
+    roots = np.array(sorted(brain.index))
+    motor, pg, common_sides = prepare(brain, common)
+    if common:
         reference = np.load("results/exp49l_49103.npz")["kc"]
         np.testing.assert_array_equal(brain.kc, reference)
         activity = np.zeros((len(seeds), 2, len(reference)), dtype=int)
