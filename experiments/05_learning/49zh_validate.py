@@ -1,0 +1,69 @@
+"""49zh. Evaluate the locked models and emit inference-only motor inputs."""
+from importlib import import_module
+
+import numpy as np
+import pandas as pd
+
+h = import_module("49zh_active")
+v = h.v
+INPUT = "results/exp49zh_decisions.npz"
+
+
+def predict(counts, model):
+    return (counts[..., model["index"].to_numpy()]-model.center.to_numpy()) @ model.beta.to_numpy()
+
+
+def check(score, side=False):
+    pred = score > 0
+    expected = np.zeros_like(pred)
+    if side:
+        expected[:, :, 0] = True
+    else:
+        expected[1, :, :, 0] = True
+        expected[2, :, :, 1] = True
+    correct = pred == expected
+    hits = correct[1:].sum(1)
+    passed = hits.sum() >= 72 and hits.min() >= 8 and correct[0].sum() >= 36
+    print("correct by assignment (L1 L4 R1 R4)", hits.reshape(2, 4), "baseline", correct[0].sum())
+    if not side:
+        matched, opposite = v.pair(score[1], score[2]), v.pair(score[2], score[1])
+        wins = ((matched-opposite).mean((1, 2)) > 0).sum()
+        switches = ((matched > 0) & (opposite <= 0)).sum(0)
+        passed = passed and wins == 10 and switches.min() >= 8
+        print("wins", wins, "switches", switches.ravel())
+    return bool(passed)
+
+
+def main():
+    idx = pd.read_csv(v.s.LOCK)["index"].to_numpy()
+    c, targets, _ = v.records("49zh", h.SEEDS, idx)
+    v.memory(c, targets)
+    routes = pd.read_csv(h.PATHS)
+    diff = (v.pair(c[1], c[2])-v.pair(c[2], c[1])).mean(0)
+    routes["test_min"] = (diff[..., routes["index"].to_numpy()]*routes.sign.to_numpy()).min((0, 1))
+    print("paths retained", (routes.groupby("end").test_min.min() >= .5).sum())
+    routes.to_csv("docs/49zh-path-test.csv", index=False)
+    models = pd.read_csv(h.LOCK)
+    roots = np.load("results/exp49j.npz")["roots"]
+    np.testing.assert_array_equal(roots[models["index"].to_numpy()], models.root)
+    scores, passed = {}, {}
+    for key, model in models.groupby("model"):
+        print(key)
+        scores[key] = predict(c, model)
+        passed[key] = check(scores[key], key == "side")
+        print("pass", passed[key])
+    table = pd.MultiIndex.from_product([v.CASES, h.SEEDS, list("LR"),
+                                        h.p.trials.OD], names=["case", "seed", "source", "odour"]).to_frame(index=False)
+    for name, score in scores.items():
+        table[name] = score.ravel()
+    table.to_csv("docs/49zh-scores.csv", index=False)
+    branch = next((k for k in ("descending", "direct") if passed.get(k)), "")
+    if passed["side"] and branch:
+        w = np.stack([h.p.read(case, h.SEEDS, "49zh")[2] for case in v.CASES])
+        np.savez_compressed(INPUT, branch=branch, left=scores["side"] > 0,
+                            matched=scores[branch] > 0, walk=w[..., 2:, :])
+        print("selected", branch)
+
+
+if __name__ == "__main__":
+    main()

@@ -10,7 +10,7 @@ from protofly.agents.nmf_gait import Gait, build_sim, _yaw
 CASES = ("49o_DM1", "49o_DM4", "49o_broad", "49r_DM1", "49r_DM4", "49t_DM1", "49t_DM4", "49w_DM1", "49w_DM4")
 
 
-def trajectory(model, params, windows):
+def trajectory(model, params, windows, *, steering=None):
     sim, fly, pose = model
     th = fly.get_bodysegs_order().index(BodySegment("c_thorax"))
     sim.reset()
@@ -28,7 +28,7 @@ def trajectory(model, params, windows):
     points = [state()]
     for left, right, wl, wr in windows.T:
         drive = min(1, (wl + wr) / 8)
-        target = np.clip(.4 * (left - right), -1, 1)
+        target = np.clip(.4 * (left - right), -1, 1) if steering is None else steering
         low = low + 1 if drive < .25 else 0
         if walking and low >= 2:
             walking = False
