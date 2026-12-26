@@ -199,3 +199,9 @@ DNa02 / DNg100 (49h). The loop brain -> body -> choice is therefore not closed f
 ### [49i · Structural path trace](49i-paths.md)
 
 28 of 30 target MBONs can reach all four descending neurons in the model. Left MBON03 and MBON05 have zero outgoing weights. The next check is which cells contributed to the pooled change in 49h.
+
+### [49j · Paired activity trace](49j-activity.md) and [49k · Sensory input audit](49k-inputs.md)
+
+The 49h replay matched all 24 rounded means. Four MBON07 cells accounted for 143 of 298 net lost DM1 spikes. The two cells with zero output weights contributed two. Neither side met the descending response criterion. Left DNa02 fell 6.2% and right rose 9.4%, with variable paired changes. Both DNg100 means were unchanged. The earlier conclusion of “no effect” should be read as failure to meet the threshold. Smaller changes were present.
+
+The right side accounted for 72.8% of the net loss, while the proportional drop was larger on the left. Both odours passed the coarse sensory balance check. These three paired trials do not establish a stable steering bias or learned choice.

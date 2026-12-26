@@ -23,4 +23,6 @@ Last updated 26 December 2026.
 - That MBON change does not reach the steering (DNa02) or walking (DNg100) neurons (49h), so a closed-loop choice
   test with the body (experiment 50) is not run.
 
-[Experiment 49i](49i-paths.md) found short routes to all four descending neurons. The next step is to check which MBONs changed during 49h and whether their relays were active. An odour-specific learning rule remains open.
+[Experiment 49i](49i-paths.md) found short routes to all four descending neurons. [49j](49j-activity.md) found that MBON07 accounted for 48% of the net loss. Neither side passed the descending response criterion. [49k](49k-inputs.md) found a larger proportional loss on the left despite the higher right baseline.
+
+Next, check whether the left-minus-right steering change holds on fresh seeds with the same diagnostic deletion. A learning rule that can distinguish odours using reward alone remains open. Experiment 50 stays gated on learning.
