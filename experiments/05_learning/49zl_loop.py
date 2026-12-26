@@ -95,8 +95,7 @@ def run(physics, bank, goal, arm):
     return trace
 
 
-def main(fresh):
-    tag = "fresh" if fresh else "dev"
+def main(tag):
     data = np.load(f"results/exp49zl_{tag}.npy")
     physics = Physics()
     with open(f"results/exp49zl_{tag}.csv", "w", newline="") as stream:
@@ -115,4 +114,5 @@ def main(fresh):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fresh", action="store_true")
-    main(parser.parse_args().fresh)
+    args = parser.parse_args()
+    main("fresh" if args.fresh else "dev")

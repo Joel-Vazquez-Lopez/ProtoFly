@@ -13,8 +13,8 @@ loop = import_module("49zl_loop")
 def draw(tag):
     frame = pd.read_csv(f"results/exp49zm_{tag}.csv")
     ink, green, rust, grey = "#13334b", "#00796d", "#b35325", "#7d8b99"
-    fig, axes = plt.subplots(2, 2, figsize=(10, 8))
-    fig.subplots_adjust(left=.09, right=.97, top=.85, bottom=.13, wspace=.10, hspace=.23)
+    fig, axes = plt.subplots(2, 2, figsize=(10, 11))
+    fig.subplots_adjust(left=.09, right=.97, top=.87, bottom=.10, wspace=.10, hspace=.23)
     fig.text(.055, .94, "First contact when the rewarded odour switches", color=ink,
              weight="bold", fontsize=18)
     fig.text(.055, .9, "Two separately sampled sources   /   Ten seed pairs per panel   /   Paths end at contact or 2.4 s",
@@ -37,9 +37,9 @@ def draw(tag):
             ax.scatter(0, 0, color=ink, marker="^", s=55, zorder=5)
             ax.set_aspect("equal")
             ax.set_xlim(-26, 26)
-            ax.set_ylim(-8, 21)
+            ax.set_ylim(-8, 43)
             ax.set_xticks([-20, -10, 0, 10, 20])
-            ax.set_yticks([-5, 0, 5, 10, 15, 20])
+            ax.set_yticks([-5, 0, 5, 10, 15, 20, 25, 30, 35, 40])
             ax.spines[:].set_visible(False)
             ax.tick_params(length=0, colors=ink)
             ax.grid(color="#e6ebef", linewidth=.7)

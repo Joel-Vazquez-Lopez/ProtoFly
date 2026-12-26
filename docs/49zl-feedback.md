@@ -41,3 +41,20 @@ done
 ```
 
 The body scripts retain the pose, sampling decisions, turn commands, walking state and distances at every 50 ms endpoint in local results CSVs. The audits reconstruct sensory, readout, gait and termination decisions from these files before publishing trial summaries. The mechanics are deterministic. On a cache miss the simulator replays any common command prefix and checks that the pose agrees before branching. The number of trials therefore describes sensitivity to response samples and conditions, not independent physics replicates.
+
+## Reserved seeds · 26 December 2026
+
+**Physical gates passed. The half-strength neural match gate failed, so overall confirmation is incomplete.** All prefixes and early windows matched. Near responses gave 51.59% and 51.18% matched MBON reductions for DM1 and DM4, with 20/20 decreases and zero unrewarded loss in each. Far responses gave 49.00% and 38.90%, with 20/20 and 18/20 decreases and 6.99% and 0% unrewarded loss respectively.
+
+Near side and match scores each classified all 80 assignment observations and 40 baselines correctly. Far side scored 80/80 and 39/40. Far match scored 74/80 and 40/40. Left DM4 gave only 7/10 correct switches. All the other combinations had 10/10 and all ten seed averages increased. In the three missed pairs, both assignments were classified backwards. See [49zo](49zo-repeat.md).
+
+[Each matched trial](49zl-fresh.csv) entered the patch after at least one sensory change. Opposite, blind and frozen each had 0/40 contacts. All ten seed averages improved. Minimum upright score was 0.909. There were 497 distinct physical command prefixes.
+
+| Stimulus | Matched mean minimum distance (mm) | Gain over opposite (mm) | Gain over blind (mm) | Gain over frozen (mm) |
+|---|---:|---:|---:|---:|
+| DM1 L | 4.73 | 5.79 | 5.79 | 7.97 |
+| DM1 R | 4.43 | 14.02 | 14.03 | 5.31 |
+| DM4 L | 4.67 | 5.06 | 5.85 | 7.38 |
+| DM4 R | 4.54 | 13.91 | 13.92 | 5.20 |
+
+The starting distance and bearing fix the approach problem. Contact ends the trial. Distance is sampled every 50 ms, so minimum distance measures how far inside the boundary the fly was at first detected entry. The 100 ms feedback loop can recover from an initially weak turn as a different pose changes the sampled response. The body received no patch coordinates.

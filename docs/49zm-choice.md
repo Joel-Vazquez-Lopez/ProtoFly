@@ -11,3 +11,20 @@ First use development banks, then run unchanged on the reserved fresh banks if d
 ## Development outcome
 
 [All 40 live trials](49zm-dev.csv) made the correct first contact with a median time of 1.425 s of simulated motion. Blind trials had 11 correct contacts, 11 wrong contacts and 18 timeouts, exactly balanced on contact because trajectories were identical across reward labels. Frozen trials all timed out. Both layouts switched correctly for all ten seeds. Minimum upright score was 0.907. There were 279 unique command prefixes. Repeat unchanged on the reserved response banks.
+
+## Reserved seeds · 26 December 2026
+
+**The physical criteria passed. Joint confirmation remains incomplete because [49zl](49zl-feedback.md) missed the low-intensity neural criterion.** In [the fresh choice trials](49zm-fresh.csv) median time to correct contact was 1.35 s of simulated motion. Minimum upright score was 0.909. Every correct live contact followed a sensory change.
+
+| Rewarded odour and position | Correct first | Wrong first | Timeout |
+|---|---:|---:|---:|
+| DM1 left | 10 | 0 | 0 |
+| DM1 right | 9 | 0 | 1 |
+| DM4 left | 8 | 0 | 2 |
+| DM4 right | 10 | 0 | 0 |
+
+When DM1 was left, all ten pairs switched correctly. With DM1 right, eight pairs did. Eight seed pairs passed both layouts. Blind control gave 14 correct, 14 wrong and 12 timeouts, with identical trajectories across reward labels. Frozen input gave 40 timeouts. The live advantage was 57.5 and 92.5 percentage points respectively. Only 416 distinct physical command prefixes were required across the 120 observations.
+
+![All live and frozen paths for both reward assignments and layouts](49zm-fresh.png)
+
+The green paths use pose-dependent feedback. Orange dashed paths freeze the initial observations. Some paths overlap exactly. Each column uses a different fixed reward history. This does not train a single fly to reverse its preference. The system samples each odour separately and explicitly selects a stronger predicted match. It has no mechanism to separate a real mixed plume.
