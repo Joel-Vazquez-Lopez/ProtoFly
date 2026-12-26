@@ -158,3 +158,14 @@ We replayed 108 fixed 900 ms motor sequences through the trained 42c gait using 
 | [Same 50/10 Hz, fresh seeds](49w-repeat.md) | 6/6 | 6/6 | 6/6 | 6/6 |
 
 Entries count final heading changes toward the source. The separate broad control passed 6/6 per side, completing the 108 trials. These results establish a way to test both odours in the same movement setup. Learned preference remains an open question.
+
+## Reward-conditioned body replays · 26 December 2026
+
+[49z](49z-body.md) and [49za](49za-transfer.md) added 144 fixed-input replays, split evenly between full and half intensity. The body received actual recorded motor commands under baseline, DM1 reward and DM4 reward. A separate [motor audit](49zb-motor.md) compared the same paired trials at the steering neurons, controller and body.
+
+| Intensity | Baseline correct | DM1 reward | DM4 reward |
+|---|---:|---:|---:|
+| Full | 22/24 | 22/24 | 24/24 |
+| Half | 17/24 | 18/24 | 16/24 |
+
+Correct turn counts alone cannot show preference. Neither odour showed a reliable increase in turning toward the rewarded source at either intensity. All path and upright criteria passed.

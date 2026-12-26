@@ -4,9 +4,24 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## Conditional memory · 49z
+
+[49y](49y-overlap.md) showed that shared KCs account for most interference and much of the intended change. In [49z](49z-context.md) each target MBON can reduce a shared input’s weight when the current local pattern resembles rewarded training trials. The detector requires stored training observations, explicit reward, trial boundaries and a hand-set 80% gain reduction. All trials use the 49w movement settings and hand-set starting scale ×5.
+
+| Test | Outcome |
+|---|---|
+| [Held-out inputs](49z-context.md) | Rewarded input loss rose to 59.40% and 58.70%, with unrewarded losses of 0.08% and 0%. All 924 balanced reward schedules produced zero loss. |
+| [Spiking model and ablation](49z-context.md) | Both assignments passed. Holding shared weights fixed reduced the effects by 48.54 and 48.99 percentage points. |
+| [Per-cell audit](49z-cells.md) | Seventeen of 30 targets qualified. The remaining targets increased their aggregate spike counts. All no-change trials reproduced the entire baseline count vector. |
+| [Physical replay](49z-body.md) | Failed. The DM4 left-source baseline weakness persisted under DM1 reward. Neither odour showed consistent reward-directed turns. |
+| [49za · Half intensity](49za-transfer.md) | The same rule passed the pooled spike criteria with new seeds and no training changes. Unrewarded loss reached 6.24% on average under DM1 reward, with larger losses on individual trials. The body tests failed. |
+| [49zb · Motor stages](49zb-motor.md) | Matched reward failed to produce a reliable source-directed advantage at DNa02, before the controller and physics. |
+
+**Decision.** Preserve 49z as an engineering reference. It demonstrates conditional memory with a direct reward signal and a local detector. Biologically grounded learning and a working link to choice remain unresolved. Experiment 50 stays on hold.
+
 ## Learning and movement · experiments 49l–49y
 
-The original steering difference disappeared on fresh seeds. A new rule can distinguish which odour earned reward, but the size of the change in output spikes falls short. Turning is also sensitive to which sensory neurons receive input.
+The original steering difference disappeared on fresh seeds. The count rule distinguished which odour earned reward but missed the output thresholds. Turning is also sensitive to which sensory neurons receive input.
 
 | Test | Result | What it establishes |
 |---|---|---|
@@ -26,7 +41,7 @@ The original steering difference disappeared on fresh seeds. A new rule can dist
 | [49x · Count rule in the walking model](49x-expression.md) | Fail | Both reward effects fell short of 30%. Rewarding DM1 also reduced the DM4 response by 12.39%. |
 | [49y · Input overlap](49y-overlap.md) | Shared cells dominate | Cells active for both odours accounted for over 98% of the direct loss of unrewarded KC input in each direction. |
 
-**Decision.** Keep experiment 50 on hold. The input proxy is useful for screening candidates but overstates how close this model is to the output criterion. Preserve the movement configuration as a baseline for future memory tests. Shared cells carry much of the rewarded change too. Prioritise a rule that uses differences in their activity without hand-selecting cells. Use independent seeds for any new rule.
+**Decision after 49y.** Keep experiment 50 on hold. The input proxy is useful for screening candidates but overstates how close this model is to the output criterion. Preserve the movement configuration as a baseline for future memory tests. Shared cells carry much of the rewarded change too. Prioritise a rule that uses differences in their activity without hand-selecting cells. Use independent seeds for any new rule.
 
 ### Reproducing this sequence
 

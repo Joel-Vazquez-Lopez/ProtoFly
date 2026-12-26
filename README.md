@@ -12,7 +12,7 @@
 | :--- | :--- |
 | [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
-| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** Changing which odour earned reward changed the mushroom body response. The two-source learned choice test and group experiments remain unrun. |
+| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. Reliable reward-guided turning remains unresolved. The two-source learned choice test and group experiments remain unrun. |
 
 ### Steering with two distinct odours
 
@@ -20,13 +20,17 @@
 
 ![Body trajectories for both odours in the initial and repeated tests](docs/49w-trajectories.png)
 
-### Testing odour memory
+### Odour memory without discarding shared cells
 
-An early hand-set deletion reduced the target mushroom body output by 32%. Its apparent steering effect [failed to replicate](docs/49l-fresh.md) on 12 new seed pairs. Later tests supplied a reward bit directly and updated weights using each Kenyon cell’s own activity. The model still needs a working route from sugar sensing to reward.
+**At the trained intensity, the response to the rewarded odour fell by 53.64% for DM1 and 51.21% for DM4.** In [49z](docs/49z-context.md) the other odour’s target spike count stayed at baseline in every held-out trial. Reversing the reward reversed which response changed.
 
-In [49n](docs/49n-network.md), the response fell more for the rewarded odour in all six paired comparisons for each assignment. The reductions of 29.62% and 27.12% both missed the 30% criterion. [The matched comparison](docs/49q-attribution.md) shows that the earlier deletion missed the same criterion on these seeds.
+![Output changes for the two reward assignments and shared-cell comparison](docs/49z-output.png)
 
-[49x](docs/49x-expression.md) tested a spike-count rule in the movement setup. Rewarding DM1 reduced its response by **21.50%** and the other odour by **12.39%**. Rewarding DM4 reduced its response by **19.69%** and the other odour by **4.36%**. Neither assignment passed. [Shared Kenyon cells](docs/49y-overlap.md) accounted for more than 98% of the direct input loss for the unrewarded odour. [Read the experiment sequence](docs/learning.md) for the controls, settings and trial tables.
+Many Kenyon cells respond to both odours. Earlier rules weakened a cell’s output whenever it fired. In 49z each mushroom body output neuron first compares 200 ms of activity from its own inputs with stored examples of reward and omission. A match reduces selected input weights for the next 700 ms. Preventing the shared cells’ weights from changing removed about 49 percentage points of the effect in both directions.
+
+The detector uses hand-set timing, offline training, direct reward, a fivefold starting weight scale and an 80% reduction. It demonstrates an engineered memory mechanism in the simulation. The [body replays](docs/49z-body.md) showed no reliable reward-directed turning advantage.
+
+At [half intensity](docs/49za-transfer.md), the frozen rule still passed the pooled spike thresholds, though interference returned on some trials. [The motor comparison](docs/49zb-motor.md) found that reward failed to improve steering consistently even before the controller applied its turn limits. Learned navigation and group communication remain open.
 
 ## Run locally
 

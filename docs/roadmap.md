@@ -7,7 +7,7 @@ Last updated 26 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Blocked** ([learning.md](learning.md), experiments 47–49y). See below. |
+| 3 | Biologically plausible learning | **Open.** Engineered response specificity passed, reward-directed steering failed ([learning.md](learning.md), 47–49zb). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -29,4 +29,8 @@ Last updated 26 December 2026.
 
 [49w](49w-repeat.md) established a movement baseline for two distinct odour mixtures. Recorded commands turned the body correctly in 24/24 fresh trials and 46/48 including the first run. The shared odour component, BPN drive, diagnostic lesion, weight scale, gait and readout settings are hand-set. These are fixed-input replays.
 
-[49x](49x-expression.md) tested count-based depression in that movement setup. Reward assignment affected MBON responses in the predicted direction but missed the output thresholds. Direct reward and delayed updates on recorded training activity remain necessary assumptions in these tests. [49y](49y-overlap.md) traced over 98% of the direct unrewarded input loss to KCs that fired for both odours. These KCs also supplied much of the intended change. The priority is to retain their useful contribution while limiting interference. Experiment 50 remains gated on odour-specific learning.
+[49x](49x-expression.md) tested count-based depression in that movement setup. Reward assignment affected MBON responses in the predicted direction but missed the output thresholds. Direct reward and delayed updates on recorded training activity remain necessary assumptions in these tests. [49y](49y-overlap.md) traced over 98% of the direct unrewarded input loss to KCs that fired for both odours. These KCs also supplied much of the intended change.
+
+[49z](49z-context.md) retained the shared-cell contribution with an engineered local pattern detector. The rewarded target response fell by 53.64% for DM1 and 51.21% for DM4 with no change in the unrewarded totals. Protecting shared weights removed about 49 percentage points of each effect. The [half-intensity transfer](49za-transfer.md) passed pooled spike criteria with some interference. The mechanism uses stored trials, externally supplied reward and fixed timing. Biological plausibility remains unestablished.
+
+[49zb](49zb-motor.md) located the first measured failure of reward-directed turning at DNa02. Test how odour memory affects the animal's actions before advancing to learned choice. Experiment 50 and population work remain on hold.
