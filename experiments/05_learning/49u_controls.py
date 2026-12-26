@@ -7,11 +7,11 @@ import numpy as np
 memory = import_module("49m_memory")
 
 
-def evaluate(trials, weights):
+def evaluate(trials, weights, rule=memory.depression):
     def contrast(dm1):
         events = ((row[o], (k in dm1) == (o == 0))
                   for k, row in enumerate(trials[:6]) for o in (k % 2, 1-k % 2))
-        d = memory.depression(events)
+        d = rule(events)
         removed = memory.score(trials[6:], weights, d)
         return removed[:, 0] - removed[:, 1]
 
