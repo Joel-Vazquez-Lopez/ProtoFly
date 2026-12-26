@@ -17,3 +17,27 @@ Generate ten fresh paired banks with full seeds 490501–510 and half seeds 4906
 ## Development outcome and confirmation lock
 
 Passed. In [160 development trials](49zl-dev.csv), all 40 matched approaches entered the patch and all 120 controls missed. Each hit included at least two sensory changes. Mean closest-distance gains over opposite reward were 5.79, 6.48, 14.01 and 13.99 mm for DM1 left, DM4 left, DM1 right and DM4 right. Corresponding frozen-input gains were 7.97, 8.03, 5.30 and 5.28 mm. Minimum upright score was 0.907. All ten seed means improved. The cache evaluated 428 distinct command prefixes. Repeat the identical experiment and thresholds on the reserved banks.
+
+## Reproduction for 49zl–n
+
+From the repository root, use the same local brain, annotation, training and gait inputs as 49zk. Development needs the earlier 49zh and 49zk recordings. For development run the bank, loop, report, choice and choice report commands without `--fresh`. Seed index 0 pairs 490301 with 490401 in development, and 490501 with 490601 in confirmation. Each subsequent index increments both seeds. Side 0 means left, side 1 right. Odour or reward 0 means DM1 and 1 means DM4. Layout is DM1's initial side. In the choice results, first = −1 denotes a timeout. Times are in milliseconds of body motion, distances in millimetres and angles in radians.
+
+```sh
+export PYTHONPATH=src
+D=experiments/05_learning
+for bank in near far; do
+  .venv/bin/python "$D/49z_trials.py" baseline,local_DM1,local_DM4 --downstream --bank "$bank"
+done
+.venv/bin/python "$D/49zl_bank.py" --fresh
+.venv-body/bin/python "$D/49zl_loop.py" --fresh
+.venv/bin/python "$D/49zl_report.py" --fresh
+.venv-body/bin/python "$D/49zm_choice.py" --fresh
+.venv/bin/python "$D/49zm_report.py" --fresh
+.venv/bin/python "$D/49zm_plot.py"
+for shift in 0 1; do
+  .venv-body/bin/python "$D/49zm_choice.py" --shift "$shift"
+done
+.venv/bin/python "$D/49zn_shift.py"
+```
+
+The body scripts retain the pose, sampling decisions, turn commands, walking state and distances at every 50 ms endpoint in local results CSVs. The audits reconstruct sensory, readout, gait and termination decisions from these files before publishing trial summaries. The mechanics are deterministic. On a cache miss the simulator replays any common command prefix and checks that the pose agrees before branching. The number of trials therefore describes sensitivity to response samples and conditions, not independent physics replicates.

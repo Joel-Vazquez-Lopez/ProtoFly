@@ -8,16 +8,17 @@ import pandas as pd
 loop = import_module("49zl_loop")
 
 
-def report(tag):
+def report(tag, shift=None):
     data = np.load(f"results/exp49zl_{tag}.npy")
-    frame = pd.read_csv(f"results/exp49zm_{tag}.csv")
+    name = f"49zm_{tag}" if shift is None else f"49zn_{shift}"
+    frame = pd.read_csv(f"results/exp{name}.csv")
     blind = frame[frame.arm == "blind"]
     a, b = [blind[blind.reward == r].drop(columns="reward").reset_index(drop=True) for r in (0, 1)]
     pd.testing.assert_frame_equal(a, b)
     rows = []
     for key, group in frame.groupby(["seed", "layout", "reward", "arm"]):
         seed, layout, reward, arm = key
-        goals = np.stack([loop.sources(layout), loop.sources(1-layout)])
+        goals = import_module("49zm_choice").geometry(layout, shift)
         bank = data[seed, 0 if arm == "blind" else reward+1]
         pose = np.array([0., 0., 0., 1.])
         low, walking, changes = 0, True, 0
@@ -28,6 +29,8 @@ def report(tag):
                     if t and new != state:
                         changes += 1
                     state = new
+                if shift is not None:
+                    bank = data[(seed+t//2)%10, 0 if arm == "blind" else reward+1]
                 scores = [bank[(*state[o], o)][1] for o in (0, 1)]
                 best = (seed+t//2)%2 if scores[0] == scores[1] else int(scores[1] > scores[0])
                 x = bank[(*state[best], best)]
@@ -47,6 +50,11 @@ def report(tag):
         rows.append([*key, reward^layout, r.ms, first, int(first == reward),
                      int(first == 1-reward), int(first < 0), changes, group.up.min()])
     df = pd.DataFrame(rows, columns="seed layout reward arm side ms first correct wrong timeout changes up".split())
+    if shift is not None:
+        assert len(df) == 80
+        df["far"] = df.side ^ shift
+        df["geometry"] = shift
+        return df
     assert len(df) == 120
     df.to_csv(f"docs/49zm-{tag}.csv", index=False)
     print(df.groupby(["arm", "reward", "side"])[["correct", "wrong", "timeout"]].sum())
