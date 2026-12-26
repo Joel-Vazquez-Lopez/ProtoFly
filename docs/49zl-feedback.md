@@ -13,3 +13,7 @@ Require matched contact in ≥8/10 per odour × side, mean closest approach at l
 ## Held-out bank plan before generation
 
 Generate ten fresh paired banks with full seeds 490501–510 and half seeds 490601–610, using the unchanged simulator. Record both assignments and baseline for every stimulus. Keep the new outcomes sealed during development. Verify prefixes and apply the 49zh memory and mixed-decoder criteria separately per intensity when unsealed. Report any failures even if physical performance passes. Freeze the final assay and physical thresholds before evaluating on these banks.
+
+## Development outcome and confirmation lock
+
+Passed. In [160 development trials](49zl-dev.csv), all 40 matched approaches entered the patch and all 120 controls missed. Each hit included at least two sensory changes. Mean closest-distance gains over opposite reward were 5.79, 6.48, 14.01 and 13.99 mm for DM1 left, DM4 left, DM1 right and DM4 right. Corresponding frozen-input gains were 7.97, 8.03, 5.30 and 5.28 mm. Minimum upright score was 0.907. All ten seed means improved. The cache evaluated 428 distinct command prefixes. Repeat the identical experiment and thresholds on the reserved banks.
