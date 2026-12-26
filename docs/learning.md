@@ -81,3 +81,28 @@ Facts: at KC x1 the MBON response is nearly the same with or without KC input (8
 KC weights are scaled (x2 = +38%, x5 = 3.5 times). Removing the non-KC inputs raises spikes (95 -> 132).
 Nothing changed in the model; these are scaling tests only, not a new substrate.
 Next: exp. 50 plan is on hold; decision needed on how the KC -> MBON weight scale is set (hand-set, to be labelled).
+
+### Exp. 49d plan (26 Dec 2026, written before running): exp. 49 repeated with KC -> MBON weights scaled
+Decision (Joel, 26 Dec: "do it if you believe is the right step"): the KC -> PAM-compartment MBON weights (the
+connections the rule acts on) are multiplied by a constant KCSCALE before any trial. HAND-SET ELEMENT, labelled in
+every result; it is a calibration, not a measured value (49c: at x1 the MBONs barely depend on KC input).
+Scales tried: 2, 3, 5 (49c: x2 -> 131 spikes, x5 -> 336, baseline 95). Everything else as exp. 49 (CS+ DM1 with reward
+rule, CS- DM4 without, ETA 0.5, 3 training trials, seeds 1-3).
+Calibration check per scale (before reading learning): zeroing KC input must lower the CS+ MBON response by >= 30%.
+Pass (learning), as in exp. 49: PAM-compartment MBON response to CS+ falls >= 30% and to CS- by < 10%.
+Selection rule: the smallest scale that passes both checks is used for exp. 50. If none passes, report as failed.
+Script: experiments/05_learning/49d_mb_learning_scaled.py (49 plus KCSCALE and the zeroing check).
+
+### Exp. 49d result (26 Dec 2026): learning appears, but it is not odour-specific
+Logs: results/exp49d_kc2.log, _kc3.log, _kc5.log. KCSCALE is hand-set. PAM-compartment MBON spikes, mean of seeds 1-3.
+| KCSCALE | calibration: KC input zeroed | CS+ (DM1) before -> after | CS- (DM4) before -> after |
+|---:|---:|---|---|
+| 2 | -32% (pass) | 131 -> 86 (-35%) | 116 -> 78 (-33%) |
+| 3 | -54% (pass) | 193 -> 80 (-59%) | 162 -> 90 (-44%) |
+| 5 | -74% (pass) | 336 -> 89 (-74%) | 276 -> 121 (-56%) |
+Pre-stated pass: CS+ falls >= 30% (met at every scale) AND CS- falls < 10% (NOT met at any scale: -33%, -44%, -56%).
+Result: FAIL by the selection rule. No scale gives odour-specific learning; the CS- response falls almost as much as CS+.
+Facts: CS+ and CS- activate overlapping KC sets (exp. 48: Jaccard 0.38); about 250-300 KCs active per trial; training
+changed the plastic weights by a mean factor of about 0.95-0.96. Exp. 50 does NOT start (it was conditional on 49).
+Next: find how much of the CS- fall comes from KCs shared with CS+ (exp. 49e: depress only the CS+-only KCs; and a
+control that depresses a random KC set of the same size).
