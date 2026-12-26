@@ -21,6 +21,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49ze · Edge intervention](49ze-edge.md) | Disabling MBON09 → AL-MBDL1 removed 64–65% of the reward contrast at AL-MBDL1 in all four conditions. |
 | [49zf · Bilateral comparison](49zf-bilateral.md) | Neither bilateral averaging nor source-relative differences recovered a consistent descending effect. |
 | [49zg · Relay audit](49zg-relays.md) | The three shortest descending routes started at MBONs with identical counts across assignments. One route was silent. |
+| [49zh · Active routes](49zh-active.md) | Five routes retained the screen threshold. The descending match readout scored 58/80. The four-cell bypass and side decoder each scored 80/80. |
+| [49zi · Delayed action](49zh-active.md#49zi-results--26-december-2026) | All 40 pairs improved in yaw and progress at full strength under a supervised controller. The blind control showed negligible gains. |
+| [49zj · Transfer](49zj-transfer.md) | At half strength the four-cell score fell to 41/48 and the body gate stayed closed. |
+| [49zk · Mixed training](49zk-mixed.md) | Adding MBON inputs and half-strength training yielded 80/80 correct match decisions and 40/40 paired improvements on fresh half-strength trials. |
 
 **Decision.** Preserve 49z as an engineering reference. It demonstrates conditional memory with a direct reward signal and a local detector. Biologically grounded learning and a working link to choice remain unresolved. Experiment 50 stays on hold.
 

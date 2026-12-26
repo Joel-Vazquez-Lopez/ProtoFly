@@ -12,7 +12,7 @@
 | :--- | :--- |
 | [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
-| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. Reliable reward-guided turning remains unresolved. The two-source learned choice test and group experiments remain unrun. |
+| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. An optional decoder translates memory into delayed steering at full intensity. The native motor pathway remains unresolved. The two-source learned choice test and group experiments remain unrun. |
 
 ### Steering with two distinct odours
 
@@ -33,6 +33,16 @@ The detector uses hand-set timing, offline training, direct reward, a fivefold s
 At [half intensity](docs/49za-transfer.md), the frozen rule still passed the pooled spike thresholds, though interference returned on some trials. [The motor comparison](docs/49zb-motor.md) found that reward failed to improve steering consistently even before the controller applied its turn limits. Learned navigation and group communication remain open.
 
 [Ten fresh seeds](docs/49zc-downstream.md) confirmed four downstream memory responses. Disabling [MBON09 → AL-MBDL1](docs/49ze-edge.md) reduced the reward contrast in AL-MBDL1 by 64–65% across both odours and both source sides. [Physical replay](docs/49zd-action.md) found no consistent change in speed, stopping, turn frequency or persistence.
+
+### From memory to a stronger turn
+
+**In 40 of 40 paired observations, the simulated fly ended closer to a lateral evaluation point when the sampled odour matched its reward history.** [49zh–i](docs/49zh-active.md) used ten new seeds, two odours and both source sides. The controller reads the source side from descending neurons and the reward match from four cells downstream of the mushroom body. It gives predicted matches stronger steering for 900 ms after sampling.
+
+![Recorded positions during delayed steering for both source sides](docs/49zi-paths.png)
+
+The experiment used a supervised decoder and hand-set gains. Seven distinct motor inputs produced the trajectories across all observations and controls. The fly received no sensory feedback as it walked. A descending-only memory decoder failed, and the four-cell decoder [lost accuracy at half strength](docs/49zj-transfer.md).
+
+A [mixed-intensity controller](docs/49zk-mixed.md) also reads 30 mushroom body output neurons. On fresh half-strength trials it correctly classified reward matches in 80/80 observations. All 40 paired body comparisons improved in both turn and progress. Rightward progress remained smaller than leftward progress.
 
 ## Run locally
 

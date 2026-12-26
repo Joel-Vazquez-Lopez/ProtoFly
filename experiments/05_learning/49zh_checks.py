@@ -75,3 +75,33 @@ def test_portable_readout_reorders_roots(tmp_path):
     decision = model.observe([3, 5])
     assert decision.turn_target() == .8 and decision.turn_target(blind=True) == .2
     assert model.observe([9, 0]).turn_target() == -.2
+
+
+def test_published_pairing_and_blind_control():
+    from pathlib import Path
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    scores = pd.read_csv(docs / "49zh-scores.csv")
+    assert len(scores) == 120
+    assert (scores.side.gt(0) == scores.source.eq("L")).all()
+    assert (scores.direct.gt(0) == scores.case.eq("local_"+scores.odour)).all()
+    trials = pd.read_csv(docs / "49zi-body.csv")
+    for metric, minimum in (("signed_yaw", .1), ("progress", 1.)):
+        table = trials.pivot(index=["blind", "side", "odour", "seed"], columns="condition", values=metric)
+        diff = table.matched-table.opposite
+        assert len(diff) == 80 and (diff.loc[0] > 0).all()
+        assert diff.loc[0].groupby(level=[0, 1]).mean().min() >= minimum
+        assert diff.loc[1].groupby(level=[0, 1]).mean().abs().max() < minimum
+
+
+def test_locked_models_and_disjoint_seeds():
+    from pathlib import Path
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    mixed = import_module("49zk_mixed")
+    train = set(h.p.SEEDS) | set(h.v.SEEDS) | set(h.p.trials.TRANSFER_SEEDS)
+    assert not train.intersection(h.SEEDS+mixed.SEEDS)
+    assert len(set(h.SEEDS+mixed.SEEDS)) == 20
+    a = pd.read_csv(docs / "49zh-weights.csv")
+    b = pd.read_csv(docs / "49zk-weights.csv")
+    assert a.groupby("model").size().to_dict() == {"descending": 20, "direct": 4, "side": 1303}
+    assert b.groupby("model").size().to_dict() == {"mixed": 34, "side": 1303}
+    pd.testing.assert_frame_equal(a[a.model == "side"], b[b.model == "side"])
