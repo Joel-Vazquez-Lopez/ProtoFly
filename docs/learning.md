@@ -172,3 +172,26 @@ Pass rule met for B at factor 0 (CS+ -32%, CS- +2%, control 0%), same as seeds 1
 This confirms a stable, odour-specific, KC-set-dependent effect of about -32% under the hand-set lesion. Caveats of 49f stand
 (hand-set lesion defined with knowledge of the CS- response; factor 0 = synapses removed; one odour pair DM1/DM4).
 Trial seeds are the only thing that changed; the KC set and the network are the same.
+
+### Exp. 49h plan (26 Dec 2026, written before running): does the MBON change reach steering and walking?
+Exp. 50 (body) is only informative if the odour-specific MBON drop of 49f/49g changes what DNa02 (steering) and DNg100
+(walking) do. So far only MBON spikes were reported. Same setup as 49g (KCSCALE 5, CS+-only KC set from seeds 1-3, factor 0 =
+condition B, and the random control C), seeds 4-6, but ALL readouts are reported: PAM-compartment MBONs, other MBONs,
+DNa02 (L+R), DNg100 (L+R), for CS+ and CS-, before and after. Pre-stated reading: the change counts as reaching behaviour
+if DNa02 or DNg100 changes by >= 20% for CS+ and by < 10% for CS- and the control stays within +-5%. If it does not, exp. 50
+(choice between a CS+ and a CS- source) cannot show learning with this brain, and that is the result. Script: 49h_downstream.py.
+
+### Exp. 49h result (26 Dec 2026): the MBON change does NOT reach steering or walking
+Log: results/exp49h.log. KCSCALE 5 (hand-set), trial seeds 4-6, CS+-only lesion (B, factor 0) and random control (C).
+| readout | CS+ before -> after (B) | CS- before -> after (B) | control C |
+|---|---|---|---|
+| PAM-compartment MBONs | 314 -> 215 (-32%) | 291 -> 295 (+2%) | 0% / 0% |
+| other MBONs | 339 -> 363 (+7%) | 290 -> 283 (-3%) | 0% / 0% |
+| DNa02 (steering, L+R) | 125 -> 128 (+3%) | 132 -> 132 (-1%) | 0% / 0% |
+| DNg100 (walking, L+R) | 2.3 -> 2.3 (0%) | 0 -> 0 | 0% / 0% |
+Pre-stated reading: the change counts as reaching behaviour if DNa02 or DNg100 moves >= 20% for CS+. It moved +3% and 0%.
+Result: NOT met. With this brain, the odour-specific MBON drop of 49f/49g has no effect on the neurons that steer and walk
+the body, so a closed-loop choice between a CS+ and a CS- source (exp. 50) cannot show learning here. Exp. 50 is not run.
+Status of the learning phase: (1) KC -> MBON depression with the plain rule: fails on specificity (49, 49d, 49e-A);
+(2) hand-set CS+-only lesion: odour-specific MBON effect of -32%, replicated (49f, 49g); (3) that effect does not reach
+DNa02 / DNg100 (49h). The loop brain -> body -> choice is therefore not closed for learning.
