@@ -26,7 +26,7 @@ An early hand-set deletion reduced the target mushroom body output by 32%. Its a
 
 In [49n](docs/49n-network.md), the response fell more for the rewarded odour in all six paired comparisons for each assignment. The reductions of 29.62% and 27.12% both missed the 30% criterion. [The matched comparison](docs/49q-attribution.md) shows that the earlier deletion missed the same criterion on these seeds.
 
-[49x](docs/49x-expression.md) tested a spike-count rule in the movement setup. Rewarding DM1 reduced its response by **21.50%** and the other odour by **12.39%**. Rewarding DM4 reduced its response by **19.69%** and the other odour by **4.36%**. Neither assignment passed. [Read the experiment sequence](docs/learning.md) for the controls, settings and trial tables.
+[49x](docs/49x-expression.md) tested a spike-count rule in the movement setup. Rewarding DM1 reduced its response by **21.50%** and the other odour by **12.39%**. Rewarding DM4 reduced its response by **19.69%** and the other odour by **4.36%**. Neither assignment passed. [Shared Kenyon cells](docs/49y-overlap.md) accounted for more than 98% of the direct input loss for the unrewarded odour. [Read the experiment sequence](docs/learning.md) for the controls, settings and trial tables.
 
 ## Run locally
 

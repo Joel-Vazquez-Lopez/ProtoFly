@@ -4,7 +4,7 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
-## Learning and movement · experiments 49l–49s
+## Learning and movement · experiments 49l–49y
 
 The original steering difference disappeared on fresh seeds. A new rule can distinguish which odour earned reward, but the size of the change in output spikes falls short. Turning is also sensitive to which sensory neurons receive input.
 
@@ -24,8 +24,9 @@ The original steering difference disappeared on fresh seeds. A new rule can dist
 | [49v · Spike-count trace](49v-rates.md) | Exploratory proxy pass | A count-based update recovered the input-level distinction for the stronger mixture on the same recordings. |
 | [49w · Fresh replication](49w-repeat.md) | Component tests passed | Both odours steered, all 24 body replays turned correctly and the count rule separated estimated KC inputs. Body replays used the baseline brain. |
 | [49x · Count rule in the walking model](49x-expression.md) | Fail | Both reward effects fell short of 30%. Rewarding DM1 also reduced the DM4 response by 12.39%. |
+| [49y · Input overlap](49y-overlap.md) | Shared cells dominate | Cells active for both odours accounted for over 98% of the direct loss of unrewarded KC input in each direction. |
 
-**Decision.** Keep experiment 50 on hold. The input proxy is useful for screening candidates but overstates how close this model is to the output criterion. Preserve the movement configuration as a baseline for future memory tests. The next question is how much of the unrewarded change is already present in overlapping KC input and how much appears downstream. Use independent seeds for any new rule.
+**Decision.** Keep experiment 50 on hold. The input proxy is useful for screening candidates but overstates how close this model is to the output criterion. Preserve the movement configuration as a baseline for future memory tests. Shared cells carry much of the rewarded change too. Prioritise a rule that uses differences in their activity without hand-selecting cells. Use independent seeds for any new rule.
 
 ### Reproducing this sequence
 
