@@ -1,4 +1,4 @@
-"""Render the saved body trajectories from 49s and 49t. Run with the brain environment."""
+"""Render the saved body trajectories from 49s, 49t and 49w. Run with the brain environment."""
 from pathlib import Path
 
 import matplotlib
@@ -14,10 +14,10 @@ COLOURS = ("#007d78", "#bf481c")
 
 
 def plot(output, cases=CASES):
-    fig, axes = plt.subplots(1, 5, figsize=(15, 5), facecolor="#f5f8fa")
+    fig, axes = plt.subplots(1, len(cases), figsize=(15, 5), facecolor="#f5f8fa")
     fig.subplots_adjust(left=.055, right=.985, bottom=.22, top=.75, wspace=.125)
     fig.text(.038, .885, "Where the simulated fly turned", fontsize=23, weight="bold", color=INK)
-    fig.text(.038, .80, "Six trials per side  /  0.9 seconds each  /  Fixed sensory input",
+    fig.text(.038, .825, "Six trials per side  /  0.9 seconds each  /  Fixed sensory input",
              color="#466172", fontsize=13)
     handles = [Line2D([], [], color=colour, marker="o", lw=2, label=label)
                for colour, label in zip(COLOURS, ("Source on left", "Source on right"))]
@@ -59,4 +59,10 @@ if __name__ == "__main__":
             ("49r_DM1", "DM1 · 20/4 Hz"), ("49t_DM1", "DM1 · 50/10 Hz"),
             ("49r_DM4", "DM4 · 20/4 Hz"), ("49t_DM4", "DM4 · 50/10 Hz"),
             ("49o_broad", "Broad control"),
+        ])
+
+    if Path("results/exp49s_49w_DM4.npz").exists():
+        plot(Path("docs/49w-trajectories.png"), [
+            ("49t_DM1", "DM1 · first run"), ("49w_DM1", "DM1 · fresh seeds"),
+            ("49t_DM4", "DM4 · first run"), ("49w_DM4", "DM4 · fresh seeds"),
         ])

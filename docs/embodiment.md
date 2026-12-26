@@ -143,3 +143,18 @@ at the end); the two misses came within 3.3 and 4.0 mm of the source (patch radi
 MN9 rose 3-6x on food. No falls (min up 0.90). Overall 8/10 reach food, against 4/10 in exp. 46c.
 Hand-set elements remain: the DNge054 -> DNg100 lesion, the readout (drive from DNg100, turn from DNa02 with gain
 0.4) and the gait (trained in simulation, not fitted to fly kinematics).
+
+## Replay of the two learning odours · 26 December 2026
+
+[49o](49o-lateral.md) and [49p](49p-broad.md) compared narrow and broad stimulation under the four-edge diagnostic lesion, 50 Hz BPN drive and a hand-set ×5 KC weight scale. [49r](49r-mixture.md) and [49t](49t-stronger.md) then supplied a common component on 1,421 other sensory cells. This kept the odour-specific channels distinct while recruiting the broad steering response.
+
+We replayed 108 fixed 900 ms motor sequences through the trained 42c gait using the 46d controller. Every replay stayed above the 0.8 upright cutoff at the sampled endpoints. Commands came from a brain without training-induced changes. Sensory drive did not depend on the simulated fly's position during these replays.
+
+| Stimulus | DM1 left | DM1 right | DM4 left | DM4 right |
+|---|---:|---:|---:|---:|
+| [Narrow alone](49s-body.md) | 2/6 | 6/6 | 0/6 | 6/6 |
+| [Common component 20/4 Hz](49s-body.md) | 6/6 | 5/6 | 2/6 | 6/6 |
+| [Common component 50/10 Hz](49t-stronger.md) | 6/6 | 6/6 | 4/6 | 6/6 |
+| [Same 50/10 Hz, fresh seeds](49w-repeat.md) | 6/6 | 6/6 | 6/6 | 6/6 |
+
+Entries count final heading changes toward the source. The separate broad control passed 6/6 per side, completing the 108 trials. These results establish a way to test both odours in the same movement setup. Learned preference remains an open question.
