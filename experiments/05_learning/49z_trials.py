@@ -13,13 +13,17 @@ RESULTS = Path("results")
 TRANSFER_SEEDS = tuple(range(490101, 490107))
 
 
-def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False):
+def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False, active=False):
+    if active:
+        assert downstream and not cut
     assert not cut or downstream
     assert not (transfer and downstream)
     tag = "49zc" if downstream else "49za" if transfer else "49z"
     if cut:
         assert case == "local_DM1,local_DM4"
         tag = "49ze"
+    if active:
+        tag = "49zh"
     intensity = .5 if transfer else 1.
     from brian2 import Hz, ms, seed
 
@@ -101,6 +105,8 @@ def run(block, total, case, skip=(), transfer=False, downstream=False, cut=False
                 simulate(49804, o, j, check=True)
         print("Reference counts and windows passed", flush=True)
     seeds = range(490201, 490211) if downstream else TRANSFER_SEEDS if transfer else (SEEDS if case == "baseline" else SEEDS[6:])
+    if active:
+        seeds = import_module("49zh_active").SEEDS
     for sd in seeds[block::total]:
         if sd in skip:
             continue
@@ -128,6 +134,7 @@ if __name__ == "__main__":
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--downstream", action="store_true")
     parser.add_argument("--cut", action="store_true")
+    parser.add_argument("--active", action="store_true")
     args = parser.parse_args()
     assert 0 <= args.block < args.total
-    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream, args.cut)
+    run(args.block, args.total, args.case, args.skip, args.transfer, args.downstream, args.cut, args.active)
