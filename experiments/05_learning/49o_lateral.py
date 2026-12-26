@@ -8,7 +8,7 @@ controller = import_module("49l_controller").controller
 SEEDS = range(49501, 49507)
 
 
-def run(odour):
+def run(odour, seeds=SEEDS, common=None):
     from brian2 import PoissonGroup, Synapses, Hz, ms, seed
     from protofly.connectome.known_neurons import BOLT_PROTOCEREBRAL_NEURONS
 
@@ -29,24 +29,37 @@ def run(odour):
     links.w = brain.DEFAULT_PARAMS["w_syn"] * 250
     brain.neurons.rfc[targets] = 0 * ms
     brain.net.add(bpn, links)
+    if common:
+        pg, common_sides = common(brain)
+        reference = np.load("results/exp49l_49103.npz")["kc"]
+        np.testing.assert_array_equal(brain.kc, reference)
+        activity = np.zeros((len(seeds), 2, len(reference)), dtype=int)
     brain.net.store("movement")
     sides = brain.ann.set_index("root_id").side.reindex(roots[brain.glom[odour]]).to_numpy()
     assert set(sides) == {"left", "right"}
-    windows = np.zeros((len(SEEDS), 2, 4, 18), dtype=int)
-    for k, sd in enumerate(SEEDS):
+    windows = np.zeros((len(seeds), 2, 4, 18), dtype=int)
+    for k, sd in enumerate(seeds):
         for j, source in enumerate(("left", "right")):
             brain.net.restore("movement")
             seed(sd)
             brain.pgs[odour].rates = np.where(sides == source, 100, 20) * Hz
+            if common:
+                pg.rates = np.where(common_sides == source, 20, 4) * Hz
             brain.net.run(1000 * ms)
             times = np.asarray(brain.mon.t / ms)
             cells = np.asarray(brain.mon.i)
+            if common:
+                activity[k, j] = np.bincount(cells[times >= 100], minlength=len(roots))[reference]
             for i, cell in enumerate(motor):
                 selected = times[cells == cell]
                 windows[k, j, i] = np.histogram(selected, np.arange(100, 1001, 50))[0]
                 assert windows[k, j, i].sum() == (selected >= 100).sum()
         print(sd, windows[k].sum(axis=-1).tolist(), flush=True)
-    np.savez_compressed(f"results/exp49o_{odour}.npz", windows=windows, seeds=list(SEEDS))
+    if common:
+        np.savez_compressed(f"results/exp49r_{odour}.npz", windows=windows,
+                            seeds=list(seeds), activity=activity)
+    else:
+        np.savez_compressed(f"results/exp49o_{odour}.npz", windows=windows, seeds=list(seeds))
 
 
 def analyse(windows):
