@@ -28,7 +28,7 @@ class Edges:
         self.log = []
 
     def apply(self):
-        factor = scale(self.trace)[self.index]
+        factor = scale(self.trace*getattr(self, 'gain', 1))[self.index]
         assert factor.min() >= .2-1e-12 and factor.max() <= 1
         self.syn.w_[self.edges] = self.base*factor
         self.actual = np.array(self.syn.w_[self.edges])

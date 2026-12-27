@@ -13,10 +13,16 @@ loop = import_module("49zl_loop")
 OD = ("DM1", "DM4")
 
 
-def main(block, synaptic=False, kc=False):
+def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False):
+    if strong:
+        assert spikes and not control
+    if control:
+        assert spikes
+    if spikes:
+        kc = True
     assert not (kc and synaptic)
     extended = synaptic or kc
-    first_seed = 492101 if kc else 492001 if synaptic else 491001
+    first_seed = 492201 if spikes else 492101 if kc else 492001 if synaptic else 491001
     brain = import_module("49l_replay")
     mix = import_module("49r_mixture")
     memory = import_module("49zt_encounters").Memory()
@@ -47,7 +53,10 @@ def main(block, synaptic=False, kc=False):
         np.testing.assert_array_equal(readout.i[:], ids)
         readout.strength = 0
         brain.net.add(accumulator, readout)
-    if kc:
+    if spikes:
+        edges = import_module("49zzc_reader").SpikeEdges(brain, roots, ids)
+        edges.gain = 4 if strong else 1
+    elif kc:
         edges = import_module("49zza_edges").Edges(brain, roots, ids)
     del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
     gc.collect()
@@ -144,19 +153,20 @@ def main(block, synaptic=False, kc=False):
                 break
         return chosen, vector, scores, observations, trace, pose, goals, order
 
-    tag = "49zza" if kc else "49zx" if synaptic else "49zv"
+    tag = "49zzf" if strong else "49zzc_control" if control else "49zzc" if spikes else "49zza" if kc else "49zx" if synaptic else "49zv"
     path = Path(f"results/exp{tag}_{block}.npz")
     if path.exists():
         return
     records, samples, trajectories = [], [], []
-    for t in range(12 if extended else 8):
+    episodes = range(block, 12, 2) if control else range(12 if extended else 8)
+    for t in episodes:
         chosen, vector, scores, obs, trace, pose, goals, order = trial(t)
         sugar_odor = block ^ int(t >= (7+block if extended else 4))
         omitted = extended and t == 4
         d = np.linalg.norm(goals-pose[:2], axis=1)
         contact = int(d.argmin()) if d.min() <= 5 else -1
         spikes = -1
-        if contact >= 0:
+        if contact >= 0 and not control:
             stimulate([loop.sense(pose, goal) for goal in goals])
             taste.rates = (100 if contact == sugar_odor and not omitted else 0)*Hz
             brain.net.run(100*ms)
@@ -183,5 +193,8 @@ if __name__ == "__main__":
     parser.add_argument("--block", type=int, required=True, choices=[0, 1])
     parser.add_argument("--synaptic", action="store_true")
     parser.add_argument("--kc", action="store_true")
+    parser.add_argument("--spikes", action="store_true")
+    parser.add_argument("--control", action="store_true")
+    parser.add_argument("--strong", action="store_true")
     args = parser.parse_args()
-    main(args.block, args.synaptic, args.kc)
+    main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong)

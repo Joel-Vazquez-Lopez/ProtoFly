@@ -1,0 +1,44 @@
+"""Regression checks using the public spike counts and fitted coefficients."""
+from importlib import import_module
+
+import numpy as np
+import pandas as pd
+import pytest
+
+screen = import_module("49zzb_spikes")
+reader = import_module("49zzc_reader")
+
+
+def test_paired_layout_and_linear_score():
+    np.testing.assert_array_equal(screen.pairs(np.array([[2, 3], [4, 5]])), [-3, 1])
+    beta = np.arange(30)
+    assert reader.score(np.ones(30), beta) == 435
+    with pytest.raises(ValueError):
+        reader.score(np.zeros(29), beta)
+
+
+def test_historical_counts():
+    df = pd.read_csv("docs/49zzb-screen.csv")
+    for name, overall, minimum in zip(screen.MODELS, [78, 76, 78], [18, 17, 19]):
+        g = df[df.model == name]
+        assert len(g.drop_duplicates(["seed", "layout"])) == 40
+        cells = np.stack([r.groupby(g.layout).sum() for r in (g.DM1 > 0, g.DM4 < 0)])
+        assert cells.sum() == overall and cells.min() == minimum
+
+
+def test_published_spike_scores():
+    model = pd.read_csv(screen.LOCK, float_precision="round_trip")
+    assert model.root.nunique() == len(model) == 30
+    counts = pd.read_csv("docs/49zzc-counts.csv").sort_values(["arm", "episode", "sample_order"])
+    records = pd.concat([pd.read_csv(f"docs/49zzc-{tag}.csv") for tag in ("results", "control")])
+    records = records.sort_values(["arm", "episode"])
+    assert len(records) == 36 and len(counts) == 72
+    for field in ("arm", "episode"):
+        np.testing.assert_array_equal(counts[field], np.repeat(records[field].to_numpy(), 2))
+    np.testing.assert_array_equal(counts.sample_order, np.tile([1, 2], 36))
+    activity = counts[model.root.astype(str).tolist()].to_numpy()
+    scores = (activity @ model.beta.to_numpy()).reshape(-1, 2)
+    np.testing.assert_allclose(scores, records[["first_score", "second_score"]], rtol=0, atol=1e-7)
+    np.testing.assert_array_equal(records.chosen, records["first"] ^ scores.argmax(axis=1))
+    first = activity.reshape(3, 12, 2, 30)[:, 0]
+    np.testing.assert_array_equal(first, np.repeat(first[:1], 3, axis=0))
