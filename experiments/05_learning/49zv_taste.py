@@ -15,7 +15,13 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False):
+    if swap_layout:
+        assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste, taste_stay, replicate, taste_replay))
+        balanced = True
+    if taste_replay:
+        assert not live_taste
+        live_taste = True
     if replicate:
         assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste, taste_stay))
         balanced = True
@@ -242,8 +248,12 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         schedule = import_module("49zzam_replication" if replicate else "49zzw_schedule").load()
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
+        if swap_layout:
+            return import_module("49zzao_layout").simulate(histories,edges,trial)
         if taste_stay:
             return import_module("49zzal_stay").simulate(block,edges,trial,outcome)
+        if taste_replay:
+            return import_module("49zzan_taste").simulate(block,edges,trial,outcome)
         if live_taste:
             return import_module("49zzak_live").simulate(block,edges,trial,outcome)
         if reward_probe:
@@ -326,6 +336,8 @@ if __name__ == "__main__":
     parser.add_argument("--live-taste", action="store_true")
     parser.add_argument("--taste-stay", action="store_true")
     parser.add_argument("--replicate", action="store_true")
+    parser.add_argument("--taste-replay", action="store_true")
+    parser.add_argument("--swap-layout", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout)
