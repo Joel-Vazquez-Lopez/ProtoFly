@@ -52,11 +52,11 @@ def prepare():
     np.savez_compressed("results/exp49zt_inputs.npz", sensory=sensory, features=features, taste=taste)
 
 
-def simulate():
-    with np.load("results/exp49zt_inputs.npz") as data:
+def simulate(tag="49zt"):
+    with np.load(f"results/exp{tag}_inputs.npz") as data:
         sensory, features, taste = [data[k] for k in ("sensory", "features", "taste")]
     body = loop.Physics()
-    with open("docs/49zt-trials.csv", "w", newline="") as stream:
+    with open(f"docs/{tag}-trials.csv", "w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow("start initial arm trial layout first_sample sugar chosen contact ms up mn9 updated correct".split())
         for start, initial, arm in product(range(10), (0, 1), ("learn", "never", "freeze")):
@@ -86,9 +86,9 @@ def simulate():
         print("physical prefixes", len(body.cache))
 
 
-def report():
+def report(tag="49zt"):
     import pandas as pd
-    df = pd.read_csv("docs/49zt-trials.csv")
+    df = pd.read_csv(f"docs/{tag}-trials.csv")
     assert len(df) == 720 and not df.duplicated(["start", "initial", "arm", "trial"]).any()
     assert (df.correct == (df.contact == df.sugar)).all()
     assert ((df.contact < 0) == (df.mn9 < 0)).all()
