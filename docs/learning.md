@@ -4,6 +4,16 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## Remembering through a missing reward · 49zw onward
+
+| Test | Outcome |
+|---|---|
+| [49zw · Omission screen](49zw-omissions.md) | Accumulating past outcomes gave 57/60 intended returns after one omission, versus 0/60 using only the latest contact. Genuine reversals took longer. |
+| [49zx · Added synapses](49zx-synapses.md) | Live receptor spikes drove a new accumulator. Both sequences returned after the omission and later switched. A false negative caused a brief incorrect preference. |
+| [49zy · KC calibration](49zy-kc.md) | Removing the average activity for the sensed side improved identity recognition with a same-side distractor from 23/80 to 80/80. All three representations passed the repeated-choice task. |
+| [49zz · Existing connections](49zz-drive.md) | A fixed-count screen passed with fractional drive loss but failed with total drive alone. |
+| [49zza · Live KC outputs](49zza-live-kc.md) | The engineered drive reader passed both live schedules. Both returned after an empty patch and later reversed. Lower MBON spike counts alone identified the intended odour on 17/24 observations. |
+
 ## Learning across encounters · 49zt–v
 
 | Test | Outcome |

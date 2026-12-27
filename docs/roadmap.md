@@ -7,7 +7,7 @@ Last updated 26 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zv). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zza). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -37,4 +37,6 @@ Last updated 26 December 2026.
 
 [49zl–q](49zq-replication.md) closed the body feedback loop using recorded brain responses. Independent single-response choice reached 39/40, although the weak left DM4 neural criterion failed. Averaging three observations passed all criteria with overlapping triplets. A continuously running brain then reached [7/8 single rewarded patches](49zr-live.md) and [8/8 correct first contacts with two sources](49zs-mixture.md). These small pilots use a supervised match readout and hand-set receptor steering. Next, separate sampling order from seed, test generalisation to fresh seeds and eliminate isolated pre-sampling before claiming mixture recognition. Biological acquisition and population work remain open.
 
-[49zt–v](49zv-taste.md) tested an external one-encounter memory. A KC trace failed when the source moved sides. Pooling receptor counts by type enabled acquisition and reversal from live MN9 responses in two paired sequences. Next, vary switch timing and include occasional unrewarded contacts without a true reversal to distinguish durable preference from switching after any omission.
+[49zt–v](49zv-taste.md) tested an external one-encounter memory. A KC trace failed when the source moved sides. Pooling receptor counts by type enabled acquisition and reversal from live MN9 responses in two paired sequences.
+
+[49zw–49zza](49zza-live-kc.md) varied the switch episode and included an unrewarded contact before the switch. Accumulating past outcomes improved return after an omission. The live test applied learned scales to existing KC outputs but used a reference to interpret them. Next, test a decision driven solely by observed neural activity with no access to the unmodified weights. Keep the taste threshold fixed and quantify false negatives on additional independent histories.

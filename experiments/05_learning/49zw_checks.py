@@ -72,3 +72,23 @@ def test_common_no_learning_paths():
         if control is not None:
             pd.testing.assert_frame_equal(control, fixed)
         control = fixed
+
+
+def test_public_kc_replay():
+    with np.load(docs/"49zza-replay.npz") as data:
+        counts, side, center, strength = [data[k] for k in ("counts", "side", "center", "strength")]
+    df = pd.read_csv(docs/"49zza-results.csv")
+    assert counts.shape == (2, 12, 2, 5068)
+    for block, g in df.groupby("initial"):
+        w = np.zeros(5068)
+        for t, r in enumerate(g.itertuples()):
+            x = counts[block, t]
+            inputs = x*strength
+            scaled = inputs*(1-.8*np.clip(10*w, 0, 1))
+            scores = 1-scaled.sum(1)/inputs.sum(1)
+            np.testing.assert_allclose(scores, [r.first_score, r.second_score], rtol=0, atol=1e-7)
+            selected = int(scores[1] > scores[0])
+            assert r.chosen == r.first ^ selected
+            if r.contact >= 0:
+                e = rules.eligibility(x-center[side[block,t]], selected)
+                w = rules.update(w, e, r.mn9)

@@ -57,6 +57,10 @@ def report():
         frames.append(df)
         paths.append(path)
         samples.append(x)
+    # Minimal derived arrays for verifying the readout without Brian2.
+    np.savez_compressed("docs/49zza-replay.npz", counts=np.stack(samples).astype(np.int32),
+                        side=np.stack([np.load(f"results/exp49zza_{i}.npz")["diagnostics"][:,0].reshape(12,2)
+                                       for i in (0,1)]).astype(np.int8), center=center, strength=strength)
     df = pd.concat(frames, ignore_index=True)
     df["correct"] = df.contact == df.sugar
     df["delivered"] = df.correct & (df.episode != 5)
