@@ -1,0 +1,7 @@
+# 49zzt · Does the failure follow layout or sample order?
+
+## Plan before analysis and simulation
+
+Four error probes in 49zzr already preclude the averaging gate. Keep the same five errors and their five matched successes. From each original trace and original seed, use a 2 × 2 factorial comparison. The original observation was already reproduced in 49zzr. Rerun the neural samples with first odour exchanged, with left and right sources exchanged, and with both exchanged. Maintain the same weights, inferred-side logic, sample duration and right-side reader. No movement or updates. Seed matching fixes the initial random draw stream but the recurrent network can diverge after different stimuli.
+
+Report each target-oriented margin. For each of the three changes require ≥4/5 original errors corrected and ≥4/5 original successes retained to describe a potential rescue. To identify a consistent spatial or order bias, collapse the 40 observations into ten within-trace contrasts. Average over order when comparing target left versus right and over layout when comparing target first versus second. Require ≥8/10 contrasts with the same strict sign and absolute median contrast ≥0.1 in the score units. Report both axes, including effect direction, and number correct per target position and sample position. Ties are failures. All these cases have DM1 intended. The selected traces are dependent, and neither a true target label nor its side may be used for future live decisions.
