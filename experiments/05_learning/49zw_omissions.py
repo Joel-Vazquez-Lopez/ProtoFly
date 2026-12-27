@@ -21,7 +21,7 @@ def update(w, e, mn9, carry=.6):
     return carry*w + (e if mn9 >= 30 else -e)
 
 
-def simulate(tag="49zw", alternative=None):
+def simulate(tag="49zw", alternative=None, drive=None):
     with np.load("results/exp49zu_inputs.npz") as data:
         sensory, features, taste = [data[k] for k in ("sensory", "features", "taste")]
     if alternative is not None:
@@ -60,7 +60,10 @@ def simulate(tag="49zw", alternative=None):
                 if arm == "last":
                     idx, trace, _ = memory.choose(obs)
                 else:
-                    scores = obs @ w
+                    if drive is not None and arm == "accumulate":
+                        scores = drive(k, layout, first, w)
+                    else:
+                        scores = obs @ w
                     idx = int(scores[1] > scores[0])
                 chosen = first ^ idx
                 contact, ms, up = walk(k, layout, chosen)
