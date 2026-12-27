@@ -63,3 +63,72 @@ if __name__=="__main__" and sys.argv[1:]==["--fit"]:
     lock.to_csv(LOCK,index=False)
     table.to_csv("docs/49zzaq-history.csv",index=False)
     details.to_csv("docs/49zzaq-cells.csv",index=False)
+
+
+def margins(df,x,model):
+    values = x @ model[["original","projected"]].to_numpy()
+    np.testing.assert_allclose(values[:,:,0],df[["first_score","second_score"]],atol=1e-7,rtol=0)
+    return (values[:,0]-values[:,1])*(1-2*(df["first"] ^ df.sugar).to_numpy())[:,None]
+
+
+def balanced(tag,model):
+    df = pd.read_csv(f"docs/{tag}-results.csv",float_precision="round_trip")
+    with np.load(f"docs/{tag}-replay.npz") as a:
+        if tag=="49zzap":
+            df = df[df.policy==0]
+            x = a["diag"][df.index,:,1:]
+        else:
+            x = a["mbon"]
+    assert len(df)==116
+    scores = margins(df,x,model)
+    core = df.episode.between(2,6)
+    late = df.offset>=2
+    ret = df.episode==6
+    rows = []
+    for k,name in enumerate(["original","projected"]):
+        win = pd.Series(scores[:,k]>0,index=df.index)
+        early = win[core].groupby(df.sugar).sum()
+        returned = win[ret].groupby(df.initial).sum()
+        pairs = win[late].groupby([df.initial,df.history,df.offset]).all()
+        assert len(pairs)==16
+        rows.append([tag,name,*early.tolist(),*returned.tolist(),*pairs.groupby(level=0).sum().tolist(),
+                     pairs.groupby(level=1).sum().min()])
+    summary = pd.DataFrame(rows,columns="cohort model dm1 dm4 return1 return4 late1 late4 minimum".split())
+    a,b = summary.itertuples()
+    gain = b.dm1+b.dm4+b.late1+b.late4-a.dm1-a.dm4-a.late1-a.late4
+    ok = (b.dm1>=max(17,a.dm1) and b.dm4>=max(17,a.dm4) and min(b.return1,b.return4)>=3 and
+          b.return1+b.return4>=a.return1+a.return4 and min(b.late1,b.late4)>=6 and b.minimum>=1 and
+          b.late1+b.late4>=a.late1+a.late4 and (tag!="49zzap" or gain>=1))
+    out = df[["history","episode","arm","seed","sugar"]].copy()
+    out[["original","projected"]] = scores
+    return summary,out,ok
+
+
+def swapped(model):
+    df = pd.read_csv("docs/49zzam-results.csv",float_precision="round_trip")
+    df = df[df.episode.between(2,6)]
+    with np.load("docs/49zzam-replay.npz") as a:
+        m = margins(df,a["mbon"][df.index],model)
+    with np.load("docs/49zzao-counts.npz") as a:
+        x = a["diag"][:,:,1:] @ model[["original","projected"]].to_numpy()
+    other = (x[:,0]-x[:,1])*(1-2*df.target_order.to_numpy())[:,None]
+    left = np.where(df.target_side.to_numpy()[:,None]==0,m,other)
+    right = np.where(df.target_side.to_numpy()[:,None]==0,other,m)
+    ref = pd.read_csv("docs/49zzao-results.csv")
+    np.testing.assert_allclose(np.c_[left[:,0],right[:,0]],ref[["left","right"]],atol=1e-7)
+    out = df[["history","seed","sugar"]].copy()
+    out[["old_left","new_left","old_right","new_right"]] = np.c_[left,right]
+    counts = (out.iloc[:,3:]>0).groupby(out.sugar).sum()
+    return out,counts,counts.new_left.min()>=19 and counts.new_right[0]>=15 and counts.new_right[1]>=19
+
+
+if __name__=="__main__" and sys.argv[1:]!=["--fit"]:
+    model = pd.read_csv(LOCK,float_precision="round_trip")
+    for tag in (["49zzap"] if sys.argv[1:]==["--transfer"] else ["49zzw","49zzam"]):
+        summary,out,ok = balanced(tag,model)
+        print(summary.to_string(index=False),ok)
+        out.to_csv(f"docs/49zzaq-{tag}.csv",index_label="row")
+    if tag!="49zzap":
+        out,counts,ok = swapped(model)
+        print(counts,ok)
+        out.to_csv("docs/49zzaq-layout.csv",index_label="row")
