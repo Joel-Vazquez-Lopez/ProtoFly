@@ -15,7 +15,10 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False):
+    if bilateral_probe:
+        assert not any((reward_probe,taste_voltage,taste_check,live_taste))
+        reward_probe = True
     if apl_probe or relay_probe:
         assert not (apl_probe and relay_probe)
         assert not release_probe
@@ -123,6 +126,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
     links = Synapses(taste, brain.neurons, model="w : volt", on_pre="v_post += w")
     links.connect(i=np.arange(len(targets)), j=targets)
     links.w = brain.DEFAULT_PARAMS["w_syn"]*250
+    if bilateral_probe:
+        switch_panel = import_module("49zzbn_balanced").connect(brain,roots,taste,links,targets)
     brain.neurons.rfc[targets] = 0*ms
     brain.net.add(taste, links)
     mn9 = [brain.index[FEEDING_MOTOR_NEURONS["MN9"][s]] for s in ("left", "right")]
@@ -256,6 +261,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         spikes = -1
         if contact >= 0 and not control:
             stimulate([loop.sense(pose, goal) for goal in goals])
+            if bilateral_probe:
+                switch_panel()
             taste.rates = (100 if contact == sugar_odor and not omitted else 0)*Hz
             brain.net.run(100*ms)
             offset = len(brain.mon.i)
@@ -297,7 +304,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         if live_taste:
             return import_module("49zzak_live").simulate(block,edges,trial,outcome,paired=paired_taste)
         if reward_probe:
-            return reward.simulate(histories,edges,trial,outcome,check=taste_check,baseline=taste_baseline)
+            return reward.simulate(histories,edges,trial,outcome,check=taste_check,baseline=taste_baseline,bilateral=bilateral_probe)
         if retention:
             return import_module("49zzaf_retention").simulate(histories, edges, trial)
         if omission_probe:
@@ -388,6 +395,7 @@ if __name__ == "__main__":
     parser.add_argument("--pam-probe", action="store_true")
     parser.add_argument("--apl-probe", action="store_true")
     parser.add_argument("--relay-probe", action="store_true")
+    parser.add_argument("--bilateral-probe", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe)

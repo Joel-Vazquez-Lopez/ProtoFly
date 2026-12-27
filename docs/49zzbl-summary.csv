@@ -1,0 +1,11 @@
+root,side,category,subtype,top_nt,stimulated,pos_in,neg_in,zero_in,pos_out,neg_out,zero_out,direct_pam,cb_weight,via_cb,empty,sugar,wins,reliable,responsive_inputs,endogenous
+720575940606801282,right,gustatory,putative_attractive,acetylcholine,False,1,6,3,24,0,0,0,0,0,0.0,0.0,0,False,0,False
+720575940616167218,right,gustatory,putative_attractive,serotonin,False,3,6,0,0,0,25,0,0,0,0.0,0.0,0,False,0,False
+720575940617398502,right,gustatory,putative_attractive,acetylcholine,False,4,8,2,31,0,0,0,0,0,0.0,0.0,0,False,0,False
+720575940618706811,right,gustatory,putative_attractive,serotonin,False,2,5,2,14,0,0,0,0,0,0.0,0.0,0,False,0,False
+720575940624963786,left,gustatory,putative_attractive,acetylcholine,True,5,6,1,34,0,0,0,6,2,0.0,96.0,8,True,4,False
+720575940630233916,left,gustatory,putative_attractive,acetylcholine,True,5,8,1,30,0,0,0,0,0,0.0,92.75,8,True,4,False
+720575940630882039,right,gustatory,putative_attractive,serotonin,False,3,7,3,21,0,0,0,0,0,0.0,0.0,0,False,0,False
+720575940630968335,right,gustatory,putative_attractive,serotonin,False,4,6,1,0,0,28,0,0,0,0.0,0.0,0,False,0,False
+720575940637568838,left,gustatory,putative_attractive,acetylcholine,True,5,4,1,27,0,0,0,0,0,0.0,93.5,8,True,5,False
+720575940638202345,left,gustatory,putative_attractive,acetylcholine,True,7,7,1,37,0,0,0,0,0,0.0,87.125,8,True,5,False

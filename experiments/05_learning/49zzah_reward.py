@@ -24,11 +24,13 @@ class RewardMonitor:
         brain.net.add(self.monitor)
         print("relays" if relays else "PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
-    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False):
+    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False,bilateral=False):
         from brian2 import mV,ms
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h in histories:
             tag = "49zzau" if baseline else "49zzas" if self.relays else "49zzaj" if check else "49zzah"
+            if bilateral:
+                tag = "49zzbn"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -39,6 +41,7 @@ class RewardMonitor:
             else:
                 assert rows.arm.tolist()==["move","stay"] and rows.delivered.sum()==1
             signals,early,whole = [],[],[]
+            feeding = []
             with np.load(f"results/exp49zzw_{h}.npz") as r:
                 for row in rows.itertuples():
                     t = row.trial
@@ -54,7 +57,10 @@ class RewardMonitor:
                     start = len(self.brain.mon.i)
                     end_ms = float(self.brain.net.t/ms)
                     contact,mn9 = outcome(pose,goals,vector,row.sugar,row.episode==5)
-                    assert (contact,mn9)==(row.contact,row.mn9)
+                    assert contact==row.contact
+                    if not bilateral:
+                        assert mn9==row.mn9
+                    feeding.append(mn9)
                     times = np.rint((np.asarray(self.brain.mon.t[start:]/ms)-end_ms)*10).astype(int)
                     cells = np.asarray(self.brain.mon.i[start:])
                     early.append(np.bincount(cells[times<1000],minlength=len(self.brain.index)))
@@ -80,7 +86,7 @@ class RewardMonitor:
                 np.testing.assert_array_equal(signals[0][:,:2000],signals[1][:,:2000])
                 with np.load(f"results/exp49zzas_{h}.npz") as prior:
                     np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
-            np.savez_compressed(dest,v=signals,early=early,whole=whole,indices=self.ids,
+            np.savez_compressed(dest,mn9=feeding,v=signals,early=early,whole=whole,indices=self.ids,
                                 roots=self.roots,side=self.side,types=self.types,threshold=self.threshold)
 
 
