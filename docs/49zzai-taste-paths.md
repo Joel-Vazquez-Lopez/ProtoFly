@@ -1,0 +1,9 @@
+# 49zzai · Trace sensory input to PAM
+
+## Conditional plan before evaluating contact recordings
+
+If 49zzah fails the PAM spike gate, use its paired final 900 ms counts to trace all excitatory paths up to three edges from the 20 stimulated taste cells to PAM. Use the existing signed 49j graph. Require at least five signed contacts per link, remove the four disabled links and forbid repeated vertices, internal PAM cells and internal stimulated cells. Exclude KC outputs to avoid changed weights. Report all reachable PAM cells and sides. These selected paths do not exhaust the full network.
+
+At each cell require a positive sugar-minus-empty spike difference in at least 7/8 pairs with at least 3/4 per initial reward and a mean difference of at least one spike. Count paths by first failing node and classify silence (zero spikes across both conditions) separately. Report cumulative reach via passing prefixes and effective input at PAM. For each PAM sum the paired spike difference of each distinct immediate predecessor on these paths multiplied by its contact count, once per edge. Compare this to the remaining signed inputs using all active links in the model. Check there are no modified KC to MBON inputs to the PAM cells. No divisive normalization or path weighting by length.
+
+Call a PAM cell consistently driven by the selected routes with positive mean route input and the same directional criteria. Apply the same rule to net input. Report how many consistently driven cells have opposing remaining input offsetting at least half the mean route difference, retain consistent net input, or remain silent. Contact products are a proxy without timing. Do not equate them with membrane potential or infer a causal route. Use these results to distinguish weak recruitment upstream from failure at the final cell. Do not change any gain or wiring.

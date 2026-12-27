@@ -1,0 +1,99 @@
+"""49zzah. Passive PAM recording during paired physical contacts."""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+
+class RewardMonitor:
+    def __init__(self,brain,roots):
+        from brian2 import StateMonitor,ms,mV
+        self.brain = brain
+        self.ids = brain.idx(brain.ann.cell_type.astype(str).str.startswith("PAM"))
+        self.roots = roots[self.ids]
+        self.side = brain.ann.set_index("root_id").side.loc[self.roots].fillna("unknown").astype(str).to_numpy(dtype=str)
+        self.types = brain.typ.loc[self.roots].to_numpy(dtype=str)
+        self.threshold = float(brain.DEFAULT_PARAMS["v_th"]/mV)
+        self.monitor = StateMonitor(brain.neurons,"v",record=self.ids,when="after_groups",dt=1*ms)
+        brain.net.add(self.monitor)
+        print("PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
+
+    def simulate(self,histories,edges,trial,outcome):
+        from brian2 import mV,ms
+        df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
+        for h in histories:
+            dest = Path(f"results/exp49zzah_{h}.npz")
+            if dest.exists():
+                continue
+            rows = df[(df.history==h)&(df.offset==0)]
+            assert rows.arm.tolist()==["move","stay"] and rows.delivered.sum()==1
+            signals,early,whole = [],[],[]
+            with np.load(f"results/exp49zzw_{h}.npz") as r:
+                for row in rows.itertuples():
+                    t = row.trial
+                    edges.trace = r["traces"][t].copy()
+                    edges.log.clear()
+                    edges.whole.clear()
+                    chosen,vector,scores,_,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
+                    np.testing.assert_array_equal(edges.whole,r["whole"][2*t:2*t+2])
+                    np.testing.assert_allclose(scores,[row.first_score,row.second_score],rtol=0,atol=1e-7)
+                    paths = r["trajectories"]
+                    np.testing.assert_allclose(path,paths[paths[:,0]==t,2:],rtol=0,atol=1e-7)
+                    assert chosen==row.chosen
+                    start = len(self.brain.mon.i)
+                    end_ms = float(self.brain.net.t/ms)
+                    contact,mn9 = outcome(pose,goals,vector,row.sugar,False)
+                    assert (contact,mn9)==(row.contact,row.mn9)
+                    times = np.rint((np.asarray(self.brain.mon.t[start:]/ms)-end_ms)*10).astype(int)
+                    cells = np.asarray(self.brain.mon.i[start:])
+                    early.append(np.bincount(cells[times<1000],minlength=len(self.brain.index)))
+                    whole.append(np.bincount(cells[times>=1000],minlength=len(self.brain.index)))
+                    np.testing.assert_allclose(self.monitor.t[-900:]/ms,end_ms+np.arange(100,1000),atol=1e-6)
+                    signals.append(np.array(self.monitor.v[:,-900:]/mV))
+                    print(h,row.arm,mn9,"verified",flush=True)
+            np.savez_compressed(dest,v=signals,early=early,whole=whole,indices=self.ids,
+                                roots=self.roots,side=self.side,types=self.types,threshold=self.threshold)
+
+
+def summarize(df):
+    rows = []
+    for side in ["all","left","right"]:
+        sub = df if side=="all" else df[df.side==side]
+        agg = sub.groupby(["history","initial","sugar"]).agg(
+            spikes=("spikes","sum"),early=("early","sum"),active=("active","mean"),
+            voltage=("mean_mv","mean"),gap=("gap_mv","min")).unstack("sugar")
+        assert len(agg)==8
+        delta = agg.xs(1,axis=1,level=1)-agg.xs(0,axis=1,level=1)
+        for key in ["spikes","early","active","voltage","gap"]:
+            wins = (delta[key]>0).groupby("initial").sum()
+            rows.append([side,key,agg[key][0].mean(),agg[key][1].mean(),delta[key].mean(),*wins.tolist()])
+        def reliable(x):
+            return (x>0).sum()>=7 and (x>0).groupby("initial").sum().min()>=3
+        print(side,"spike pass",reliable(delta.spikes) and (agg.active[1]>=.1).sum()>=6 and
+              delta.active.mean()>=.05,"voltage pass",reliable(delta.voltage) and delta.voltage.mean()>=.1,
+              "min gap",sub.gap_mv.min(),"n",sub.root.nunique())
+    return pd.DataFrame(rows,columns="side metric empty sugar difference wins_dm1_initial wins_dm4_initial".split())
+
+
+def report():
+    df = pd.read_csv("docs/49zzw-results.csv")
+    samples = []
+    for h in range(8):
+        rows = df[(df.history==h)&(df.offset==0)]
+        with np.load(f"results/exp49zzah_{h}.npz") as r:
+            for i,row in enumerate(rows.itertuples()):
+                v = r["v"][i]
+                ids = r["indices"]
+                spikes = r["whole"][i,ids]
+                samples.append(pd.DataFrame(dict(history=h,initial=row.initial,arm=row.arm,
+                    sugar=int(row.delivered),mn9=row.mn9,root=r["roots"],side=r["side"],cell=r["types"],
+                    early=r["early"][i,ids],spikes=spikes,active=spikes>0,mean_mv=v.mean(1),
+                    gap_mv=float(r["threshold"])-v.max(1))))
+    data = pd.concat(samples,ignore_index=True)
+    summary = summarize(data)
+    print(summary.to_string(index=False))
+    data.to_csv("docs/49zzah-cells.csv",index=False)
+    summary.to_csv("docs/49zzah-summary.csv",index=False)
+
+
+if __name__=="__main__":
+    report()

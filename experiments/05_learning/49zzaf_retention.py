@@ -50,3 +50,56 @@ def simulate(histories,edges,trial):
             data.append(d)
             print(seed,mode,scores,flush=True)
         np.savez_compressed(dest,diag=data)
+
+
+def summarize(df):
+    assert len(df)==96 and df.seed.nunique()==32
+    scores = df.pivot(index=["history","context","draw","sugar","negative"],columns="mode",values="margin")
+    assert scores[["actual","retain"]].notna().all().all()
+    ret = scores.xs(0,level="context")
+    assert ret.notna().all().all()
+    history = ret.groupby("history").mean()
+    history["decay_effect"] = history.decay-history.hold
+    history["update_effect"] = history.actual-history.decay
+    history["retention_effect"] = history.retain-history.actual
+    low = (history.decay_effect<0).groupby(history.index%2).sum()
+    print(history.round(4).to_string())
+    print("returns", (ret>0).sum().to_dict())
+    print("decay harmful",low.min()>=3 and (ret.hold>0).sum()-(ret.decay>0).sum()>=2)
+    print("history 3 reversals",((ret.loc[2].hold>0)&(ret.loc[2].decay<=0)).sum())
+    counts = (scores[["actual","retain"]]>0).groupby(["context","sugar"]).sum()
+    gain = counts.retain-counts.actual
+    negative = scores.xs((1,1),level=("context","negative"))
+    print(counts, "move negative", (negative[["actual","retain"]]>0).sum().to_dict())
+    passed = (gain.loc[0].sum()>=2 and gain.min()>=0 and
+              (negative.retain>0).sum()>=(negative.actual>0).sum() and
+              (history.retention_effect>0).sum()>=6)
+    print("advance",passed)
+    return history,passed
+
+
+def report():
+    model = pd.read_csv("docs/49zzg-cells.csv",float_precision="round_trip")
+    beta = model.beta.where(model.side=="right",0).to_numpy()
+    with np.load("docs/49zzw-replay.npz") as a:
+        center = a["center"]
+    keys,counts = [],[]
+    for h in range(8):
+        keys.extend(k for k,_ in conditions(h,center))
+        with np.load(f"results/exp49zzaf_{h}.npz") as r:
+            assert r["diag"].shape==(12,2,31)
+            counts.extend(r["diag"])
+    df = pd.DataFrame(keys,columns="history context draw seed mode sugar layout first negative".split())
+    diag = np.stack(counts)
+    scores = diag[:,:,1:] @ beta
+    df["margin"] = (scores[:,0]-scores[:,1])*(1-2*(df["first"] ^ df.sugar))
+    for _,g in df[df.negative==0].groupby("seed"):
+        np.testing.assert_array_equal(diag[g.index[0]],diag[g.index[1]])
+    history,_ = summarize(df)
+    df.to_csv("docs/49zzaf-results.csv",index=False)
+    history.to_csv("docs/49zzaf-history.csv")
+    np.savez_compressed("docs/49zzaf-counts.npz",diag=diag)
+
+
+if __name__=="__main__":
+    report()
