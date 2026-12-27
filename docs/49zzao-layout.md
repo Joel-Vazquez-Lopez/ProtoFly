@@ -1,0 +1,7 @@
+# 49zzao · Does changing side change the same decision?
+
+## Plan before swapped observations
+
+49zzam scored 10/10 DM1 left and 4/10 right in episodes 2–6. Compare all 40 decisions in that window, including all DM4 and all successes. For each rerun both sniffs with the same stored trace, order, neural seed and reset. Change only layout to its opposite. Use the original recorded scores for the original layout. Verify the right MBON reader to 1e-7 on both observations and verify unchanged memory. No walk or taste. Each history contributes five matched comparisons. Initial targets differ between histories.
+
+Align each pair by physical target side. Require DM1 left accuracy at least four decisions higher than right out of 20, a higher left target margin in at least 14/20 pairs and positive mean left advantage in at least 3/4 DM1 histories. Report the same measures for DM4 and split by sample order. Label a side effect specific to DM1 only if the DM4 absolute accuracy difference is at most two and absolute mean margin difference smaller than DM1. Report how many original right-side misses were rescued and correct choices lost by the swap. Attribute the paired margin change to the fixed right coefficients, verify their sum, and report both right MBON07 cells and the right MBON02. Swapping both sources changes the alternative too. These selected histories cannot validate a correction. If the effect persists, prioritize independent balanced calibration with a DM4 safeguard.
