@@ -20,7 +20,7 @@
 
 ![Four histories with sugar kept or moved at different episodes](docs/49zzp-contacts.png)
 
-**The overall test still failed.** After one empty patch, only 2 of 4 flies returned to the familiar odour when sugar came back. Both misses involved DM1. [Replaying the recorded choices](docs/49zzq-errors.md) showed that the estimated synaptic input still favoured DM1 while the spike reader selected DM4.
+**The overall test still failed.** After one empty patch, only 2 of 4 flies returned to the familiar odour when sugar came back. Both misses involved DM1. [Replaying the recorded choices](docs/49zzq-errors.md) showed that the estimated synaptic input still favoured DM1 while the spike reader selected DM4. [Repeating the observations](docs/49zzr-repeat.md) and [correcting for side](docs/49zzv-side.md) both fell short of the criteria for a live test.
 
 These are four histories of the same simulated circuit. The [earlier paired pilot](docs/49zzo-stay.md) motivated the test. The controller still uses separately presented odours, a calibrated spike reader, external memory and hand-set steering.
 

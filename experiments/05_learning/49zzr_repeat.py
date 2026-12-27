@@ -19,10 +19,11 @@ def select(df):
     return chosen
 
 
-def simulate(block, edges, trial):
+def simulate(block, edges, trial, cross=False):
+    tag = "49zzt" if cross else "49zzr"
     df = pd.read_csv("docs/49zzq-errors.csv", float_precision="round_trip")
     for i in select(df)[block::2]:
-        path = Path(f"results/exp49zzr_{i}.npz")
+        path = Path(f"results/exp{tag}_{i}.npz")
         if path.exists():
             continue
         row = df.loc[i]
@@ -31,13 +32,17 @@ def simulate(block, edges, trial):
             x = r["samples"][row.trial]
             d = r["diagnostics"].reshape(-1, 2, 31)[row.trial]
         seeds = [row.seed, 493001+2*i, 493002+2*i]
+        if cross:
+            seeds = [row.seed]*3
         draws = []
         for j, sd in enumerate(seeds):
             edges.trace = trace.copy()
             edges.log.clear()
-            obs, diag, scores = trial(int(sd), int(row.layout), int(row["first"]), observe_only=True)
+            layout = int(row.layout) ^ int(cross and j in (1, 2))
+            first = int(row["first"]) ^ int(cross and j in (0, 2))
+            obs, diag, scores = trial(int(sd), layout, first, observe_only=True)
             np.testing.assert_array_equal(edges.trace, trace)
-            if j == 0:
+            if j == 0 and not cross:
                 np.testing.assert_array_equal(obs, x)
                 np.testing.assert_array_equal(diag, d)
                 np.testing.assert_allclose(scores, [row.first_score, row.second_score], rtol=0, atol=1e-7)

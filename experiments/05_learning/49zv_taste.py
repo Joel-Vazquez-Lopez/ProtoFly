@@ -14,7 +14,10 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False, randomized=False, resample=False):
+         stay=False, full_stay=False, randomized=False, resample=False, cross=False):
+    if cross:
+        assert not resample
+        resample = True
     if resample:
         assert not randomized
         randomized = True
@@ -189,7 +192,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         return contact, spikes
 
     if resample:
-        return import_module("49zzr_repeat").simulate(block, edges, trial)
+        return import_module("49zzr_repeat").simulate(block, edges, trial, cross=cross)
     if randomized:
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome)
 
@@ -246,6 +249,7 @@ if __name__ == "__main__":
     parser.add_argument("--full-stay", action="store_true")
     parser.add_argument("--randomized", action="store_true")
     parser.add_argument("--resample", action="store_true")
+    parser.add_argument("--cross", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross)

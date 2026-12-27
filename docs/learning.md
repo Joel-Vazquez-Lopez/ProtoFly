@@ -10,7 +10,11 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 |---|---|
 | [49zzp · Randomized histories](49zzp-random.md) | 8/8 late pairs followed their respective reward assignments. Return after a single omission failed at 2/4. |
 | [49zzq · Error attribution](49zzq-errors.md) | The synaptic input estimate was positive on all 42 scored observations. Five pre-switch choices disagreed with it, all with DM1 intended. |
+| [49zzr · Fixed-memory repeats](49zzr-repeat.md) | Five errors and five matched successes were resampled. Three-draw averaging fixed one error and retained all five successes. |
 | [49zzs · Second switch](49zzs-second.md) | Not run because the stability criterion failed. |
+| [49zzt · Crossed layout and order](49zzt-cross.md) | Layout met the bias criterion in ten selected DM1 cases. Order alone did not. |
+| [49zzu · Orientation averages](49zzu-symmetry.md) | Combining four observations fixed four errors but missed a return. |
+| [49zzv · Historical side correction](49zzv-side.md) | Accuracy fell from 37/42 to 36/42. The correction was rejected. |
 
 ## Choosing from MBON spikes · 49zzb onward
 
