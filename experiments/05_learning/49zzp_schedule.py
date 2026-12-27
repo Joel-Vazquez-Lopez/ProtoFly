@@ -28,13 +28,14 @@ if __name__ == "__main__":
     print(load().groupby("history").head(1))
 
 
-def simulate(block, edges, trial, outcome, balanced=None):
+def simulate(block, edges, trial, outcome, balanced=None, cohort='49zzw'):
     """Two workers process 0 then 3, or 1 then 2, balancing total steps."""
     if balanced is None:
         schedule_df, histories, tag = load(), [block, 3-block], "49zzp"
     else:
         schedule_df, histories, roots = balanced
-        tag = "49zzw"
+        assert cohort in ("49zzw","49zzam")
+        tag = cohort
     for h in histories:
         dest = Path(f"results/exp{tag}_{h}.npz")
         if dest.exists():

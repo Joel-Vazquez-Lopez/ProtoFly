@@ -15,7 +15,10 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False):
+    if replicate:
+        assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste, taste_stay))
+        balanced = True
     if taste_stay:
         assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste))
         balanced = True
@@ -236,7 +239,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
     if resample:
         return import_module("49zzr_repeat").simulate(block, edges, trial, cross=cross)
     if balanced:
-        schedule = import_module("49zzw_schedule").load()
+        schedule = import_module("49zzam_replication" if replicate else "49zzw_schedule").load()
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
         if taste_stay:
@@ -255,7 +258,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             import_module("49zzz_reset").simulate(histories, edges, trial, roots)
             return import_module("49zzab_original").simulate(block, edges, trial, roots)
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome,
-                                                      (schedule, histories, roots))
+                                                      (schedule, histories, roots), cohort="49zzam" if replicate else "49zzw")
     if randomized:
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome)
 
@@ -322,6 +325,7 @@ if __name__ == "__main__":
     parser.add_argument("--taste-check", action="store_true")
     parser.add_argument("--live-taste", action="store_true")
     parser.add_argument("--taste-stay", action="store_true")
+    parser.add_argument("--replicate", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate)

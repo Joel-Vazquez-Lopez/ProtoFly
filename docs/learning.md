@@ -31,7 +31,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (95 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (96 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

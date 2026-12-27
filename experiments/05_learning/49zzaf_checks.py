@@ -99,3 +99,13 @@ def test_matched_stay():
     with np.load("docs/49zzal-replay.npz") as a:
         move = stay.audit(df,paths,dict(a))
     pd.testing.assert_frame_equal(stay.score(df,move),pd.read_csv("docs/49zzal-pairs.csv"))
+
+
+def test_independent_schedule():
+    df = import_module("49zzam_replication").load()
+    first = df.drop_duplicates("history")
+    assert first.groupby(["initial","switch"]).size().eq(2).all()
+    for part in [df[df.episode<=6],df[df.episode>=df.switch]]:
+        offset = part.episode if part.episode.max()==6 else part.episode-part.switch
+        assert part.groupby(["initial",offset]).size().eq(4).all()
+        assert part.groupby(["initial",offset,"first","layout"]).size().eq(1).all()

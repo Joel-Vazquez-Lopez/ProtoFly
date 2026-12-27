@@ -8,9 +8,9 @@ base = import_module("49zzp_report")
 schedule = import_module("49zzw_schedule")
 
 
-def audit(h, center):
-    df, paths, obs, d = base.audit(h, center, "49zzw", schedule)
-    with np.load(f"results/exp49zzw_{h}.npz") as r:
+def audit(h, center, tag="49zzw", source=schedule):
+    df, paths, obs, d = base.audit(h, center, tag, source)
+    with np.load(f"results/exp{tag}_{h}.npz") as r:
         x = r["whole"].reshape(len(df), 2, -1)
         roots = r["roots"]
         traces = r["traces"]
@@ -70,9 +70,9 @@ def metrics(df):
     return pairs,summary,gates
 
 
-def main():
+def main(tag="49zzw", source=schedule):
     center = np.load("results/exp49zy.npz")["center"]
-    results = [audit(h,center) for h in range(8)]
+    results = [audit(h,center,tag,source) for h in range(8)]
     df, paths = [pd.concat([r[i] for r in results],ignore_index=True) for i in [0,1]]
     obs,d,neurons,traces = [np.concatenate([r[i] for r in results]) for i in [2,3,4,5]]
     df["target_side"] = df.layout ^ df.sugar
@@ -80,9 +80,9 @@ def main():
     df["margin"] = (df.first_score-df.second_score)*(1-2*df.target_order)
     pairs,summary,_ = metrics(df)
     for name,frame in [("results",df),("traces",paths),("pairs",pairs),("summary",summary.rename_axis("history").reset_index())]:
-        frame.to_csv(f"docs/49zzw-{name}.csv",index=False)
+        frame.to_csv(f"docs/{tag}-{name}.csv",index=False)
     roots = pd.read_csv("docs/49zzx-routes.csv").drop_duplicates("index").sort_values("index").root.to_numpy()
-    np.savez_compressed("docs/49zzw-replay.npz",counts=obs.astype(np.int32),side=d[:,:,0].astype(np.int8),
+    np.savez_compressed(f"docs/{tag}-replay.npz",counts=obs.astype(np.int32),side=d[:,:,0].astype(np.int8),
                         center=center,mbon=d[:,:,1:].astype(np.int32),neurons=neurons,roots=roots,traces=traces)
 
 

@@ -5,9 +5,9 @@ import pandas as pd
 PATH = "docs/49zzw-schedule.csv"
 
 
-def schedule():
-    timing = np.random.default_rng(495000)
-    sensory = np.random.default_rng(495001)
+def schedule(base=495000):
+    timing = np.random.default_rng(base)
+    sensory = np.random.default_rng(base+1)
     rows = []
     for initial in (0, 1):
         switches = timing.permutation([7, 7, 8, 8])
@@ -16,7 +16,7 @@ def schedule():
         for k, s in enumerate(switches):
             h = initial+2*k
             for t, combo in enumerate(np.r_[prefix[:s-1,k], post[:,k]]):
-                rows.append([h, initial, s, t+1, 495101+100*h+t, combo//2, combo%2])
+                rows.append([h, initial, s, t+1, base+101+100*h+t, combo//2, combo%2])
     return pd.DataFrame(rows, columns="history initial switch episode seed layout first".split()).sort_values(
         ["history","episode"], ignore_index=True)
 

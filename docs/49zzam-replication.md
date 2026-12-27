@@ -7,3 +7,16 @@ The four 49zzak histories passed the 49zzal comparison after the move outcomes w
 Require exact fork equivalence, update reconstruction, path checks, score error ≤1e-7, minimum upright ≥0.8, ≥90% taste accuracy with all 16 fork outcomes correct, ≥20/24 acquisition, ≥6/8 omissions, ≥6/8 returns including ≥3/4 per initial reward, ≥6/8 last pre-switch contacts and ≥12/16 jointly correct late pairs including ≥6/8 per initial reward and ≥1 per history. All gates are required. Report early odour errors by side and slot separately from late results. Do not pool successive cohorts to override failures.
 
 If passed, plan a second hidden change on the new moving branches without resetting memory. If failed, diagnose the first failed gate with matched controls. In either case keep native PAM recruitment and removal of the supervised choice rule open. This test evaluates the engineered controller only.
+
+## Reproduction
+
+The [frozen manifest](49zzam-schedule.csv) has 84 distinct seeds. Timing draws placed histories 1–4 at switch 7 and 5–8 at switch 8. Keep the draw. Each initial odour still has two histories per timing. Use the same environment as 49zzw. Workers resume at completed histories. Score only after all eight archives exist.
+
+```sh
+export PYTHONPATH=src MPLCONFIGDIR=/private/tmp/pfly26
+D=experiments/05_learning
+for block in 0 1; do
+  nice -n 8 .venv-body/bin/python "$D/49zv_taste.py" --block "$block" --replicate
+done
+.venv/bin/python "$D/49zzam_replication.py"
+```
