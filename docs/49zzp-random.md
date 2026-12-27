@@ -9,3 +9,21 @@ At the switch episode S, fork the trace just before sampling. Run both branches 
 **Primary endpoint.** At offsets +2 and +3 require both branches to reach their respective intended odours on ≥6/8 pairs, ≥3/4 per initial odour and at least one such pair in every history. Report each history and the first post-switch paired success, including never. A correct choice at S gives no evidence of adaptation.
 
 **Stability.** Require ≥10/12 acquisition contacts on episodes 2–4, ≥3/4 intended contacts during omission and ≥3/4 returns the next episode. Require ≥3/4 histories to reach the original patch on the last pre-switch episode and report every wrong contact before the switch. Score timeouts as misses. Overall pass requires all gates. Report the two branches separately by layout and presentation order. These four histories are a stress test of one fixed circuit and one change per history. No population inference or tuning on the test. If a behavioural gate fails, trace errors upstream with a separately specified diagnostic. If all pass, test a second change.
+
+## Reproduction and safeguards
+
+Use the same Brian2 and FlyGym environment as [49zzl](49zzl-right.md). The [committed manifest](49zzp-schedule.csv) predates the runs. Its generator uses separate random streams for timing, layout and presentation. Histories use one-based labels in the figure and zero-based IDs in the CSVs. By chance DM1-first histories received the later changes (episodes 10 and 9) and DM4-first histories the earlier ones (8 and 7). The two directions cannot isolate an effect of early versus late switches in this sample.
+
+Each worker runs two histories consecutively, resetting accumulated memory and clearing the observation log between them. The 30 shared episodes run once. At the fork both branches start with copies of the same trace and run four episodes each. This yields 62 physical episodes on 46 distinct neural seeds. The controller receives the seed, presentation order and physical layout to generate sensory input. Only the environment accesses the current sugar assignment after walking. The decision function sees the right MBON counts and frozen coefficients. Sample order breaks ties.
+
+```sh
+export PYTHONPATH=src MPLCONFIGDIR=/private/tmp/pfly26
+D=experiments/05_learning
+for block in 0 1; do
+  nice -n 8 .venv-body/bin/python "$D/49zv_taste.py" --block "$block" --randomized
+done
+.venv/bin/python "$D/49zzp_report.py"
+.venv/bin/python "$D/49zzp_plot.py"
+```
+
+The [episode records](49zzp-results.csv) use 0 for DM1, 1 for DM4 and −1 for a missed contact. Layout 0 places DM1 on the left. First identifies the first odour sampled. Offset zero denotes the first reward difference, observed only after the fly has reached a patch. Correct means the scheduled patch was reached, including the deliberate omission. Delivered records actual sugar. A single shared episode before the fork is one observation. [Pair outcomes](49zzp-pairs.csv) show both branches. [Trajectories](49zzp-traces.csv) use history and trial as their joint key. [Replay arrays](49zzp-replay.npz) are in episode-table row order and contain KC counts, side estimates, calibration means and the 30 MBON counts in [model order](49zzb-model.csv).
