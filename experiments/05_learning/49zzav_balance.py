@@ -5,11 +5,17 @@ import pandas as pd
 
 
 class Balance:
-    def __init__(self,brain,roots,apl=False):
+    def __init__(self,brain,roots,apl=False,relay=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
         self.ids = np.searchsorted(roots,pd.read_csv("docs/49zzas-summary.csv").root)
-        self.apl = apl
+        self.late = apl or relay
+        self.series = "49zzbh" if relay else "49zzbe"
+        if relay:
+            selected = pd.read_csv("docs/49zzbg-summary.csv").query("passed").sort_values("mid")
+            assert len(selected)==selected.mid.nunique()==7
+            self.ids = np.searchsorted(roots,selected.mid)
+            np.testing.assert_array_equal(roots[self.ids],selected.mid)
         if apl:
             selected = pd.read_csv("docs/49zzbd-inputs.csv").query("dominant and label == 'APL'").sort_values("source")
             assert len(selected)==selected.source.nunique()==163
@@ -43,8 +49,8 @@ class Balance:
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h,arm in [(h,a) for h in histories for a in (["move","stay"] if outcome else ["move"])]:
             tag = f"49zzaw_{h}_{arm}" if outcome else f"49zzav_{h}"
-            if self.apl:
-                tag = f"49zzbe_{h}_{arm}"
+            if self.late:
+                tag = f"{self.series}_{h}_{arm}"
             dest = Path(f"results/exp{tag}.npz")
             if dest.exists():
                 continue
@@ -61,7 +67,7 @@ class Balance:
                 paths = r["trajectories"]
                 np.testing.assert_allclose(path,paths[paths[:,0]==t,2:],rtol=0,atol=1e-7)
             np.testing.assert_array_equal(np.array(self.brain.synapses.w_[:])[self.edges]*1000,self.w)
-            n = 9001 if self.apl else 12001 if outcome else 2001
+            n = 9001 if self.late else 12001 if outcome else 2001
             if outcome:
                 start = len(self.brain.mon.i)
                 end_ms = float(self.brain.net.t/ms)
@@ -76,7 +82,7 @@ class Balance:
             v = np.asarray(self.mon.v[:,-n:]/mV)
             g = np.asarray(self.mon.g[:,-n:]/mV)
             ready = np.asarray(self.mon.not_refractory[:,-n:])
-            if self.apl:
+            if self.late:
                 np.testing.assert_allclose(self.mon.t[-n:]/ms,end_ms+99.9+np.arange(n)/10,rtol=0,atol=1e-7)
             else:
                 with np.load(f"results/exp49zzau_{h}.npz") as ref:
