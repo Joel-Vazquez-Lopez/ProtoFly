@@ -1,0 +1,7 @@
+# 49zzv · Can a historical side offset protect both odours?
+
+## Plan before calibration or analysis
+
+The 49zzt selected DM1 observations favour the target on the left. To test a side correction without using reward, estimate the mean right-reader score separately by perceived side from the three unique no-update cohorts 49zzc, 49zzh and 49zzl, 72 samples total. Exclude 49zzf because it duplicates the first cohort. Use the existing inferred-side bit from receptor activity. No true location, intended reward, odour, outcome or live training data enter the fit. Subtract the corresponding historical mean from each sample's frozen right-reader score. Ties fail. As a calibration check, require leave-one-cohort-out RMS of paired baseline margins to decrease when pooled, with no cohort worsening more than 10%.
+
+Use every 49zzp observation for evaluation, with the original 42 scored observations as in 49zzq. Require ≥40/42 correct, ≥19 correct for each intended odour if there are at least 19 observations for that odour (otherwise require all), both missed returns corrected, all previously correct returns retained and ≥7/8 late pairs including at least one per history. Report all changed decisions, acquisition and pre-switch counts. Also evaluate the ten selected 49zzt traces including all four combinations, requiring ≥36/40 and no losses among the 20 matched-success combinations. No tuning on evaluation outcomes. This is exploratory since the choice of test followed the observed spatial imbalance. Even a successful rule needs a prospective trial.
