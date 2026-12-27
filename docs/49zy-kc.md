@@ -9,3 +9,19 @@ Compare the following with a common downstream test. Raw connected KC counts, co
 ### Additional diagnostic after viewing primary recognition
 
 All three representations scored 80/80 when both comparison options were on the opposite side. This tests identity information across sides but differs from the actual two-source arrangement. Before scoring the more difficult contrast, specify a second calculation using the same paired records. Compare the same odour on the opposite side to the other odour on the original side. Use the same thresholds and report separately. This matches the distractor placement in 49zt. No refitting or replacement of the primary metric.
+
+## Results
+
+The first physical launch stopped before any episode because the new arm list was undefined. After correcting that implementation error the same schedules ran. The calibration inferred 24/24 training sides correctly and 80/80 test sides correctly. There were 5,068 connected KCs.
+
+| Representation | Both alternatives on opposite side | Other odour on familiar side | Mean margin in latter test |
+|---|---:|---:|---:|
+| Raw | 80/80 | 23/80 | −0.008 |
+| Global subtraction | 80/80 | 27/80 | −0.089 |
+| Side subtraction | 80/80 | 80/80 | +1.411 |
+
+[Recognition margins](49zy-recognition.csv) show that the distractor placement matters. All three passed the primary recognition and behavioural gates. The extra recognition test passed only with side subtraction. It cannot be used to claim that side subtraction is essential for the accumulating choice task.
+
+[Raw](49zy-raw-summary.csv) and [global](49zy-global-summary.csv) had identical aggregate scores. They reached 95% acquisition, 95% after omission, 100% recovery by switch + 2, 96.875% late reversal and 92.5% during stable contingencies. [Side-centred](49zy-side-summary.csv) achieved 97.5%, 95%, 95%, 96.875% and 97.5% respectively. All three missed the first two reversal trials, had a minimum of 96.25% late success across initial assignments and 42 timeouts. Never updating gave 48.75% late. Minimum upright was 0.905. Each reused 40 paths. Global subtraction cancels out of the signed contrast and two-option score difference. The choice algorithm uses both options and several encounters, unlike one-vector recognition.
+
+Run 49zy_kc.py with prepare, simulate and report in sequence using the body environment only for simulate. See the [raw](49zy-raw-trials.csv), [global](49zy-global-trials.csv) and [side](49zy-side-trials.csv) episode files.

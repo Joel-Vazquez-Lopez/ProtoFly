@@ -21,9 +21,13 @@ def update(w, e, mn9, carry=.6):
     return carry*w + (e if mn9 >= 30 else -e)
 
 
-def simulate():
+def simulate(tag="49zw", alternative=None):
     with np.load("results/exp49zu_inputs.npz") as data:
         sensory, features, taste = [data[k] for k in ("sensory", "features", "taste")]
+    if alternative is not None:
+        assert features.shape[:-1] == alternative.shape[:-1]
+        features = alternative
+    arms = ARMS if alternative is None else ("accumulate", "never")
     body = test.loop.Physics()
     cache = {}
 
@@ -40,10 +44,10 @@ def simulate():
             cache[key] = contact, r[0], min(p[8] for p in path[:r[0]//50])
         return cache[key]
 
-    with open("docs/49zw-trials.csv", "w", newline="") as stream:
+    with open(f"docs/{tag}-trials.csv", "w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow("start initial switch omit arm episode layout first intended chosen contact mn9 ms up correct".split())
-        for start, initial, condition, omit, arm in product(range(10), (0, 1), range(3), (0, 1), ARMS):
+        for start, initial, condition, omit, arm in product(range(10), (0, 1), range(3), (0, 1), arms):
             switch = (9, 11, 0)[condition]
             w = np.zeros(features.shape[-1])
             memory = test.Memory()
@@ -71,10 +75,10 @@ def simulate():
     print("unique paths", len(cache), "prefixes", len(body.cache))
 
 
-def report():
+def report(tag="49zw"):
     import pandas as pd
-    df = pd.read_csv("docs/49zw-trials.csv")
-    assert len(df) == 7200 and not df.duplicated(list(df.columns[:6])).any()
+    df = pd.read_csv(f"docs/{tag}-trials.csv")
+    assert len(df) == (7200 if tag == "49zw" else 3600) and not df.duplicated(list(df.columns[:6])).any()
     assert (df.correct == (df.intended == df.contact)).all()
     assert ((df.mn9 >= 30) == (df.correct.astype(bool) & ~((df.omit == 1) & (df.episode == 5)))).all()
     rows = []
@@ -92,10 +96,10 @@ def report():
                          stable=rate(x[(x.switch == 0)&(x.episode >= 6)]), timeout=(x.contact < 0).sum(), up=x.up.min()))
     table = pd.DataFrame(rows).set_index("arm")
     print(table.round(4).to_string())
-    table.to_csv("docs/49zw-summary.csv")
+    table.to_csv(f"docs/{tag}-summary.csv")
     a = table.loc["accumulate"]
     print("pass", min(a.after,a.acquisition,a.late,a.recovery,a.stable) >= .85 and
-          a.after-table.loc[["zero","last"],"after"].max() >= .4 and a.minimum >= .8 and
+          (tag != "49zw" or a.after-table.loc[["zero","last"],"after"].max() >= .4) and a.minimum >= .8 and
           a.late-table.loc["never","late"] >= .25 and a.up >= .8)
 
 
