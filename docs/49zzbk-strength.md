@@ -1,0 +1,7 @@
+# 49zzbk · How much positive input would a selective crossing require?
+
+## Plan before analysis
+
+Use the verified 49zzbh events, actual initial state and all recorded negative inputs. Calculate a diagnostic multiplier on all positive arrivals per relay in the late window, leaving timing fixed. Reconstruct the intact voltage within 1e-6 mV. For each window find the infimum multiplier for a strict crossing from the minimum ratio of remaining threshold gap to positive voltage contribution, adding one when using the intact gap. Use infinity for absent positive input. Validate finite thresholds by replay immediately below and above the ratio. Report sugar and empty distributions without choosing a multiplier from the data.
+
+Use fixed multipliers 2 and 4 and require a first crossing on ≥7/8 sugar histories including ≥3/4 per initial reward with no empty crossing. Report the reciprocal screen. Primary cells remain left CB0643 and right SMP505. Treat a primary pass at 2 only as grounds to test the same offline estimate on independent histories before any live intervention. A pass at 4 alone indicates a larger deficit and does not authorize a live gain change. If neither primary passes at 2, trace the strongest positive source for CB0643 and verify whether its model identity and activation represent a plausible endogenous taste route. Never use the sugar label to choose inputs during replay. These multipliers are hand-set sensitivity checks.

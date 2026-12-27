@@ -58,3 +58,18 @@ def test_voltage_bounds():
     bound = import_module("49zzbi_ceiling").bound
     assert bound(-55,-1,np.array([100.,0.]+[0.]*200),np.full(202,-52.))[0]>=0
     assert bound(-55,-1,np.zeros(10),np.full(10,-52.))[1]==7
+
+
+def test_train_bounds():
+    keys = ["mid","history","sugar"]
+    d = pd.read_csv("docs/49zzbj-windows.csv")
+    v = pd.read_csv("docs/49zzbi-windows.csv")
+    s = pd.read_csv("docs/49zzbj-sources.csv")
+    j = d.merge(v,on=keys,validate="one_to_one").set_index(keys)
+    assert len(j)==112 and (j.gap>0).all()
+    assert (j.gap<=j.timed_gap+1e-6).all() and (j.gap>=j.aligned_gap-1e-6).all()
+    totals = s.groupby(keys).peak.sum().reindex(j.index,fill_value=0)
+    np.testing.assert_allclose(j.gap,7-j.initial-totals)
+    best = s.loc[s.groupby(keys).peak.idxmax()].set_index(keys)
+    np.testing.assert_array_equal(j.loc[best.index,"strongest"],best.source)
+    np.testing.assert_allclose(j.loc[best.index,"share"],best.peak/totals.loc[best.index])

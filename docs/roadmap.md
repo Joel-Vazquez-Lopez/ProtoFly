@@ -7,7 +7,7 @@ Last updated 27 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzbd). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzbj). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -60,4 +60,6 @@ Last updated 27 December 2026.
 
 [49zzar–au](49zzau-baseline.md) localized a separate reward bottleneck. Six silent taste relays responded electrically to sugar but began well below threshold. [49zzav](49zzav-balance.md) reconstructed sustained negative input on all six. Temporarily removing 19 negative inputs to [left CB0114](49zzax-recurrent.md) restored selective spikes without activating its PAM08 target. The [direct connection](49zzay-pam.md) transmitted a small voltage rise. [Population screening](49zzba-recruitment.md) identified 137 silent targets without active positive input on sugar. [49zzbc](49zzbc-sources.md) found opposing drive upstream of 80 of them. The diagnostic remains outside the live controller.
 
-[49zzbd](49zzbd-convergence.md) traced concentrated negative input to two APL neurons. Subtracting the strongest root's measured input made net counts positive about equally often on sugar and empty contacts. [49zzbe](49zzbe-apl.md) will test timing with the live circuit unchanged.
+[49zzbd](49zzbd-convergence.md) traced concentrated negative input to two APL neurons. Subtracting the strongest root's measured input made net counts positive about equally often on sugar and empty contacts. [49zzbe](49zzbe-apl.md) found no selective crossings after removing those events in replay.
+
+[Whole-network screening](49zzbf-reach.md) and [input analysis](49zzbg-net.md) identified seven silent relays with positive aggregate drive. [Left CB0643](49zzbh-voltage.md) responded electrically on every sugar pair. [Removing inhibition](49zzbi-ceiling.md) and [aligning intact trains](49zzbj-trains.md) in offline bounds still left it below threshold. Next measure [required positive input](49zzbk-strength.md) and trace its origin. The live controller remains unchanged.
