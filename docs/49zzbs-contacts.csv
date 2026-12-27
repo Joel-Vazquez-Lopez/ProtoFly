@@ -1,0 +1,17 @@
+panel,history,sensory,minimum,left,right,mn9,early,late,cb,detected
+LB3c,0,1110,79,28,19,9,3,57,True,False
+LB3c,1,1049,77,29,23,3,9,53,True,False
+LB3c,2,1126,71,33,25,7,8,56,True,False
+LB3c,3,1005,64,27,18,14,8,74,True,False
+LB3c,4,1086,66,27,16,2,8,58,True,False
+LB3c,5,1077,77,29,19,2,6,87,True,False
+LB3c,6,1013,76,27,17,6,6,71,True,False
+LB3c,7,1039,71,30,20,6,5,78,True,False
+LB3d,0,1110,79,0,0,14,6,57,False,False
+LB3d,1,1049,77,0,0,14,12,72,False,False
+LB3d,2,1126,71,0,0,13,6,58,False,False
+LB3d,3,1005,64,0,0,13,7,67,False,False
+LB3d,4,1086,66,0,0,15,10,51,False,False
+LB3d,5,1077,77,0,0,18,10,81,False,False
+LB3d,6,1013,76,0,0,13,8,66,False,False
+LB3d,7,1039,71,0,0,13,3,62,False,False

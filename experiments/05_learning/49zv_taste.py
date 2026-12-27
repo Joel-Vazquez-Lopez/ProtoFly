@@ -15,7 +15,12 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False):
+    if pair_cut:
+        assert subtype and not subtype_replication
+    if subtype_replication:
+        assert subtype
+        import_module("49zzam_replication").load()
     if subtype:
         assert not bilateral_probe and block==0
         bilateral_probe = True
@@ -307,7 +312,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         if live_taste:
             return import_module("49zzak_live").simulate(block,edges,trial,outcome,paired=paired_taste)
         if reward_probe:
-            return reward.simulate(histories,edges,trial,outcome,check=taste_check,baseline=taste_baseline,bilateral=bilateral_probe,subtype=subtype)
+            return reward.simulate(histories,edges,trial,outcome,check=taste_check,baseline=taste_baseline,bilateral=bilateral_probe,subtype=subtype,repeat=subtype_replication,pair_cut=pair_cut)
         if retention:
             return import_module("49zzaf_retention").simulate(histories, edges, trial)
         if omission_probe:
@@ -400,6 +405,8 @@ if __name__ == "__main__":
     parser.add_argument("--relay-probe", action="store_true")
     parser.add_argument("--bilateral-probe", action="store_true")
     parser.add_argument("--subtype",choices=["LB3c","LB3d"],help="all eight histories, use --block 0")
+    parser.add_argument("--subtype-replication",action="store_true")
+    parser.add_argument("--pair-cut",action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut)

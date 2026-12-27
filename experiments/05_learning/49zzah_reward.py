@@ -24,13 +24,18 @@ class RewardMonitor:
         brain.net.add(self.monitor)
         print("relays" if relays else "PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
-    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False,bilateral=False,subtype=None):
+    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False,bilateral=False,subtype=None,repeat=False,pair_cut=False):
         from brian2 import mV,ms
-        df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
+        cohort = "49zzam" if repeat else "49zzw"
+        df = pd.read_csv(f"docs/{cohort}-results.csv",float_precision="round_trip")
         for h in (range(8) if subtype else histories):
             tag = "49zzau" if baseline else "49zzas" if self.relays else "49zzaj" if check else "49zzah"
             if bilateral:
                 tag = "49zzbn" if not subtype else f"49zzbp_{subtype}"
+            if repeat:
+                tag = f"49zzbs_{subtype}"
+            if pair_cut:
+                tag = f"49zzbu_{subtype}"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -45,7 +50,7 @@ class RewardMonitor:
                 assert len(rows)==1 and rows.episode.iloc[0]!=5
             signals,early,whole = [],[],[]
             feeding = []
-            with np.load(f"results/exp49zzw_{h}.npz") as r:
+            with np.load(f"results/exp{cohort}_{h}.npz") as r:
                 for row in rows.itertuples():
                     t = row.trial
                     edges.trace = r["traces"][t].copy()
@@ -59,7 +64,12 @@ class RewardMonitor:
                     assert chosen==row.chosen
                     start = len(self.brain.mon.i)
                     end_ms = float(self.brain.net.t/ms)
-                    contact,mn9 = outcome(pose,goals,vector,row.sugar,row.episode==5)
+                    if pair_cut:
+                        from importlib import import_module
+                        with import_module("49zzbu_pair").disconnect(self.brain):
+                            contact,mn9 = outcome(pose,goals,vector,row.sugar,False)
+                    else:
+                        contact,mn9 = outcome(pose,goals,vector,row.sugar,row.episode==5)
                     assert contact==row.contact
                     if not bilateral:
                         assert mn9==row.mn9

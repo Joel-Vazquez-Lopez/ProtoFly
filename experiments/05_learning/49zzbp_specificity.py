@@ -1,6 +1,7 @@
 """49zzbp and 49zzbq. Specificity and direct sensory convergence."""
 from importlib import import_module
 
+import sys
 import numpy as np
 import pandas as pd
 
@@ -11,10 +12,10 @@ types = ["LB3c","LB3d"]
 
 def reliable(a):
     assert len(a)==8
-    return a.sum()>=7 and min(a[i::2].sum(),a[1::2].sum())>=3
+    return a.sum()>=7 and min(a[0::2].sum(),a[1::2].sum())>=3
 
 
-def main():
+def main(repeat=False):
     roots,u,v,w,ann,_ = import_module("49zzbl_lb4b").graph()
     ids = np.searchsorted(roots,cb)
     with np.load("results/exp49j.npz") as g:
@@ -23,9 +24,11 @@ def main():
     keep = np.isin(v,ids)
     u,v,w = u[keep],v[keep],w[keep]
     mapping = pd.read_csv("docs/49zzbn-panel.csv")
-    trials = pd.read_csv("docs/49zzw-results.csv").query("offset==0")
+    cohort = "49zzam" if repeat else "49zzw"
+    trials = pd.read_csv(f"docs/{cohort}-results.csv").query("offset==0")
     panels = {k:bn.subtype_roots(k) for k in types}
-    panels.update({k:mapping[k].tolist() for k in ["reference","balanced"]})
+    if not repeat:
+        panels.update({k:mapping[k].tolist() for k in ["reference","balanced"]})
     contacts,inputs,edges,pam = [],[],[],[]
     for name,panel in panels.items():
         selected = np.searchsorted(roots,panel)
@@ -41,7 +44,7 @@ def main():
             assert rows.initial.eq(h%2).all() and rows.arm.tolist()==["move","stay"]
             idx, = np.flatnonzero(rows.delivered)
             i = 0 if name in types else idx
-            tag = {"reference":"ah","balanced":"bn"}.get(name,"bp_"+name)
+            tag = {"reference":"ah","balanced":"bn"}.get(name,("bs_" if repeat else "bp_")+name)
             with np.load(f"results/exp49zz{tag}_{h}.npz") as r:
                 x = r["whole"][i].astype(int)
                 if name in types:
@@ -84,11 +87,13 @@ def main():
     data["majority"] = (data.positive_total>0)&(2*data.positive_selected>=data.positive_total)
     print(links.groupby(["panel","side"]).agg({"present":"sum","weight":"sum"}))
     print(data.groupby(["panel","side"]).mean().to_string())
-    c.to_csv("docs/49zzbp-contacts.csv",index=False)
-    p.to_csv("docs/49zzbp-pam.csv",index=False)
-    links.to_csv("docs/49zzbq-links.csv",index=False)
-    data.to_csv("docs/49zzbq-inputs.csv",index=False)
+    series = "bs" if repeat else "bp"
+    direct = "bs" if repeat else "bq"
+    c.to_csv(f"docs/49zz{series}-contacts.csv",index=False)
+    p.to_csv(f"docs/49zz{series}-pam.csv",index=False)
+    links.to_csv(f"docs/49zz{direct}-links.csv",index=False)
+    data.to_csv(f"docs/49zz{direct}-inputs.csv",index=False)
 
 
 if __name__=="__main__":
-    main()
+    main("--repeat" in sys.argv)
