@@ -1,0 +1,9 @@
+odor,score,wins,left,right,median,passed
+0,drive,20,10,10,0.08639333368545402,True
+0,negative_total,10,7,3,0.0,False
+0,bilateral,15,8,7,0.24617354473260675,False
+0,reader,18,9,9,0.15036376915363409,True
+1,drive,18,8,10,0.07468359716920389,True
+1,negative_total,17,10,7,25.0,False
+1,bilateral,20,10,10,0.43461430714619376,True
+1,reader,20,10,10,0.49292222684885445,True

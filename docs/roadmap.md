@@ -7,7 +7,7 @@ Last updated 26 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzv). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzae). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -50,4 +50,6 @@ Last updated 26 December 2026.
 
 [49zzp](49zzp-random.md) varied reward timing, layout and presentation order on four fresh neural histories. All eight late pairs tracked the correct reward, but only two histories returned after omission. The [input audit](49zzq-errors.md) located all five scored errors in the conversion from a positive input estimate to a wrong spike decision. Postponing the second change keeps attention on the failed stability criterion.
 
-[49zzr–v](49zzt-cross.md) found a left-side advantage for DM1 in a selected set of errors and successes. Repeating the same inputs, averaging across orientations and subtracting a fixed side offset all missed their advancement criteria. The next comparison should balance intended odour, timing and side prospectively. Include unselected return observations from both odours before changing the reader. Retain the paired late test as a safeguard against losing reversal performance.
+[49zzr–v](49zzt-cross.md) found a left-side advantage for DM1 in a selected set of errors and successes. Repeating the same inputs, averaging across orientations and subtracting a fixed side offset all missed their advancement criteria. [49zzw](49zzw-balanced.md) balanced location and order across eight fresh histories. Return after omission passed at 7/8. One history missed both late pairs, so the second change remains deferred.
+
+[49zzx](49zzx-paths.md) found reliable DM1 responses at three right MBONs. All twelve selected motor routes lost reliability at a relay. The live reader bypasses these routes. [Late errors](49zzaa-late.md) retained a positive reward effect too small to win. [Memory removal](49zzz-reset.md) revealed a separate harmful effect at one immediate return. [Decay alone](49zzae-omission.md) reversed that choice and rescued another. Keep both return and reversal criteria before advancing.

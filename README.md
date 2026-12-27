@@ -16,13 +16,19 @@
 
 ### Can the fly follow an unpredictable change in reward?
 
-**All four flies reached the new reward within two episodes of tasting the change.** In [the randomized test](docs/49zzp-random.md), each history split into two runs with identical memories and sensory input. One kept sugar on the familiar odour. The other moved it. Both branches reached their own target in **8 of 8 late comparisons**, two per history.
+**In eight fresh histories the fly returned to the familiar odour 7 of 8 times after one empty patch.** Each history then split in two. Sugar moved in one branch and stayed in the other. In [13 of 16 late comparisons](docs/49zzw-balanced.md) both branches reached their own reward. One history missed both late comparisons, so the test failed its consistency requirement.
 
-![Four histories with sugar kept or moved at different episodes](docs/49zzp-contacts.png)
+![Contact outcomes before and after the hidden switch](docs/49zzw-contacts.png)
 
-**The overall test still failed.** After one empty patch, only 2 of 4 flies returned to the familiar odour when sugar came back. Both misses involved DM1. [Replaying the recorded choices](docs/49zzq-errors.md) showed that the estimated synaptic input still favoured DM1 while the spike reader selected DM4. [Repeating the observations](docs/49zzr-repeat.md) and [correcting for side](docs/49zzv-side.md) both fell short of the criteria for a live test.
+### Where does the DM1 signal weaken?
 
-These are four histories of the same simulated circuit. The [earlier paired pilot](docs/49zzo-stay.md) motivated the test. The controller still uses separately presented odours, a calibrated spike reader, external memory and hand-set steering.
+Three right mushroom body output neurons (MBONs) responded consistently to DM1 reward history. On [12 paths to steering and walking neurons](docs/49zzx-paths.md), nine first lost that consistency at the first relay and three at the next. [CB1308’s voltage rose](docs/49zzad-voltage.md) with DM1 reward, but the cell stayed silent. In others, [opposing inputs](docs/49zzac-input.md) reduced the signal.
+
+![DM1 responses along twelve paths to left and right motor neurons](docs/49zzx-motor.png)
+
+The current fly chooses using a calibrated score from right MBONs, then steers with receptor feedback. The paths above were recorded in parallel. On [all three late misses](docs/49zzaa-late.md), reward history raised DM1’s relative score, but DM4 still won. Separate odour samples, external memory and hand-set steering remain part of the controller.
+
+The [earlier four histories](docs/49zzp-random.md) had 8/8 successful late comparisons and 2/4 returns. The new test balanced location and presentation order. Its early DM1 error gap fell below the prespecified replication threshold.
 
 ### Can the fly choose from spikes alone?
 

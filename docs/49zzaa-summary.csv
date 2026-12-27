@@ -1,0 +1,6 @@
+score,dm1_move,dm1_stay,dm4_move,dm4_stay,pairs,minimum,pass
+correct,6,7,8,8,13,0,False
+drive,8,8,8,8,16,2,True
+negative_total,5,5,8,8,10,0,False
+bilateral,5,8,8,8,13,0,False
+reader,6,7,8,8,13,0,False

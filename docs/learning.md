@@ -4,7 +4,23 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
-## Unpredictable reward changes · 49zzp onward
+## Balanced histories and downstream tracing · 49zzw onward
+
+| Test | Outcome |
+|---|---|
+| [49zzw · Balanced switches](49zzw-balanced.md) | 7/8 returns and 13/16 late pairs. One history failed both late pairs. Early DM1 disadvantage below replication threshold. |
+| [49zzx · Native routes](49zzx-paths.md) | DM1 modulation reached all three leading right MBONs. 9/12 motor paths first failed at relay one and 3/12 at relay two. |
+| [49zzy · Population scores](49zzy-population.md) | None of six frozen scores passed. Removing one MBON07 worsened choices. |
+| [49zzz · Reset memory](49zzz-reset.md) | Memory improved only 3/8 immediate return margins and reversed one correct choice. |
+| [49zzaa · Late errors](49zzaa-late.md) | All three misses improved relative to the opposite history but still favoured DM4. |
+| [49zzab · Original errors](49zzab-original.md) | The five selected 49zzp errors persisted with memory cleared. No cell qualified for intervention. |
+| [49zzac · Relay inputs](49zzac-input.md) | Four of six DM1 input estimates showed cancellation. CB1308 stayed silent despite a consistent net change. |
+| [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
+| [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
+
+The full project and learning checks passed (88 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+
+## Unpredictable reward changes · 49zzp–v
 
 | Test | Outcome |
 |---|---|

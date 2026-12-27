@@ -14,7 +14,14 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False):
+         stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
+         omission_probe=False):
+    if omission_probe:
+        assert not reset_probe and not balanced and not voltage
+        balanced = True
+    if voltage:
+        assert not reset_probe and not balanced
+        balanced = True
     if reset_probe:
         assert not balanced
         balanced = True
@@ -84,6 +91,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         edges = import_module("49zza_edges").Edges(brain, roots, ids)
     del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
     gc.collect()
+    if voltage:
+        monitor = import_module("49zzad_voltage").attach(brain, roots)
     brain.net.store("start")
     body = loop.Physics()
 
@@ -206,8 +215,13 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         schedule = import_module("49zzw_schedule").load()
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
+        if omission_probe:
+            return import_module("49zzae_omission").simulate(histories,edges,trial)
+        if voltage:
+            return import_module("49zzad_voltage").simulate(histories,edges,trial,monitor)
         if reset_probe:
-            return import_module("49zzz_reset").simulate(histories, edges, trial, roots)
+            import_module("49zzz_reset").simulate(histories, edges, trial, roots)
+            return import_module("49zzab_original").simulate(block, edges, trial, roots)
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome,
                                                       (schedule, histories, roots))
     if randomized:
@@ -269,6 +283,8 @@ if __name__ == "__main__":
     parser.add_argument("--cross", action="store_true")
     parser.add_argument("--balanced", action="store_true")
     parser.add_argument("--reset-probe", action="store_true")
+    parser.add_argument("--voltage", action="store_true")
+    parser.add_argument("--omission-probe", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe)
