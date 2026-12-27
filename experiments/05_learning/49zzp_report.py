@@ -10,11 +10,11 @@ RECORD = "episode seed layout first sugar chosen contact mn9 ms up first_score s
 PATH = "trial episode ms near1 right1 near4 right4 diff1 diff4 direction count walking x y yaw up d1 d4".split()
 
 
-def audit(h, center):
-    manifest = schedule.load().query("history == @h").reset_index(drop=True)
+def audit(h, center, experiment="49zzp", source=schedule):
+    manifest = source.load().query("history == @h").reset_index(drop=True)
     split = int(manifest.switch.iloc[0])-1
     expected = pd.concat([manifest, manifest.iloc[split:]], ignore_index=True)
-    with np.load(f"results/exp49zzp_{h}.npz") as r:
+    with np.load(f"results/exp{experiment}_{h}.npz") as r:
         df = pd.DataFrame(r["records"], columns=RECORD)
         paths = pd.DataFrame(r["trajectories"], columns=PATH)
         obs, traces = r["samples"], r["traces"]

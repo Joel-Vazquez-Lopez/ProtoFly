@@ -14,7 +14,10 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False, randomized=False, resample=False, cross=False):
+         stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False):
+    if balanced:
+        assert not any((randomized, resample, cross))
+        randomized = True
     if cross:
         assert not resample
         resample = True
@@ -120,7 +123,10 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             if synaptic:
                 integrated.append(float(accumulator.evidence[0]))
             if kc:
-                x, score = edges.sample(observe(start))
+                activity = observe(start)
+                if balanced:
+                    edges.whole.append(activity.astype(np.int32))
+                x, score = edges.sample(activity)
                 observations.append(x)
                 integrated.append(score)
             else:
@@ -193,6 +199,12 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
 
     if resample:
         return import_module("49zzr_repeat").simulate(block, edges, trial, cross=cross)
+    if balanced:
+        schedule = import_module("49zzw_schedule").load()
+        histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
+        edges.whole = []
+        return import_module("49zzp_schedule").simulate(block, edges, trial, outcome,
+                                                      (schedule, histories, roots))
     if randomized:
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome)
 
@@ -250,6 +262,7 @@ if __name__ == "__main__":
     parser.add_argument("--randomized", action="store_true")
     parser.add_argument("--resample", action="store_true")
     parser.add_argument("--cross", action="store_true")
+    parser.add_argument("--balanced", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced)

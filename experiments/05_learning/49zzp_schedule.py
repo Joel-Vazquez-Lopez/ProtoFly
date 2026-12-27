@@ -28,17 +28,23 @@ if __name__ == "__main__":
     print(load().groupby("history").head(1))
 
 
-def simulate(block, edges, trial, outcome):
+def simulate(block, edges, trial, outcome, balanced=None):
     """Two workers process 0 then 3, or 1 then 2, balancing total steps."""
-    schedule_df = load()
-    for h in [block, 3-block]:
-        dest = Path(f"results/exp49zzp_{h}.npz")
+    if balanced is None:
+        schedule_df, histories, tag = load(), [block, 3-block], "49zzp"
+    else:
+        schedule_df, histories, roots = balanced
+        tag = "49zzw"
+    for h in histories:
+        dest = Path(f"results/exp{tag}_{h}.npz")
         if dest.exists():
             continue
         rows = list(schedule_df[schedule_df.history == h].itertuples())
         split = rows[0].switch-1
         edges.trace.fill(0.)
         edges.log.clear()
+        if balanced is not None:
+            edges.whole.clear()
         records, samples, trajectories, traces = [], [], [], []
         for arm, episodes in [("prefix", rows[:split]), ("move", rows[split:]), ("stay", rows[split:])]:
             if arm == "move":
@@ -57,6 +63,9 @@ def simulate(block, edges, trial, outcome):
                 trajectories.extend([[idx, row.episode, *r] for r in path])
                 print(h, arm, records[-1], flush=True)
         tmp = dest.with_suffix(".partial.npz")
-        np.savez_compressed(tmp, records=records, samples=samples, diagnostics=edges.log,
+        extra = {}
+        if balanced is not None:
+            extra = dict(whole=np.stack(edges.whole), roots=roots)
+        np.savez_compressed(tmp, **extra, records=records, samples=samples, diagnostics=edges.log,
                             trajectories=trajectories, traces=traces)
         tmp.replace(dest)
