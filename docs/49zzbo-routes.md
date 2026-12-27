@@ -1,0 +1,7 @@
+# 49zzbo · Which taste pathways survive the panel change?
+
+## Conditional plan before examining bilateral recordings
+
+If 49zzbn fails the population spike criterion, compare each panel against its own empty contacts. Use the same signed graph and path rules as 49zzai, from stimulated cells to PAM in at most three positive edges (≥5 contacts each, no repeated nodes, modified KC outputs, internal stimulated or PAM cells). Require reproduction of all 719 reference paths and their first failures. Score each neuron on its paired late differences with a mean gain ≥1 spike, positive in ≥7/8 with ≥3/4 per initial reward. Count passing prefixes, first failures, silent versus active losses and reachable PAM endpoints by side. Give the input side separately. Report reliable individual PAM responses regardless of path membership. Also identify the first failure on the focal LB4b–CB0643–PAM10 routes when the source is present.
+
+Prioritize a relay for further tracing if it reliably carries a response through the second edge to a direct PAM input, counting each relay once. If none pass, count distinct first relays passing in both panels, including CB0573 whether on the paths or not. A common response in both panels is grounds to test specificity against an alternate sensory subtype before promoting any taste readout. Two panels on the same histories are paired controls, not independent replication.
