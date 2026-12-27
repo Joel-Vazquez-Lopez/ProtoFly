@@ -14,7 +14,10 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False, randomized=False):
+         stay=False, full_stay=False, randomized=False, resample=False):
+    if resample:
+        assert not randomized
+        randomized = True
     if randomized:
         assert not any((synaptic, kc, spikes, control, strong, fresh, right_only, stay, full_stay))
         spikes = strong = fresh = right_only = True
@@ -90,7 +93,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         cells = np.asarray(brain.mon.i[offset:])
         return np.bincount(cells, minlength=len(roots))
 
-    def trial(sd, layout, first_odor):
+    def trial(sd, layout, first_odor, observe_only=False):
         goals = np.stack([loop.sources(layout), loop.sources(1-layout)])
         body.reset()
         if synaptic:
@@ -131,6 +134,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             np.testing.assert_allclose(scores, np.asarray(observations) @ weights, atol=1e-7, rtol=0)
         else:
             index, vector, scores = memory.choose(observations)
+        if observe_only:
+            return np.asarray(observations), np.asarray(edges.log[-2:]), scores
         chosen = order[index]
         direction = 1
         pose = np.array([0., 0., 0., 1.])
@@ -183,6 +188,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
                 memory.contact(vector, spikes)
         return contact, spikes
 
+    if resample:
+        return import_module("49zzr_repeat").simulate(block, edges, trial)
     if randomized:
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome)
 
@@ -238,6 +245,7 @@ if __name__ == "__main__":
     parser.add_argument("--stay", action="store_true")
     parser.add_argument("--full-stay", action="store_true")
     parser.add_argument("--randomized", action="store_true")
+    parser.add_argument("--resample", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized)
+         args.stay, args.full_stay, args.randomized, args.resample)
