@@ -1,0 +1,7 @@
+# 49zzbb · Are zero-weight inputs hiding sugar-responsive sources?
+
+## Plan before analysis
+
+Use the local merged 49j edge list, original neuron labels and the two earlier experiment 32 annotation sources. For all 307 PAM targets verify signed edge weights against the running sign map and raw aggregated contact counts. Count anatomical inputs, missing or unmapped signs, active zero-weight inputs during the original last 900 ms sugar contacts and how many receive a positive sign from both alternative sources. Require identical positive sign under both maps to treat a currently silent link as a potential positive contribution. Report missing, disagreeing and negative signs separately. This audit leaves all synapses unchanged.
+
+For the 137 cells silent with no positive source firing on sugar in 49zzba, test whether at least half have a firing input newly positive under both maps. Screen all targets for consistent additional positive input and positive total after including those links, using positive mean sugar-minus-empty difference and ≥7/8 positive pairs with ≥3/4 per initial reward for each. Require at least one such target and the half-coverage criterion before prioritizing a full sign-map replay. Report PAM08 …028 separately. Static reweighting cannot predict altered recurrent activity. If the screen fails, trace why the existing excitatory sources were silent before modifying signs.
