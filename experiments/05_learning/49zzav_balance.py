@@ -5,10 +5,16 @@ import pandas as pd
 
 
 class Balance:
-    def __init__(self,brain,roots):
+    def __init__(self,brain,roots,apl=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
         self.ids = np.searchsorted(roots,pd.read_csv("docs/49zzas-summary.csv").root)
+        self.apl = apl
+        if apl:
+            selected = pd.read_csv("docs/49zzbd-inputs.csv").query("dominant and label == 'APL'").sort_values("source")
+            assert len(selected)==selected.source.nunique()==163
+            self.ids = np.searchsorted(roots,selected.source)
+            np.testing.assert_array_equal(roots[self.ids],selected.source)
         self.mon = StateMonitor(brain.neurons,["v","g","not_refractory"],record=self.ids,when="after_groups")
         brain.net.add(self.mon)
         syn = brain.synapses
@@ -29,11 +35,16 @@ class Balance:
                          cell=ann.cell_type.fillna("unknown").to_numpy(dtype=str),
                          side=ann.side.fillna("unknown").to_numpy(dtype=str))
 
+        if apl:
+            self.meta["apl"] = selected.input_root.to_numpy()
+
     def simulate(self,histories,edges,trial,outcome=None):
         from brian2 import ms,mV
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h,arm in [(h,a) for h in histories for a in (["move","stay"] if outcome else ["move"])]:
             tag = f"49zzaw_{h}_{arm}" if outcome else f"49zzav_{h}"
+            if self.apl:
+                tag = f"49zzbe_{h}_{arm}"
             dest = Path(f"results/exp{tag}.npz")
             if dest.exists():
                 continue
@@ -50,11 +61,12 @@ class Balance:
                 paths = r["trajectories"]
                 np.testing.assert_allclose(path,paths[paths[:,0]==t,2:],rtol=0,atol=1e-7)
             np.testing.assert_array_equal(np.array(self.brain.synapses.w_[:])[self.edges]*1000,self.w)
-            n = 12001 if outcome else 2001
+            n = 9001 if self.apl else 12001 if outcome else 2001
             if outcome:
                 start = len(self.brain.mon.i)
                 end_ms = float(self.brain.net.t/ms)
-                assert outcome(pose,goals,vector,row.sugar,False)==(row.contact,row.mn9)
+                result = outcome(pose,goals,vector,row.sugar,False)
+                assert result==(row.contact,row.mn9)
                 times = np.rint((self.brain.mon.t[start:]/ms-end_ms)*10).astype(int)
                 cells = np.asarray(self.brain.mon.i[start:])
                 with np.load(f"results/exp49zzah_{h}.npz") as r:
@@ -64,9 +76,12 @@ class Balance:
             v = np.asarray(self.mon.v[:,-n:]/mV)
             g = np.asarray(self.mon.g[:,-n:]/mV)
             ready = np.asarray(self.mon.not_refractory[:,-n:])
-            with np.load(f"results/exp49zzau_{h}.npz") as ref:
-                np.testing.assert_array_equal(ref["roots"],self.meta["root"])
-                np.testing.assert_array_equal(v[:,1:],ref["v"][int(arm=="stay"),:,:n-1])
+            if self.apl:
+                np.testing.assert_allclose(self.mon.t[-n:]/ms,end_ms+99.9+np.arange(n)/10,rtol=0,atol=1e-7)
+            else:
+                with np.load(f"results/exp49zzau_{h}.npz") as ref:
+                    np.testing.assert_array_equal(ref["roots"],self.meta["root"])
+                    np.testing.assert_array_equal(v[:,1:],ref["v"][int(arm=="stay"),:,:n-1])
             first = round(float(self.mon.t[-n]/ms)*10)
             # A spike at step t modifies g after integration at t+18.
             arrivals = np.rint(np.asarray(self.brain.mon.t/ms)*10).astype(int)+18-first
