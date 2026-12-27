@@ -1,0 +1,7 @@
+# 49zzag · Fit the decision the reader actually makes
+
+## Plan before calibration
+
+The live reader uses a single-sample ridge model trained on six historical seeds, then discards left coefficients. Compare one alternative trained directly on simultaneous differences between the two recorded sample vectors (sequential sniffs). Use the same 15 right MBONs. Train exclusively on 49zzp, using episodes 2 through 6 and offsets +2 and +3 on both branches. Exclude first encounters, fork and ambiguous early changes. Include all errors. Fit first minus second count vectors to +1 if the first target is correct and −1 otherwise. Impose order symmetry with no intercept, scale each column by its RMS floored at 1 and use a fixed ridge penalty 10. Only spike counts are available to the scoring function. Freeze weights before evaluation.
+
+This is exploratory because 49zzw outcomes informed the question. On 49zzw require at least 18/20 per odour in episodes 2–6, 7/8 returns, at least 14/16 late paired successes and at least one per history. On the recorded-rule states in 49zzaf require no decrease in correct decisions for each context and each intended odour and at least two net gains overall. Ties fail. Both sets of gates must pass for a new physical pilot. Do not mix with the retention intervention. These are replay decisions with the old controller's histories. Reject a failing reader without retuning on the evaluation data.
