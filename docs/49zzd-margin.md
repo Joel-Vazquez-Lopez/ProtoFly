@@ -1,0 +1,7 @@
+# 49zzd · What overcomes baseline preference?
+
+## Plan before analysis
+
+The first live logs already show errors on DM1 acquisition. Test whether the 49zzc history shifts activity in the right direction even when the absolute choice is wrong. Use the same frozen coefficients. Reconstruct the score of the intended sample minus its competitor and subtract that margin on the matching no-update path. Positive change means improved evidence. Report every episode by schedule, including omission and reversal. Split the acquisition (2–4) and stable reversal (switch + 2 onward) window by intended odour. Call a history effect consistent only with positive changes on ≥9/11 window trials and ≥4 per odour. Count errors despite a positive shift separately from reversals of sign against the intended reward. Check whether physical contact matches choice throughout.
+
+Also measure discrimination without the shared bias. On the ten episodes from 2 through 12 where the two histories have opposite intended rewards, compare their DM1-minus-DM4 scores. Exclude the two switch episodes (8 has identical targets and 9 is a new switch). This leaves nine pairs. Require correct ordering in ≥8/9. This uses counterfactual data unavailable to the fly. Neither subtraction nor cross-history ordering is an admissible controller. If discrimination succeeds but raw choice fails, test a bias-resistant reader. Otherwise investigate the magnitude and consistency of the synaptic effect before further policy changes.
