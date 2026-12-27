@@ -1,0 +1,9 @@
+# 49zzr · Does the same learned trace give a stable choice?
+
+## Conditional plan before analysis or resampling
+
+If 49zzp fails and 49zzq identifies reader disagreements as dominant, resample their neural responses. If no category dominates and at least one such disagreement exists, run this as an exploratory diagnostic of those cases only. The first nine episodes of histories 0 and 1 were visible at planning. The trace and margin analyses have not run. Do not select by margin size.
+
+Take every scored 49zzq reader error. For each, include the nearest unused correct observation with positive drive in the same history and same intended odour if available, breaking ties by earlier trial index within history. Choose matches in history and trial order. Report missing matches. Hold each pre-choice trace, physical layout, sample order and controller fixed. Reproduce the original two samples exactly using the original seed before attempting two independent new pairs of samples, seeds 493001 + 2 × global zero-based 49zzp row and its successor. Restore the full network before each pair. Require exact KC counts, MBON counts and side estimates on the original seed. Record both fresh decisions and the winner using the average of all three score margins. A tie is a failure. No physical movement, taste or trace update during these probes.
+
+Call an original reader error unstable if at least one fresh decision is correct. Require at least half the errors to be unstable and at least half the originally wrong cases corrected by averaging, with ≥90% of matched successes retained by averaging and at least three examples of each class, before considering repeated sampling in a new live test. Report outcomes separately. Selection on original errors inflates apparent recovery relative to an unselected sample. This is a fixed-state diagnostic, not prospective controller performance.
