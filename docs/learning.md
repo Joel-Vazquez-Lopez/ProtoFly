@@ -32,7 +32,8 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzba · Population inputs](49zzba-recruitment.md) | None of 307 PAM cells passed all input and voltage gates. |
 | [49zzbb · Sign coverage](49zzbb-coverage.md) | Alternative signs would add active positive inputs to only 4/137 selected targets. |
 | [49zzbc · Silent sources](49zzbc-sources.md) | At 80/137 targets a majority of eligible positive sources had opposing inputs. |
-| [49zzbd · Shared inputs](49zzbd-convergence.md) | Plan locked for source concentration analysis. |
+| [49zzbd · Shared inputs](49zzbd-convergence.md) | Two APL neurons dominated 163/240 opposed sources reaching 88 PAM targets. The same inputs dominated on empty contacts. |
+| [49zzbe · APL timing](49zzbe-apl.md) | Plan locked for event-level selectivity checks. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -48,7 +49,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (115 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (117 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
