@@ -29,37 +29,49 @@ class Balance:
                          cell=ann.cell_type.fillna("unknown").to_numpy(dtype=str),
                          side=ann.side.fillna("unknown").to_numpy(dtype=str))
 
-    def simulate(self,histories,edges,trial):
+    def simulate(self,histories,edges,trial,outcome=None):
         from brian2 import ms,mV
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
-        for h in histories:
-            dest = Path(f"results/exp49zzav_{h}.npz")
+        for h,arm in [(h,a) for h in histories for a in (["move","stay"] if outcome else ["move"])]:
+            tag = f"49zzaw_{h}_{arm}" if outcome else f"49zzav_{h}"
+            dest = Path(f"results/exp{tag}.npz")
             if dest.exists():
                 continue
-            row, = df[(df.history==h)&(df.arm=="move")&(df.offset==0)].itertuples()
+            row, = df[(df.history==h)&(df.arm==arm)&(df.offset==0)].itertuples()
             t = row.trial
             with np.load(f"results/exp49zzw_{h}.npz") as r:
                 edges.trace = r["traces"][t].copy()
                 edges.log.clear()
                 edges.whole.clear()
-                chosen,_,scores,_,path,*_ = trial(row.seed,row.layout,row.first)
+                chosen,vector,scores,_,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
                 assert chosen==row.chosen
                 np.testing.assert_allclose(scores,[row.first_score,row.second_score],rtol=0,atol=1e-7)
                 np.testing.assert_array_equal(edges.whole,r["whole"][2*t:2*t+2])
                 paths = r["trajectories"]
                 np.testing.assert_allclose(path,paths[paths[:,0]==t,2:],rtol=0,atol=1e-7)
             np.testing.assert_array_equal(np.array(self.brain.synapses.w_[:])[self.edges]*1000,self.w)
-            v = np.asarray(self.mon.v[:,-2001:]/mV)
-            g = np.asarray(self.mon.g[:,-2001:]/mV)
-            ready = np.asarray(self.mon.not_refractory[:,-2001:])
+            n = 12001 if outcome else 2001
+            if outcome:
+                start = len(self.brain.mon.i)
+                end_ms = float(self.brain.net.t/ms)
+                assert outcome(pose,goals,vector,row.sugar,False)==(row.contact,row.mn9)
+                times = np.rint((self.brain.mon.t[start:]/ms-end_ms)*10).astype(int)
+                cells = np.asarray(self.brain.mon.i[start:])
+                with np.load(f"results/exp49zzah_{h}.npz") as r:
+                    for label,mask in [("early",times<1000),("whole",times>=1000)]:
+                        counts = np.bincount(cells[mask],minlength=len(self.brain.index))
+                        np.testing.assert_array_equal(counts,r[label][int(arm=="stay")])
+            v = np.asarray(self.mon.v[:,-n:]/mV)
+            g = np.asarray(self.mon.g[:,-n:]/mV)
+            ready = np.asarray(self.mon.not_refractory[:,-n:])
             with np.load(f"results/exp49zzau_{h}.npz") as ref:
                 np.testing.assert_array_equal(ref["roots"],self.meta["root"])
-                np.testing.assert_array_equal(v[:,1:],ref["v"][0,:,:2000])
-            first = round(float(self.mon.t[-2001]/ms)*10)
+                np.testing.assert_array_equal(v[:,1:],ref["v"][int(arm=="stay"),:,:n-1])
+            first = round(float(self.mon.t[-n]/ms)*10)
             # A spike at step t modifies g after integration at t+18.
             arrivals = np.rint(np.asarray(self.brain.mon.t/ms)*10).astype(int)+18-first
             ids = np.asarray(self.brain.mon.i)
-            keep = (arrivals>=0)&(arrivals<2000)&np.isin(ids,self.pre)
+            keep = (arrivals>=0)&(arrivals<n-1)&np.isin(ids,self.pre)
             roots = np.array(sorted(self.brain.index))
             np.savez_compressed(dest,v=v,g=g,ready=ready,arrivals=arrivals[keep],
                                 spikes=roots[ids[keep]],**self.meta)

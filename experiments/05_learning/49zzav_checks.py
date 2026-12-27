@@ -1,0 +1,54 @@
+"""Public checks for event reconstruction and fixed-input first crossings."""
+from importlib import import_module
+
+import numpy as np
+import pandas as pd
+from scipy.linalg import expm
+
+
+def test_exact_linear_decomposition():
+    step = expm(.1*np.array([[-1/20,1/20],[0,-1/5]]))
+    events = np.zeros(2000)
+    events[[0,1,710,1999]] = [-3,2,-1,4]
+    state = np.array([-4.,-1.])
+    series = [state.copy()]
+    for kick in events:
+        state = step @ (state+[0,kick])
+        series.append(state)
+    x,y = np.array(series).T
+    error,initial,kernel = import_module("49zzav_balance").reconstruct(x-52,y,events)
+    assert error<1e-10
+    np.testing.assert_allclose(initial+kernel@events,x[1:].mean(),atol=1e-10)
+
+
+def test_approach_inputs():
+    obs = pd.read_csv("docs/49zzav-balance.csv").set_index(["history","root"]).sort_index()
+    effects = pd.read_csv("docs/49zzav-inputs.csv")
+    totals = effects.groupby(["history","root"])[["positive","negative"]].sum()
+    assert len(obs)==72 and obs.status.eq("ok").all() and obs.error.max()<=1e-6
+    np.testing.assert_allclose(totals,obs[["positive","negative"]],atol=1e-10)
+    np.testing.assert_allclose(obs.initial+obs.net,obs.mean_v+52,atol=1e-6)
+    ref = pd.read_csv("docs/49zzau-pairs.csv").set_index(["history","root"]).sort_index()
+    np.testing.assert_allclose(obs.mean_v,ref.before,atol=1e-10)
+    assert (obs[obs.selected].net<=-2).sum()==48
+
+
+def test_crossing_boundary():
+    first = import_module("49zzaw_release").first_crossing
+    a = np.zeros(12000)
+    assert first(-52,0,a)[1]==7
+    a[2000] = 2000
+    assert first(-52,0,a)[0]==0
+    assert first(-52,0,np.roll(a,-1))[0]==-.1
+
+
+def test_contact_replay():
+    mod = import_module("49zzaw_release")
+    obs = pd.read_csv("docs/49zzaw-states.csv",float_precision="round_trip")
+    assert len(obs)==96
+    with np.load("docs/49zzaw-events.npz") as a:
+        events = a["events"]
+    assert (events[:,0]>=0).all() and (events[:,1:]<=0).all()
+    result = mod.replay(obs,events)
+    pd.testing.assert_frame_equal(result,pd.read_csv("docs/49zzaw-crossings.csv"))
+    pd.testing.assert_frame_equal(mod.summarize(result),pd.read_csv("docs/49zzaw-summary.csv"))

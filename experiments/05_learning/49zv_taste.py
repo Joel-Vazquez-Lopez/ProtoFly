@@ -15,7 +15,10 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False):
+    if release_probe:
+        assert not balance
+        balance = True
     if balance:
         assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste, taste_stay, replicate, taste_replay, swap_layout, paired_taste, taste_voltage, return_swap, taste_baseline))
         balanced = True
@@ -266,7 +269,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
         if balance:
-            return recorder.simulate(histories,edges,trial)
+            return recorder.simulate(histories,edges,trial,outcome if release_probe else None)
         if return_swap:
             return import_module("49zzat_return").simulate(edges,trial)
         if swap_layout:
@@ -364,6 +367,7 @@ if __name__ == "__main__":
     parser.add_argument("--return-swap", action="store_true")
     parser.add_argument("--taste-baseline", action="store_true")
     parser.add_argument("--balance", action="store_true")
+    parser.add_argument("--release-probe", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe)
