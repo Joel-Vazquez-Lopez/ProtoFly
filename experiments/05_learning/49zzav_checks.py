@@ -113,3 +113,18 @@ def test_sign_coverage():
     np.testing.assert_array_equal(pairs.total,before.positive+pairs.extra)
     for k in ["extra","total"]:
         np.testing.assert_array_equal(pairs.groupby("root")[k].agg(lambda x:m.passes(x.to_numpy())),coverage[k+"_ok"])
+
+
+def test_silent_sources():
+    classify = import_module("49zzbc_sources").classify
+    inputs = pd.read_csv("docs/49zzbc-inputs.csv")
+    links = pd.read_csv("docs/49zzbc-links.csv")
+    targets = pd.read_csv("docs/49zzbc-targets.csv").set_index("root")
+    classes = {k:classify(g) for k,g in inputs.groupby("source")}
+    assert not inputs.sugar_spikes.any()
+    np.testing.assert_array_equal(links.category,links.source.map(classes))
+    assert len(targets)==137 and targets.sources.sum()==len(links)
+    for k,r in targets.iterrows():
+        eligible = links[(links.root==k)&(links.category!="modified")]
+        assert len(eligible)==r.eligible
+        assert (r.category=="opposed")==((eligible.category=="opposed").sum()*2>r.eligible)

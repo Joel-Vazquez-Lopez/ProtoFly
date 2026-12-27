@@ -36,6 +36,8 @@ The [earlier four histories](docs/49zzp-random.md) had 8/8 successful late compa
 
 In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. [Six silent relays](docs/49zzau-baseline.md) responded electrically to sugar but began far below firing threshold. A [fresh test of two taste rules](docs/49zzap-live.md) found that perfect taste detection still left two of four DM1 returns wrong. The controller retains the original feeding-neuron rule.
 
+In a [temporary circuit intervention](docs/49zzax-recurrent.md), silencing 19 negative inputs made one relay fire on all eight sugar contacts and none of eight empty contacts. Its downstream dopamine neuron [received a small voltage increase](docs/49zzay-pam.md) and remained silent. How to recruit a reliable native reward signal remains open.
+
 ### Can the fly choose from spikes alone?
 
 **The fly learned a preference in one paired test, but the result did not repeat on fresh seeds.** With stronger modulation of existing Kenyon cell connections, it reached the intended patch on 10/11 acquisition and late reversal trials against 5/11 without updates. On [fresh seeds](docs/49zzh-transfer.md) it reached 8/11 against 6/11. Neither fresh history returned to the familiar odour immediately after sugar was withheld.

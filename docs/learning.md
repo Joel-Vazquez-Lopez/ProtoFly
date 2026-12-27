@@ -24,7 +24,15 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzas · Voltage](49zzas-voltage.md) | All six showed a subthreshold sugar response. |
 | [49zzat · Return position](49zzat-return.md) | Both DM1 misses reversed on the left. One correct DM1 return failed on the right. |
 | [49zzau · Approach voltage](49zzau-baseline.md) | The six relays retained 83–95% of their average threshold gap during sugar. |
-| [49zzav · Input balance](49zzav-balance.md) | Plan locked for event-level attribution before contact. |
+| [49zzav · Input balance](49zzav-balance.md) | All six silent relays received sustained negative net drive during approach. |
+| [49zzaw · Fixed arrivals](49zzaw-release.md) | Left CB0114 alone passed the sugar-selective threshold test with negative inputs removed. |
+| [49zzax · Recurrent intervention](49zzax-recurrent.md) | Left CB0114 fired on 8/8 sugar contacts and 0/8 empty. Left PAM08 stayed silent. |
+| [49zzay · Direct voltage](49zzay-pam.md) | PAM08 showed a +0.021 mV mean change, below the sustained-response criterion. |
+| [49zzaz · Timing bound](49zzaz-timing.md) | The same direct events could not close the gap even at perfect alignment. |
+| [49zzba · Population inputs](49zzba-recruitment.md) | None of 307 PAM cells passed all input and voltage gates. |
+| [49zzbb · Sign coverage](49zzbb-coverage.md) | Alternative signs would add active positive inputs to only 4/137 selected targets. |
+| [49zzbc · Silent sources](49zzbc-sources.md) | At 80/137 targets a majority of eligible positive sources had opposing inputs. |
+| [49zzbd · Shared inputs](49zzbd-convergence.md) | Plan locked for source concentration analysis. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -40,7 +48,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (105 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (115 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
