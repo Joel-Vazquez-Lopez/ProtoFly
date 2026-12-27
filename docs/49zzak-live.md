@@ -1,0 +1,9 @@
+# 49zzak · Fresh live taste comparison
+
+## Plan before schedule or simulation
+
+Four new zero-memory histories. Initial target alternates DM1 and DM4, with one switch at episode 7 and one at 8 per initial target. Randomly permute [7,8] separately per target with NumPy default_rng(497000). Withhold sugar at episode 5. Continue to switch +3. Each episode draw one of four layout and presentation combinations uniformly from default_rng(497001) in history order, with layout the high bit and first odour the low bit. Use seed 497101 + 100 × zero-based history + zero-based episode. Freeze schedule before simulation.
+
+Compare the existing MN9 threshold of 30 to bilateral CB0573 (at least one spike on each side during the last 900 ms of physical taste). Each policy learns from its own contacts. Keep all other 49zzw settings fixed. A timeout gives neither policy an update. For identical input traces within a history simulate once and use that physical observation for both policies. If traces differ run both with the same seed. Record both taste counts on every contact. Verify every update, right-reader score within 1e-7, and physical path. Test that the policies agree before any different taste label. No target, switch or delivery flag goes into choice or learning.
+
+Require ≥0.8 minimum upright, all chosen patches reached, no false positives, ≥95% sensitivity and all switch-episode labels correct. For behaviour require ≥10/12 acquisition (episodes 2–4), ≥3/4 omissions, ≥3/4 returns, ≥6/8 late move contacts with ≥1 per history and ≥3/4 per initial reward. Require all these gates, strictly fewer taste errors than MN9 and no decrease in acquisition, returns or late correct choices to advance. If all observations are shared, report no demonstrated advantage. No stay comparison in this pilot. It cannot replace the balanced paired test or show native dopamine learning.

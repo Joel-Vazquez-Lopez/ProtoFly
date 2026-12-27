@@ -17,15 +17,20 @@ class RewardMonitor:
         brain.net.add(self.monitor)
         print("PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
-    def simulate(self,histories,edges,trial,outcome):
+    def simulate(self,histories,edges,trial,outcome,check=False):
         from brian2 import mV,ms
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h in histories:
-            dest = Path(f"results/exp49zzah_{h}.npz")
+            tag = "49zzaj" if check else "49zzah"
+            dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
             rows = df[(df.history==h)&(df.offset==0)]
-            assert rows.arm.tolist()==["move","stay"] and rows.delivered.sum()==1
+            if check:
+                rows = df[(df.history==h)&df.episode.isin([2,5])]
+                assert rows.episode.tolist()==[2,5] and rows.delivered.tolist()==[True,False]
+            else:
+                assert rows.arm.tolist()==["move","stay"] and rows.delivered.sum()==1
             signals,early,whole = [],[],[]
             with np.load(f"results/exp49zzw_{h}.npz") as r:
                 for row in rows.itertuples():
@@ -41,7 +46,7 @@ class RewardMonitor:
                     assert chosen==row.chosen
                     start = len(self.brain.mon.i)
                     end_ms = float(self.brain.net.t/ms)
-                    contact,mn9 = outcome(pose,goals,vector,row.sugar,False)
+                    contact,mn9 = outcome(pose,goals,vector,row.sugar,row.episode==5)
                     assert (contact,mn9)==(row.contact,row.mn9)
                     times = np.rint((np.asarray(self.brain.mon.t[start:]/ms)-end_ms)*10).astype(int)
                     cells = np.asarray(self.brain.mon.i[start:])
