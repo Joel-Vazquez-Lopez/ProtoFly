@@ -52,3 +52,41 @@ def test_rotating_response_index_and_contact_stop():
     live = m.trial(MovingBody(), banks, m.geometry(0), 9, "live", rotate=True)
     assert [r[6] for r in live[:3]] == [.8, .8, -.8]
     assert len(l.run(MovingBody(), banks[0, :, :, 0], np.array([3., 0.]), "matched")) == 1
+
+
+def test_integrating_combines_only_scores():
+    avg = import_module("49zo_repeat").integrate
+    bank = np.arange(10*20, dtype=float).reshape(10, 1, 1, 1, 1, 20)
+    combined = avg(bank)
+    np.testing.assert_array_equal(combined[..., 2:], bank[..., 2:])
+    np.testing.assert_allclose(combined[9, ..., :2], bank[[9, 0, 1], ..., :2].mean(0))
+
+
+def test_audit_rejects_mistimed_feedback():
+    import pandas as pd
+    import pytest
+    audit = import_module("49zr_report").audit
+    goal = l.sources(0)
+    trace = pd.DataFrame(dict(ms=[50,100,150], neural_ms=[1000,1000,1100],
+                              near=[0,0,0], right=[0,0,0], direction=[1.,1.,1.], match=[1.]*3,
+                              count=[5]*3, walk=[1]*3, turn=[.8]*3, x=[0,0,goal[0]],
+                              y=[0,0,goal[1]], yaw=[0]*3, up=[1]*3, distance=[22,22,0]))
+    assert audit(trace, 0, "matched")[0] == 1
+    trace.loc[2, "neural_ms"] = 1000
+    with pytest.raises(AssertionError):
+        audit(trace, 0, "matched")
+
+
+def test_replication_tables_and_blind_labels():
+    from pathlib import Path
+    import pandas as pd
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    for tag in ("rep", "rep3"):
+        inputs = pd.read_csv(docs / f"49zq-{tag}-inputs.csv")
+        assert len(inputs) == 240
+        assert not inputs.duplicated(["start", "assignment", "near", "side", "odor"]).any()
+        choices = pd.read_csv(docs / f"49zm-{tag}.csv")
+        blind = choices[choices.arm == "blind"]
+        assert len(blind) == 40
+        assert blind.groupby(["seed", "layout"])["first"].nunique().max() == 1
+        assert choices[choices.arm == "frozen"].timeout.sum() == 40

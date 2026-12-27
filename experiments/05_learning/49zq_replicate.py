@@ -43,6 +43,13 @@ def restore(tag):
         assert tuple(map(int, row[:5])) == i
         data[i] = np.asarray(row[5:], float)
     assert np.isfinite(data).all()
+    gait = np.loadtxt("docs/49zq-gait.csv", delimiter=",").ravel()
+    target = Path("results/exp42c_best.npy")
+    target.parent.mkdir(exist_ok=True)
+    if target.exists():
+        np.testing.assert_array_equal(gait, np.load(target))
+    else:
+        np.save(target, gait)
     path = Path(f"results/exp49zl_{tag}.npy")
     if path.exists():
         np.testing.assert_array_equal(data, np.load(path))
