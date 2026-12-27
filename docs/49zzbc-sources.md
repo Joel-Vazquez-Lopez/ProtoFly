@@ -1,0 +1,7 @@
+# 49zzbc · Which positive inputs to PAM are inactive?
+
+## Plan before analysis
+
+Use the original 49zzah sugar and empty recordings in the final 900 ms. Freeze the 137 targets from 49zzbb with no output in either arm and zero active positive input on sugar. Separate targets lacking any signed positive edge from those with at least one such source. For each distinct positive source, measure activity during empty and sugar contacts and signed incoming contact-weighted spike counts, excluding disabled edges. Identify sources receiving modified KC weights and exclude their input totals from direct net interpretation unless the recorded weight factors are applied. Report the full source list for left PAM08 …028 and classify both hemispheres.
+
+For silent sources distinguish zero active positive afferents, active positive drive with nonpositive net, and active positive drive with positive net on at least 7/8 sugar contacts. Count mixed cases separately. Use a target-level gate to avoid double counting shared sources. Prioritize a mechanism only if it accounts for a strict majority of targets, requiring a strict majority of a target's eligible positive sources in that category. Report missing anatomy separately. If no majority, select the largest category for a descriptive follow-up only, naming ties. No connection or gain changes. Verify source and target spike counts against previous public aggregates.

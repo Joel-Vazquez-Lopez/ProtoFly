@@ -82,3 +82,34 @@ def test_pam_voltage():
         n = 10000-np.rint(events[events.history==r.history].ms.to_numpy()*10)-19
         expected = r.weight_mv*(a*(1-a**n)/(1-a)-b*(1-b**n)/(1-b)).sum()/30000
         np.testing.assert_allclose(expected,r.direct,atol=1e-10)
+
+
+def test_timing_bound():
+    bounds = import_module("49zzaz_timing").calculate()
+    pd.testing.assert_frame_equal(bounds,pd.read_csv("docs/49zzaz-bound.csv"))
+    assert bounds.gap.min()>0
+    assert (bounds.minimum*bounds.unit_mv>7).all()
+    assert ((bounds.minimum-1)*bounds.unit_mv<=7).all()
+
+
+def test_input_screen():
+    pairs = pd.read_csv("docs/49zzba-pairs.csv")
+    assert len(pairs)==307*8
+    prior = pd.read_csv("docs/49zzai-pairs.csv").sort_values(["root","history"])
+    np.testing.assert_array_equal(pairs[["root","history","net"]],prior[["root","history","net"]])
+    stats = import_module("49zzba_recruitment").summarize(pairs)
+    pd.testing.assert_frame_equal(stats,pd.read_csv("docs/49zzba-summary.csv"))
+
+
+def test_sign_coverage():
+    m = import_module("49zzbb_coverage")
+    coverage = pd.read_csv("docs/49zzbb-coverage.csv").set_index("root")
+    inputs = pd.read_csv("docs/49zzba-summary.csv").set_index("root")
+    np.testing.assert_array_equal(coverage.anatomical-coverage.zero,inputs.sources)
+    np.testing.assert_array_equal(coverage.zero,coverage.missing+coverage.unmapped)
+    np.testing.assert_array_equal(coverage.zero,coverage[["unknown","disagree","negative","positive"]].sum(1))
+    pairs = pd.read_csv("docs/49zzbb-pairs.csv")
+    before = pd.read_csv("docs/49zzba-pairs.csv")
+    np.testing.assert_array_equal(pairs.total,before.positive+pairs.extra)
+    for k in ["extra","total"]:
+        np.testing.assert_array_equal(pairs.groupby("root")[k].agg(lambda x:m.passes(x.to_numpy())),coverage[k+"_ok"])
