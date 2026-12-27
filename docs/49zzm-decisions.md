@@ -1,0 +1,7 @@
+# 49zzm · How often does the second hemisphere change a decision?
+
+## Plan before analysis
+
+The first three 49zzl episodes per history were visible during planning. Compare the original full score with its right-only component on the same recorded observations across 49zzc, 49zzf, 49zzh and 49zzl. This includes both directions of data collection. In 49zzl only the right component determined walking. The other three experiments used the full score. No change to trajectories, eligibility or subsequent observations.
+
+Report the right and left contributions to the target margin for each learning and no-update pair. Require exact live score reconstruction within 1e-7. In each acquisition plus late window, count right-only wins lost when left evidence is added, losses rescued by adding left evidence, and ties. Separately report omission and return. Call interference consistent only if losses strictly exceed rescues in each of the three stronger-modulation cohorts, with at least four net losses combined. Also report net differences split by DM1 location and intended odour. Do not treat repeated observations as independent. Test whether right-only itself clears ≥10/11 and all four omission and return choices in every stronger cohort. Treat these as diagnostic conditions on recorded histories. Neither retrospective agreement nor restricting a readout establishes that suppressing neurons would improve performance.
