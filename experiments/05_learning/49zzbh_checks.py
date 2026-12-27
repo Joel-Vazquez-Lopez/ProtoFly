@@ -43,3 +43,18 @@ def test_relay_voltages():
     out = import_module("49zzbh_voltage").summarize(d)
     pd.testing.assert_frame_equal(out,pd.read_csv("docs/49zzbh-summary.csv"))
     assert set(out.loc[out.primary,"cell"])=={"CB0643","SMP505"}
+
+
+def test_voltage_bounds():
+    d = pd.read_csv("docs/49zzbi-windows.csv")
+    v = pd.read_csv("docs/49zzbh-windows.csv")
+    j = d.merge(v,on=["mid","history","sugar"],validate="one_to_one")
+    assert len(j)==112 and (j.first_step==-1).all()
+    assert (j.timed_gap>0).all() and (j.timed_gap<=-45-j.peak+1e-6).all()
+    assert (j.aligned_gap<=j.timed_gap+1e-6).all()
+    t = np.arange(1,9001)*.1
+    kernel = (np.exp(-t/20)-np.exp(-t/5))/3
+    np.testing.assert_allclose(j.aligned_gap,7-j.initial-j.total*kernel.max())
+    bound = import_module("49zzbi_ceiling").bound
+    assert bound(-55,-1,np.array([100.,0.]+[0.]*200),np.full(202,-52.))[0]>=0
+    assert bound(-55,-1,np.zeros(10),np.full(10,-52.))[1]==7
