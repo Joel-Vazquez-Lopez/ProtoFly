@@ -26,7 +26,7 @@ def audit(tag, block, model):
     np.testing.assert_allclose(scores, df[["first_score", "second_score"]], rtol=0, atol=1e-7)
     for i, row in enumerate(df.itertuples()):
         t = i*2+block if control else i
-        assert row.episode == t+1 and row.seed == 492201+t and row.layout == t%2 and row.first == (t//2)%2
+        assert row.episode == t+1 and row.seed == (492301 if tag.startswith("49zzh") else 492201)+t and row.layout == t%2 and row.first == (t//2)%2
         if not control:
             assert row.sugar == block ^ int(t >= 7+block)
             assert (row.mn9 < 0) == (row.contact < 0)
@@ -55,7 +55,8 @@ def audit(tag, block, model):
 
 def report(name="49zzc"):
     model = pd.read_csv(lock, float_precision="round_trip")
-    pieces = [audit(tag, block, model) for tag in (name, "49zzc_control") for block in (0,1)]
+    ctrl = "49zzh_control" if name == "49zzh" else "49zzc_control"
+    pieces = [audit(tag, block, model) for tag in (name, ctrl) for block in (0,1)]
     for j in (3,4):
         for other in (1,2):
             np.testing.assert_array_equal(pieces[0][j], pieces[other][j])
@@ -64,8 +65,8 @@ def report(name="49zzc"):
     df = pd.concat([p[0] for p in pieces[:2]], ignore_index=True)
     control = pd.concat([p[0] for p in pieces[2:]]).sort_values("episode")
     assert control.episode.tolist() == list(range(1,13))
-    if name == "49zzc":
-        control.to_csv("docs/49zzc-control.csv", index=False)
+    if name != "49zzf":
+        control.to_csv(f"docs/{name}-control.csv", index=False)
     df["control_contact"] = df.episode.map(control.set_index("episode").contact)
     df["correct"] = df.contact == df.sugar
     df["delivered"] = df.correct & (df.episode != 5)
@@ -86,7 +87,7 @@ def report(name="49zzc"):
           "min up", upright, "combined live/control", window.correct.sum(), window.control_correct.sum())
     print("all 24 intended choices", {k:int((df[k] == df.sugar).sum()) for k in
           ["chosen","total_choice","ratio_choice","contact","control_contact"]})
-    gain_ok = True
+    gain_ok = name != "49zzh" or window.correct.sum() >= 10
     if name == "49zzf":
         for i in [0, 1]:
             with np.load(f"results/exp49zzc_{i}.npz") as a, np.load(f"results/exp49zzf_{i}.npz") as b:
@@ -106,4 +107,6 @@ def report(name="49zzc"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--strong", action="store_true")
-    report("49zzf" if parser.parse_args().strong else "49zzc")
+    parser.add_argument("--fresh", action="store_true")
+    args = parser.parse_args()
+    report("49zzh" if args.fresh else "49zzf" if args.strong else "49zzc")

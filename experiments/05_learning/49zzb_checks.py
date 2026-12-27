@@ -26,11 +26,12 @@ def test_historical_counts():
         assert cells.sum() == overall and cells.min() == minimum
 
 
-def test_published_spike_scores():
+@pytest.mark.parametrize("experiment", ["49zzc", "49zzf"])
+def test_published_spike_scores(experiment):
     model = pd.read_csv(screen.LOCK, float_precision="round_trip")
     assert model.root.nunique() == len(model) == 30
-    counts = pd.read_csv("docs/49zzc-counts.csv").sort_values(["arm", "episode", "sample_order"])
-    records = pd.concat([pd.read_csv(f"docs/49zzc-{tag}.csv") for tag in ("results", "control")])
+    counts = pd.read_csv(f"docs/{experiment}-counts.csv").sort_values(["arm", "episode", "sample_order"])
+    records = pd.concat([pd.read_csv(f"docs/{experiment}-results.csv"), pd.read_csv("docs/49zzc-control.csv")])
     records = records.sort_values(["arm", "episode"])
     assert len(records) == 36 and len(counts) == 72
     for field in ("arm", "episode"):
@@ -42,3 +43,34 @@ def test_published_spike_scores():
     np.testing.assert_array_equal(records.chosen, records["first"] ^ scores.argmax(axis=1))
     first = activity.reshape(3, 12, 2, 30)[:, 0]
     np.testing.assert_array_equal(first, np.repeat(first[:1], 3, axis=0))
+
+
+def test_reconstruct_depression():
+    trials = pd.read_csv("docs/49zze-transmission.csv")
+    with np.load("docs/49zze-replay.npz") as r:
+        counts, side, center, strength, edges = (r[key] for key in ("counts", "side", "center", "strength", "edges"))
+    assert edges.sum() == 15535
+    for i in [0, 1]:
+        trace = np.zeros(len(edges))
+        for t, row in enumerate(trials[trials.initial == i].itertuples()):
+            x = counts[i, t]
+            inputs = x*strength
+            expected = 1-(inputs @ np.clip(1-8*trace, .2, 1))/inputs.sum(axis=1)
+            np.testing.assert_allclose(expected, [row.first_loss, row.second_loss], atol=1e-12)
+            assert edges[trace > 0].sum() == row.depressed
+            if row.contact >= 0:
+                centered = x-center[side[i, t]]
+                ix = row.chosen ^ row.first
+                contrast = centered[ix]-centered[1-ix]
+                trace = .6*trace + (1 if row.mn9 >= 30 else -1)*contrast/max(1., np.linalg.norm(contrast))
+
+
+def test_side_sums():
+    contributions = pd.read_csv("docs/49zzg-contributions.csv")
+    cells = pd.read_csv("docs/49zzg-cells.csv")
+    assert set(cells.side) == {"left", "right"}
+    for tag in ("49zzc", "49zzf"):
+        g = contributions[contributions.tag == tag]
+        assert len(g) == 11
+        avg = g[cells.root.astype(str)].mean().to_numpy()
+        np.testing.assert_allclose(avg, cells[tag+"_shift"], atol=1e-12)

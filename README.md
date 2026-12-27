@@ -14,6 +14,14 @@
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
 | [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. A live pilot reversed preference using a hand-built memory updated by taste. Biological learning and group experiments remain open. |
 
+### Can the fly choose from spikes alone?
+
+**The simulated fly reached the intended patch on 10 of 11 acquisition and late reversal trials** with stronger modulation of existing Kenyon cell connections. It reached 8 of 11 with the original setting and 5 of 11 without updates. Those windows were specified before the runs. Across all episodes, including the first encounter and the reward switches, the counts were 19, 18 and 13 out of 24.
+
+![Patch reached by each controller with DM1 or DM4 rewarded first](docs/49zzf-contacts.png)
+
+The [paired test](docs/49zzf-gain.md) used the same 12 seeds for two reward schedules. The choice relied on spike counts from 30 mushroom body output neurons (MBONs). [Two right MBON07 cells and one right MBON02](docs/49zzg-sides.md) contributed most to the change in score. The fly still samples the odours separately before it walks. A supervised reader chooses the channel, a hand-set rule steers, and taste updates an external memory that changes synaptic strengths.
+
 ### What happens when sugar is missing just once?
 
 **Both simulated flies returned to the familiar odour after one empty patch.** In [the live KC experiment](docs/49zza-live-kc.md), sugar disappeared for episode 5 and returned for episode 6. Later it moved to the other odour. The two sequences changed preference one and two episodes after the move. One weak taste response also caused a premature switch.

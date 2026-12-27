@@ -13,7 +13,9 @@ loop = import_module("49zl_loop")
 OD = ("DM1", "DM4")
 
 
-def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False):
+def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False):
+    if fresh:
+        assert spikes and (strong or control)
     if strong:
         assert spikes and not control
     if control:
@@ -22,7 +24,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         kc = True
     assert not (kc and synaptic)
     extended = synaptic or kc
-    first_seed = 492201 if spikes else 492101 if kc else 492001 if synaptic else 491001
+    first_seed = 492301 if fresh else 492201 if spikes else 492101 if kc else 492001 if synaptic else 491001
     brain = import_module("49l_replay")
     mix = import_module("49r_mixture")
     memory = import_module("49zt_encounters").Memory()
@@ -154,6 +156,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         return chosen, vector, scores, observations, trace, pose, goals, order
 
     tag = "49zzf" if strong else "49zzc_control" if control else "49zzc" if spikes else "49zza" if kc else "49zx" if synaptic else "49zv"
+    if fresh:
+        tag = "49zzh_control" if control else "49zzh"
     path = Path(f"results/exp{tag}_{block}.npz")
     if path.exists():
         return
@@ -196,5 +200,6 @@ if __name__ == "__main__":
     parser.add_argument("--spikes", action="store_true")
     parser.add_argument("--control", action="store_true")
     parser.add_argument("--strong", action="store_true")
+    parser.add_argument("--fresh", action="store_true")
     args = parser.parse_args()
-    main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong)
+    main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh)

@@ -8,6 +8,8 @@ scale = import_module("49zz_drive").scale
 
 
 class Edges:
+    gain = 1
+
     def __init__(self, brain, roots, ids):
         with np.load("results/exp49zy.npz") as calibration:
             self.kc = np.array([brain.index[r] for r in calibration["ids"]])
@@ -28,7 +30,7 @@ class Edges:
         self.log = []
 
     def apply(self):
-        factor = scale(self.trace*getattr(self, 'gain', 1))[self.index]
+        factor = scale(self.trace*self.gain)[self.index]
         assert factor.min() >= .2-1e-12 and factor.max() <= 1
         self.syn.w_[self.edges] = self.base*factor
         self.actual = np.array(self.syn.w_[self.edges])

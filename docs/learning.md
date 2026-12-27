@@ -12,6 +12,8 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzc · Live transfer](49zzc-live.md) | Acquisition failed at 4/6. Both schedules returned after omission. The fly reached its chosen patch in every episode. |
 | [49zzd · Matched controls](49zzd-margin.md) | History improved the target margin on 10/11 key trials. Three improvements were too small to overcome a DM4 preference. |
 | [49zze · Transmission](49zze-transmission.md) | The fractional drive favoured the target in 11/11. Spikes agreed with drive on 17/22 non-initial observations. A second reader failed its screen. |
+| [49zzf · Stronger modulation](49zzf-gain.md) | Passed the paired development test with 10/11 intended contacts against 8/11 standard and 5/11 without updates. |
+| [49zzg · Side attribution](49zzg-sides.md) | Two right MBON07 cells and one right MBON02 led the learned score shifts. The left side accounted for most of the additional improvement. |
 
 ## Remembering through a missing reward · 49zw onward
 

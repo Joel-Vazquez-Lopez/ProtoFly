@@ -7,7 +7,7 @@ Last updated 26 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zza). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzg). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -39,4 +39,6 @@ Last updated 26 December 2026.
 
 [49zt–v](49zv-taste.md) tested an external one-encounter memory. A KC trace failed when the source moved sides. Pooling receptor counts by type enabled acquisition and reversal from live MN9 responses in two paired sequences.
 
-[49zw–49zza](49zza-live-kc.md) varied the switch episode and included an unrewarded contact before the switch. Accumulating past outcomes improved return after an omission. The live test applied learned scales to existing KC outputs but used a reference to interpret them. Next, test a decision driven solely by observed neural activity with no access to the unmodified weights. Keep the taste threshold fixed and quantify false negatives on additional independent histories.
+[49zw–49zza](49zza-live-kc.md) varied the switch episode and included an unrewarded contact before the switch. Accumulating past outcomes improved return after an omission. The live test applied learned scales to existing KC outputs but used a reference to interpret them.
+
+[49zzb–e](49zzc-live.md) removed the unmodified reference from the decision. A fixed supervised reader used only the spike counts of 30 MBONs. Correct physical contacts rose from 5/11 without updates to 8/11 in the acquisition and late reversal windows. Early acquisition failed. On all three misses, learning shifted evidence toward the intended odour but DM4 still won.
