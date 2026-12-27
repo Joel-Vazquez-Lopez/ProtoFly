@@ -19,19 +19,33 @@ def schedule():
     return pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
 
 
-def simulate(block,edges,trial,outcome):
-    manifest = pd.read_csv(PATH)
-    pd.testing.assert_frame_equal(manifest,schedule())
+def simulate(block,edges,trial,outcome,paired=False):
+    if paired:
+        manifest = import_module("49zzap_live").load()
+        tag = "49zzap"
+    else:
+        manifest = pd.read_csv(PATH)
+        pd.testing.assert_frame_equal(manifest,schedule())
+        tag = "49zzak"
     rules = import_module("49zw_omissions")
-    for h in [block,3-block]:
-        dest = Path(f"results/exp49zzak_{h}.npz")
+    for h in (range(block,8,2) if paired else [block,3-block]):
+        dest = Path(f"results/exp{tag}_{h}.npz")
         if dest.exists():
             continue
         memory = np.zeros((2,len(edges.trace)))
         records,paths,obs,diag,traces,final = [],[],[],[],[],[]
-        for row in manifest[manifest.history==h].itertuples():
+        rows = list(manifest[manifest.history==h].itertuples())
+        if paired:
+            rows.extend(rows[-4:])
+        for t,row in enumerate(rows):
+            stay = paired and t>=len(rows)-4
+            if paired and t==len(rows)-8:
+                fork = memory.copy()
+                prior = {}
+            if paired and t==len(rows)-4:
+                memory = fork.copy()
             shared = np.array_equal(*memory)
-            target = row.initial ^ int(row.episode>=row.switch)
+            target = row.initial ^ int(row.episode>=row.switch and not stay)
             for j in (0,1):
                 if not j or not shared:
                     edges.trace = memory[j].copy()
@@ -40,6 +54,11 @@ def simulate(block,edges,trial,outcome):
                     chosen,vector,scores,x,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
                     contact,mn9,cbl,cbr = outcome(pose,goals,vector,target,row.episode==5)
                     sample = np.array(edges.log)
+                if paired and row.episode==row.switch:
+                    if stay:
+                        np.testing.assert_array_equal(edges.whole,prior[j])
+                    else:
+                        prior[j] = np.stack(edges.whole)
                 feedback = mn9 if not j else (-1 if contact<0 else 30*int(min(cbl,cbr)>0))
                 traces.append(memory[j].copy())
                 memory[j] = rules.update(memory[j],vector,feedback)

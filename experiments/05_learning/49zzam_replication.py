@@ -13,7 +13,8 @@ def load():
     pd.testing.assert_frame_equal(df,base.schedule(498000))
     assert len(df)==df.seed.nunique()==84
     for p in Path("docs").glob("49*-*.csv"):
-        if p.name.startswith("49zzam-"):
+        # These two follow-ups deliberately replay the frozen 49zzam seeds.
+        if p.name.startswith(("49zzam-", "49zzan-", "49zzao-")):
             continue
         if "seed" in pd.read_csv(p,nrows=0).columns:
             prior = pd.read_csv(p,usecols=["seed"])
