@@ -12,7 +12,15 @@
 | :--- | :--- |
 | [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
-| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. The live two-source pilot uses a supervised memory readout. Within-fly reversal and group experiments remain open. |
+| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. A live pilot reversed preference using a hand-built memory updated by taste. Biological learning and group experiments remain open. |
+
+### Reversing preference after an empty patch
+
+**Both simulated flies changed their choice one episode after the sugar moved.** In [the live taste pilot](docs/49zv-taste.md), each sequence began with empty memory. The source positions alternated. Sugar moved to the other odour after episode four. Both flies returned to the previously rewarded odour, found no sugar, then reached the new rewarded odour in all six remaining trials.
+
+![Patch reached and measured feeding-neuron spikes across both sequences](docs/49zv-taste.png)
+
+Each contact stimulated the simulated taste system. A hand-built memory stored the pursued odour pattern with a positive or negative sign based on MN9 activity. That trace persisted between episodes while the brain and body reset. These two paired sequences demonstrate an engineered response to experience. Whether the neural circuit can acquire this preference on its own remains open.
 
 ### Following a rewarded odour with live feedback
 
@@ -20,7 +28,7 @@
 
 ![Live approach to DM1 and DM4 in both source layouts](docs/49zs-live.png)
 
-The controller ranks two supervised memory scores, then steers with receptor activity from the selected channel. The four no-update trajectories reached a patch but did not change with the reward label. This pilot leaves open whether the fly can learn from food encounters or recognise a mixture without separate samples. [The larger recorded-response experiments](docs/49zq-replication.md) include controls and a reproducible failure on weak left-side DM4.
+The controller ranks two supervised memory scores, then steers with receptor activity from the selected channel. The four no-update trajectories reached a patch but did not change with the reward label. That earlier pilot used fixed reward histories and separate initial samples. [The larger recorded-response experiments](docs/49zq-replication.md) include controls and a reproducible failure on weak left-side DM4.
 
 ### Steering with two distinct odours
 

@@ -1,0 +1,135 @@
+"""49zv. Contact-contingent taste reinforcement across episodes."""
+import argparse
+import gc
+from importlib import import_module
+from pathlib import Path
+
+import numpy as np
+from brian2 import Hz, ms, seed, PoissonGroup, Synapses
+from protofly.connectome.known_neurons import FEEDING_MOTOR_NEURONS
+import ast
+
+loop = import_module("49zl_loop")
+OD = ("DM1", "DM4")
+
+
+def main(block):
+    brain = import_module("49l_replay")
+    mix = import_module("49r_mixture")
+    memory = import_module("49zt_encounters").Memory()
+    motor, pg, common = mix.lateral.prepare(brain, mix.add_common)
+    roots = np.array(sorted(brain.index))
+    ids, groups = import_module("49zu_pool").receptors(roots)
+    sides = [brain.ann.set_index("root_id").side.reindex(roots[brain.glom[o]]).to_numpy() for o in OD]
+    source = Path("experiments/00_connectome_validation/32_unlabelled_nt_diagnostic.py").read_text()
+    sugar = ast.literal_eval(next(node.value for node in ast.parse(source).body
+                                  if isinstance(node, ast.Assign) and
+                                  getattr(node.targets[0], "id", None) == "SUGAR_REFERENCE"))
+    targets = [brain.index[r] for r in sugar if r in brain.index]
+    assert len(targets) == 20
+    taste = PoissonGroup(len(targets), rates=0*Hz)
+    links = Synapses(taste, brain.neurons, model="w : volt", on_pre="v_post += w")
+    links.connect(i=np.arange(len(targets)), j=targets)
+    links.w = brain.DEFAULT_PARAMS["w_syn"]*250
+    brain.neurons.rfc[targets] = 0*ms
+    brain.net.add(taste, links)
+    mn9 = [brain.index[FEEDING_MOTOR_NEURONS["MN9"][s]] for s in ("left", "right")]
+    del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
+    gc.collect()
+    brain.net.store("start")
+    body = loop.Physics()
+
+    def stimulate(states, only=None):
+        shared = np.zeros(len(common))
+        for o, (near, right) in enumerate(states):
+            scale = 1 if near else .5
+            if only is not None and only != o:
+                scale = 0
+            side = ("left", "right")[right]
+            brain.pgs[OD[o]].rates = np.where(sides[o] == side, 100, 20)*scale*Hz
+            shared += np.where(common == side, 50, 10)*scale
+        pg.rates = shared*Hz
+
+    def observe(offset):
+        cells = np.asarray(brain.mon.i[offset:])
+        return np.bincount(cells, minlength=len(roots))
+
+    def trial(t):
+        sd, layout = 491001+t, t%2
+        goals = np.stack([loop.sources(layout), loop.sources(1-layout)])
+        body.reset()
+        brain.net.restore("start")
+        seed(sd)
+        order = [(t//2)%2, 1-(t//2)%2]
+        initial = [(0, layout), (0, 1-layout)]
+        observations = []
+        for o in order:
+            stimulate(initial, only=o)
+            brain.net.run(100*ms)
+            start = len(brain.mon.i)
+            brain.net.run(900*ms)
+            observations.append(np.bincount(groups, weights=observe(start)[ids]))
+        index, vector, scores = memory.choose(observations)
+        chosen = order[index]
+        direction = 1
+        pose = np.array([0., 0., 0., 1.])
+        walking, low, trace = True, 0, []
+        for t in range(48):
+            if t % 2 == 0:
+                states = [loop.sense(pose, goal) for goal in goals]
+                stimulate(states)
+                offset = len(brain.mon.i)
+                brain.net.run(100*ms)
+                counts = observe(offset)
+                cells = np.asarray(brain.mon.i[offset:])
+                times = np.asarray(brain.mon.t[offset:]/ms)
+                walk = np.histogram(times[np.isin(cells, motor[2:])],
+                                    [2000+t*50, 2050+t*50, 2100+t*50])[0]
+                assert walk.sum() == counts[motor[2:]].sum()
+                diff = []
+                for o in (0, 1):
+                    identity = counts[brain.glom[OD[o]]]
+                    diff.append(identity[sides[o] == "left"].mean()-identity[sides[o] == "right"].mean())
+                if diff[chosen]:
+                    direction = int(np.sign(diff[chosen]))
+            count = walk[t%2]
+            low = low+1 if count < 2 else 0
+            walking = bool((walking and low < 2) or count >= 4)
+            pose = body.advance((direction*.8, walking))
+            distances = np.linalg.norm(goals-pose[:2], axis=1)
+            trace.append([50*(t+1), *states[0], *states[1], *diff, direction, count, int(walking),
+                          *pose, *distances])
+            if distances.min() <= 5:
+                break
+        return chosen, vector, scores, observations, trace, pose, goals, order
+
+    path = Path(f"results/exp49zv_{block}.npz")
+    if path.exists():
+        return
+    records, samples, trajectories = [], [], []
+    for t in range(8):
+        chosen, vector, scores, obs, trace, pose, goals, order = trial(t)
+        sugar_odor = block ^ int(t >= 4)
+        d = np.linalg.norm(goals-pose[:2], axis=1)
+        contact = int(d.argmin()) if d.min() <= 5 else -1
+        spikes = -1
+        if contact >= 0:
+            stimulate([loop.sense(pose, goal) for goal in goals])
+            taste.rates = (100 if contact == sugar_odor else 0)*Hz
+            brain.net.run(100*ms)
+            offset = len(brain.mon.i)
+            brain.net.run(900*ms)
+            spikes = int(observe(offset)[mn9].sum())
+            memory.contact(vector, spikes)
+        records.append([block, t+1, 491001+t, t%2, order[0], sugar_odor, chosen, contact, spikes,
+                        len(trace)*50, min(row[13] for row in trace), *scores])
+        samples.append(obs)
+        trajectories.extend([[block, t+1, *row] for row in trace])
+        print(records[-1], flush=True)
+    np.savez_compressed(path, records=records, samples=samples, trajectories=trajectories)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--block", type=int, required=True, choices=[0, 1])
+    main(parser.parse_args().block)

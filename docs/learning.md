@@ -4,6 +4,16 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## Learning across encounters · 49zt–v
+
+| Test | Outcome |
+|---|---|
+| [49zt · KC memory](49zt-encounters.md) | Failed. The trace favoured a different odour on the familiar side in 179/220 comparisons. |
+| [49zu · Receptor pooling](49zu-pooling.md) | Late acquisition and reversal each reached 78/80 contacts with recorded taste responses. |
+| [49zv · Live taste](49zv-taste.md) | Two sequences learned from actual simulated MN9 output after contact. Each reversed one episode after an unexpected omission. Scored acquisition and reversal each reached 6/6. |
+
+These episodes use an external signed trace and an explicit omission rule. They do not establish native KC synaptic learning.
+
 ## From steering to patch entry · 49zl–s
 
 Each patch has a 5 mm radius. Entry is measured from the thorax at 50 ms intervals. No food consumption or retention is inferred. The earlier series used a continuously simulated body with a lookup table of recorded brain responses. The live pilots advance Brian2 between movement blocks.
