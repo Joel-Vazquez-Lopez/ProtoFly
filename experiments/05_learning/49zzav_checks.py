@@ -52,3 +52,33 @@ def test_contact_replay():
     result = mod.replay(obs,events)
     pd.testing.assert_frame_equal(result,pd.read_csv("docs/49zzaw-crossings.csv"))
     pd.testing.assert_frame_equal(mod.summarize(result),pd.read_csv("docs/49zzaw-summary.csv"))
+
+
+def test_recurrent_release():
+    mod = import_module("49zzax_recurrent")
+    df = pd.read_csv("docs/49zzax-results.csv")
+    pd.testing.assert_frame_equal(mod.score(df),pd.read_csv("docs/49zzax-summary.csv"))
+    assert ((df.relay>0)==df.sugar.astype(bool)).all()
+    prior = pd.read_csv("docs/49zzah-cells.csv")
+    counts = prior.groupby(["history","arm"]).spikes.sum()
+    np.testing.assert_array_equal(df.set_index(["history","arm"]).old_pam.sort_index(),counts)
+    cuts = pd.read_csv("docs/49zzax-inputs.csv")
+    assert len(cuts)==19 and (cuts.weight_mv<0).all()
+    assert df.first_ms.isna().eq(df.relay==0).all()
+
+
+def test_pam_voltage():
+    df = pd.read_csv("docs/49zzay-voltage.csv")
+    events = pd.read_csv("docs/49zzay-events.csv")
+    obs = pd.read_csv("docs/49zzax-results.csv").query("sugar==1")
+    np.testing.assert_array_equal(df.spikes,events.groupby("history").size())
+    np.testing.assert_array_equal(df.spikes,obs.relay)
+    np.testing.assert_allclose(df.first_ms,obs.first_ms+1.9)
+    np.testing.assert_allclose(df.observed,df.predicted,rtol=0,atol=1e-6)
+    np.testing.assert_allclose(df.release_mean-df.base_mean,df.delta,atol=1e-10)
+    np.testing.assert_allclose(df.direct+df.residual,df.delta,atol=1e-10)
+    a,b = np.exp(-.1/20),np.exp(-.1/5)
+    for r in df.itertuples():
+        n = 10000-np.rint(events[events.history==r.history].ms.to_numpy()*10)-19
+        expected = r.weight_mv*(a*(1-a**n)/(1-a)-b*(1-b**n)/(1-b)).sum()/30000
+        np.testing.assert_allclose(expected,r.direct,atol=1e-10)
