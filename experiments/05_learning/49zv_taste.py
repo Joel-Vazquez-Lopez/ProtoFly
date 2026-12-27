@@ -14,7 +14,10 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False):
+         stay=False, full_stay=False, randomized=False):
+    if randomized:
+        assert not any((synaptic, kc, spikes, control, strong, fresh, right_only, stay, full_stay))
+        spikes = strong = fresh = right_only = True
     if stay or full_stay:
         assert right_only and not control and not (stay and full_stay)
     if right_only:
@@ -87,8 +90,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         cells = np.asarray(brain.mon.i[offset:])
         return np.bincount(cells, minlength=len(roots))
 
-    def trial(t):
-        sd, layout = first_seed+t, t%2
+    def trial(sd, layout, first_odor):
         goals = np.stack([loop.sources(layout), loop.sources(1-layout)])
         body.reset()
         if synaptic:
@@ -99,7 +101,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         if kc:
             edges.apply()
         seed(sd)
-        order = [(t//2)%2, 1-(t//2)%2]
+        order = [first_odor, 1-first_odor]
         initial = [(0, layout), (0, 1-layout)]
         observations, integrated = [], []
         for o in order:
@@ -162,6 +164,28 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
                 break
         return chosen, vector, scores, observations, trace, pose, goals, order
 
+    def outcome(pose, goals, vector, sugar_odor, omitted):
+        d = np.linalg.norm(goals-pose[:2], axis=1)
+        contact = int(d.argmin()) if d.min() <= 5 else -1
+        spikes = -1
+        if contact >= 0 and not control:
+            stimulate([loop.sense(pose, goal) for goal in goals])
+            taste.rates = (100 if contact == sugar_odor and not omitted else 0)*Hz
+            brain.net.run(100*ms)
+            offset = len(brain.mon.i)
+            brain.net.run(900*ms)
+            spikes = int(observe(offset)[mn9].sum())
+            if kc:
+                edges.contact(vector, spikes)
+            elif synaptic:
+                readout.strength[:] = rule.update(np.array(readout.strength[:]), vector[groups], spikes)
+            else:
+                memory.contact(vector, spikes)
+        return contact, spikes
+
+    if randomized:
+        return import_module("49zzp_schedule").simulate(block, edges, trial, outcome)
+
     tag = "49zzf" if strong else "49zzc_control" if control else "49zzc" if spikes else "49zza" if kc else "49zx" if synaptic else "49zv"
     if fresh:
         tag = ("49zzl" if right_only else "49zzh") + ("_control" if control else "")
@@ -188,25 +212,10 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
                     edges.contact(vector, int(row[8]))
         episodes = range(start, 12)
     for t in episodes:
-        chosen, vector, scores, obs, trace, pose, goals, order = trial(t)
+        chosen, vector, scores, obs, trace, pose, goals, order = trial(first_seed+t, t%2, (t//2)%2)
         sugar_odor = block if stay or full_stay else block ^ int(t >= (7+block if extended else 4))
         omitted = extended and t == 4
-        d = np.linalg.norm(goals-pose[:2], axis=1)
-        contact = int(d.argmin()) if d.min() <= 5 else -1
-        spikes = -1
-        if contact >= 0 and not control:
-            stimulate([loop.sense(pose, goal) for goal in goals])
-            taste.rates = (100 if contact == sugar_odor and not omitted else 0)*Hz
-            brain.net.run(100*ms)
-            offset = len(brain.mon.i)
-            brain.net.run(900*ms)
-            spikes = int(observe(offset)[mn9].sum())
-            if kc:
-                edges.contact(vector, spikes)
-            elif synaptic:
-                readout.strength[:] = rule.update(np.array(readout.strength[:]), vector[groups], spikes)
-            else:
-                memory.contact(vector, spikes)
+        contact, spikes = outcome(pose, goals, vector, sugar_odor, omitted)
         records.append([block, t+1, first_seed+t, t%2, order[0], sugar_odor, chosen, contact, spikes,
                         len(trace)*50, min(row[13] for row in trace), *scores])
         samples.append(obs)
@@ -228,6 +237,7 @@ if __name__ == "__main__":
     parser.add_argument("--right-only", action="store_true")
     parser.add_argument("--stay", action="store_true")
     parser.add_argument("--full-stay", action="store_true")
+    parser.add_argument("--randomized", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay)
+         args.stay, args.full_stay, args.randomized)

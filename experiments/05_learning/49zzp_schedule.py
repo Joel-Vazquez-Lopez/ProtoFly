@@ -26,3 +26,37 @@ def load():
 if __name__ == "__main__":
     schedule().to_csv(PATH, index=False)
     print(load().groupby("history").head(1))
+
+
+def simulate(block, edges, trial, outcome):
+    """Two workers process 0 then 3, or 1 then 2, balancing total steps."""
+    schedule_df = load()
+    for h in [block, 3-block]:
+        dest = Path(f"results/exp49zzp_{h}.npz")
+        if dest.exists():
+            continue
+        rows = list(schedule_df[schedule_df.history == h].itertuples())
+        split = rows[0].switch-1
+        edges.trace.fill(0.)
+        edges.log.clear()
+        records, samples, trajectories, traces = [], [], [], []
+        for arm, episodes in [("prefix", rows[:split]), ("move", rows[split:]), ("stay", rows[split:])]:
+            if arm == "move":
+                fork = edges.trace.copy()
+            if arm == "stay":
+                edges.trace = fork.copy()
+            for row in episodes:
+                traces.append(edges.trace.copy())
+                chosen, vector, scores, obs, path, pose, goals, order = trial(row.seed, row.layout, row.first)
+                target = row.initial ^ int(arm == "move")
+                contact, mn9 = outcome(pose, goals, vector, target, row.episode == 5)
+                idx = len(records)
+                records.append([row.episode, row.seed, row.layout, order[0], target, chosen, contact, mn9,
+                                50*len(path), min(r[13] for r in path), *scores])
+                samples.append(obs)
+                trajectories.extend([[idx, row.episode, *r] for r in path])
+                print(h, arm, records[-1], flush=True)
+        tmp = dest.with_suffix(".partial.npz")
+        np.savez_compressed(tmp, records=records, samples=samples, diagnostics=edges.log,
+                            trajectories=trajectories, traces=traces)
+        tmp.replace(dest)
