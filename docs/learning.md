@@ -15,7 +15,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzaj · Bilateral CB0573](49zzaj-taste-check.md) | Detected 8/8 sugar contacts, including one MN9 miss. No positives on 8 omissions or 232 sniff windows. |
 | [49zzak · Live taste comparison](49zzak-live.md) | Both policies agreed on 42/42 contacts across four new histories. 11/12 acquisition, 4/4 returns and 8/8 late moves. No advantage. |
 | [49zzal · Stay control](49zzal-stay.md) | Original reward reached 16/16 times. Both branches correct on 8/8 late pairs. Move outcomes known before planning. |
-| [49zzam · Independent replication](49zzam-replication.md) | Plan locked. No results yet. |
+| [49zzam · Independent replication](49zzam-replication.md) | 12/16 late pairs overall but 5/8 initially DM1. Failed the six required in each group. |
+| [49zzan · Selected taste rescue](49zzan-taste.md) | CB0573 corrected both missed rewards and rescued one late choice. Original replication remains failed. |
+| [49zzao · Matched side swap](49zzao-layout.md) | DM1 scored 20/20 left and 11/20 right. Two right MBON09 terms dominated the shift for both odours. |
+| [49zzap · Fresh taste comparison](49zzap-live.md) | Plan and schedules frozen. Results pending. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -31,7 +34,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (96 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (99 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

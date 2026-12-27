@@ -20,7 +20,7 @@
 
 ![Contact outcomes before and after the hidden switch](docs/49zzw-contacts.png)
 
-In [four subsequent histories](docs/49zzak-live.md), all four returned after an empty patch. When sugar moved, two found it after one more episode and two after two. In the [matched stay controls](docs/49zzal-stay.md), all 16 contacts remained on the original reward. Both branches succeeded on 8/8 late comparisons. The stay controls were planned after seeing the move results, so an [independent replication](docs/49zzam-replication.md) is planned.
+In [four subsequent histories](docs/49zzak-live.md), all four returned after an empty patch. When sugar moved, two found it after one more episode and two after two. In the [matched stay controls](docs/49zzal-stay.md), all 16 contacts remained on the original reward. Both branches succeeded on 8/8 late comparisons. The stay controls were planned after seeing the move results. The [independent replication](docs/49zzam-replication.md) reached 12/16 late pairs but missed its minimum for histories starting on DM1 (5/8). In [matched position swaps](docs/49zzao-layout.md), DM1 won 20/20 choices on the left and 11/20 on the right.
 
 ### Where does the DM1 signal weaken?
 

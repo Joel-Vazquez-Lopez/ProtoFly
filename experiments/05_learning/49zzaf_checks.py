@@ -109,3 +109,49 @@ def test_independent_schedule():
         offset = part.episode if part.episode.max()==6 else part.episode-part.switch
         assert part.groupby(["initial",offset]).size().eq(4).all()
         assert part.groupby(["initial",offset,"first","layout"]).size().eq(1).all()
+
+
+def test_replication_and_taste_intervention():
+    d = pd.read_csv("docs/49zzam-results.csv",float_precision="round_trip")
+    pairs,summary,gates = import_module("49zzw_report").metrics(d)
+    assert [k for k,v in gates.items() if not v]==["both_directions"]
+    pd.testing.assert_frame_equal(pairs.rename_axis(columns=None),pd.read_csv("docs/49zzam-pairs.csv"))
+    assert len(summary)==8
+    test = import_module("49zzan_taste")
+    rows = pd.read_csv("docs/49zzan-results.csv",float_precision="round_trip")
+    paths = pd.read_csv("docs/49zzan-paths.csv",float_precision="round_trip")
+    with np.load("docs/49zzan-replay.npz") as a:
+        assert test.audit(rows,paths,dict(a))
+
+
+def test_opposite_layout():
+    test = import_module("49zzao_layout")
+    with np.load("docs/49zzao-counts.npz") as a:
+        out,c = test.compare(test.records(),a["diag"][:,:,1:])
+    assert len(out)==40
+    pd.testing.assert_frame_equal(out.rename_axis("row"),pd.read_csv("docs/49zzao-results.csv",index_col="row"))
+    np.testing.assert_allclose(c,pd.read_csv("docs/49zzao-contributions.csv",index_col="row"),atol=1e-7)
+
+
+def test_paired_taste_forks(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    plan = import_module("49zzap_live")
+    manifest = plan.load()
+    live = import_module("49zzak_live")
+    monkeypatch.setattr(plan,"load",lambda:manifest)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path/"results").mkdir()
+    edges = SimpleNamespace(trace=np.zeros(2),log=[],whole=[])
+    def trial(seed,layout,first):
+        edges.log.extend([[0],[1]])
+        edges.whole.extend([edges.trace.copy(),edges.trace.copy()])
+        return 0,np.array([1.,0.]),[1.,0.],[],[[0]*14],None,None,None
+    def outcome(pose,goals,vector,target,omitted):
+        return 0,0,1,1
+    live.simulate(0,edges,trial,outcome,paired=True)
+    for h in range(0,8,2):
+        with np.load(f"results/exp49zzap_{h}.npz") as r:
+            x = r["traces"]
+            np.testing.assert_array_equal(x[-16:-14],x[-8:-6])
+            assert x[-8,0]<0<x[-7,0]
+            assert r["records"][:2,-1].all() and not r["records"][2:,-1].any()
