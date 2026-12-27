@@ -1,0 +1,11 @@
+# 49zzaq · Can the spike reader ignore position without using a side label?
+
+## Plan before calibration
+
+The matched 49zzao probe found similar leftward shifts for both odours, dominated by two right MBON09 terms. The earlier 49zzv side offset failed. Use only the historical 49zzy training archive (26 seeds, two training assignments, two sides, two odours) to estimate the mean left-minus-right count vector d on the 15 right MBONs. Report the two MBON09 contributions per odour and per historical bank. Use the fixed 49zzg right reader b and the population standard deviations s floored at one. Find the smallest change in standardized coefficients that sets the mean positional score difference to zero. Set b' = b − (b·d)(d/s²) / sum((d/s)²). Keep left coefficients zero. No side, assignment, target or layout at inference. No refitting or sign-based selection.
+
+Hold out each historical bank in turn (6, 10, 10 seeds). Require pooled RMS of same-odour left minus right score to fall by ≥10%, no bank to worsen by >10%, and no decrease in total correct opposite-side historical choices for either target. Freeze full-bank coefficients before live-record evaluation. Report all outcomes even if the historical gate fails.
+
+Evaluate 49zzw and 49zzam separately, plus the 40 matched 49zzao pairs. These are development observations. For each balanced cohort require ≥17/20 early decisions per odour, no loss per odour relative to the old reader, ≥3/4 returns per initial assignment with no net loss, ≥12/16 jointly correct late pairs, ≥6/8 by initial assignment, ≥1 per history and no fewer late pairs than originally. On 49zzao require at least 15/20 correct right DM1, ≥19/20 left DM1 and ≥19/20 per DM4 side. Ties fail.
+
+For transfer use 49zzap policy 0 after its full audit, with identical balanced criteria and at least one net gain across early choices and late pairs. Initial partial worker logs from histories 0 and 1 were visible at planning. These are repeated decisions under the original policy. Require every gate before any live reader change. A failure leaves the existing reader untouched. The concurrent taste comparison remains independent of this analysis.
