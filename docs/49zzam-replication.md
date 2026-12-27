@@ -20,3 +20,23 @@ for block in 0 1; do
 done
 .venv/bin/python "$D/49zzam_replication.py"
 ```
+
+## Results
+
+**Failed one gate.** All eight histories had at least one successful late pair. The combined score reached 12/16, but histories initially rewarded on DM1 scored 5/8 against a required 6/8. Those initially rewarded on DM4 scored 7/8. Initial reward groups include both move and stay branches. They do not identify which odour was missed. Defer the second switch.
+
+| Measure | Observed |
+|---|---:|
+| Acquisition | 21/24 |
+| Omission | 6/8 |
+| Immediate return | 7/8 (DM1 3/4, DM4 4/4) |
+| Last before switch | 7/8 |
+| Taste | 114/116, 16/16 at fork |
+| Chosen patch reached | 116/116 |
+| Minimum upright | 0.909 |
+
+Fork equivalence, score, trace and path audits passed. On episodes 2–6 DM1 scored 10/10 left and 4/10 right (3/5 right first, 1/5 right second). DM4 scored 5/5 in all four cells. These are repeated decisions across eight histories. The side pattern requires matched verification.
+
+Both taste errors followed correct sugar contacts at offset +1. History 5 stay produced 24 MN9 spikes and missed its next choice. History 7 move produced 28 and made both late choices correctly. See [the intervention](49zzan-taste.md).
+
+[Episodes](49zzam-results.csv) · [Pairs](49zzam-pairs.csv) · [Histories](49zzam-summary.csv) · [Physical paths](49zzam-traces.csv) · [Replay](49zzam-replay.npz)
