@@ -1,4 +1,4 @@
-row,history,episode,arm,seed,sugar,original,projected
+row,history,episode,arm,source_seed,sugar,original,projected
 0,0,1,prefix,498101,0,-0.28074785784324385,-0.2919819778285653
 1,0,2,prefix,498102,0,-0.15390959369982726,-0.007132974405918591
 2,0,3,prefix,498103,0,0.006698343564800979,0.09006259216930287

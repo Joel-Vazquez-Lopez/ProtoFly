@@ -5,23 +5,30 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots):
+    def __init__(self,brain,roots,relays=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
-        self.ids = brain.idx(brain.ann.cell_type.astype(str).str.startswith("PAM"))
+        self.relays = relays
+        if relays:
+            selected = pd.read_csv("docs/49zzar-summary.csv").root.to_numpy()
+            self.ids = np.searchsorted(roots,selected)
+            np.testing.assert_array_equal(roots[self.ids],selected)
+        else:
+            self.ids = brain.idx(brain.ann.cell_type.astype(str).str.startswith("PAM"))
         self.roots = roots[self.ids]
         self.side = brain.ann.set_index("root_id").side.loc[self.roots].fillna("unknown").astype(str).to_numpy(dtype=str)
         self.types = brain.typ.loc[self.roots].to_numpy(dtype=str)
         self.threshold = float(brain.DEFAULT_PARAMS["v_th"]/mV)
-        self.monitor = StateMonitor(brain.neurons,"v",record=self.ids,when="after_groups",dt=1*ms)
+        self.monitor = StateMonitor(brain.neurons,["v","not_refractory"] if relays else "v",
+                                    record=self.ids,when="after_groups",dt=(.1 if relays else 1)*ms)
         brain.net.add(self.monitor)
-        print("PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
+        print("relays" if relays else "PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
     def simulate(self,histories,edges,trial,outcome,check=False):
         from brian2 import mV,ms
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h in histories:
-            tag = "49zzaj" if check else "49zzah"
+            tag = "49zzas" if self.relays else "49zzaj" if check else "49zzah"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -52,9 +59,19 @@ class RewardMonitor:
                     cells = np.asarray(self.brain.mon.i[start:])
                     early.append(np.bincount(cells[times<1000],minlength=len(self.brain.index)))
                     whole.append(np.bincount(cells[times>=1000],minlength=len(self.brain.index)))
-                    np.testing.assert_allclose(self.monitor.t[-900:]/ms,end_ms+np.arange(100,1000),atol=1e-6)
-                    signals.append(np.array(self.monitor.v[:,-900:]/mV))
+                    n = 9000 if self.relays else 900
+                    np.testing.assert_allclose(self.monitor.t[-n:]/ms,end_ms+100+np.arange(n)*(900/n),rtol=0,atol=1e-6)
+                    value = np.array(self.monitor.v[:,-n:]/mV)
+                    if self.relays:
+                        ready = np.asarray(self.monitor.not_refractory[:,-n:],dtype=bool)
+                        crossings = ((value>self.threshold)&ready).sum(1)
+                        np.testing.assert_array_equal(crossings,whole[-1][self.ids])
+                    signals.append(value)
                     print(h,row.arm,mn9,"verified",flush=True)
+            if self.relays:
+                with np.load(f"results/exp49zzah_{h}.npz") as original:
+                    np.testing.assert_array_equal(early,original["early"])
+                    np.testing.assert_array_equal(whole,original["whole"])
             np.savez_compressed(dest,v=signals,early=early,whole=whole,indices=self.ids,
                                 roots=self.roots,side=self.side,types=self.types,threshold=self.threshold)
 

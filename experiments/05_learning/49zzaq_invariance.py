@@ -99,7 +99,7 @@ def balanced(tag,model):
     ok = (b.dm1>=max(17,a.dm1) and b.dm4>=max(17,a.dm4) and min(b.return1,b.return4)>=3 and
           b.return1+b.return4>=a.return1+a.return4 and min(b.late1,b.late4)>=6 and b.minimum>=1 and
           b.late1+b.late4>=a.late1+a.late4 and (tag!="49zzap" or gain>=1))
-    out = df[["history","episode","arm","seed","sugar"]].copy()
+    out = df[["history","episode","arm","seed","sugar"]].rename(columns={"seed":"source_seed"})
     out[["original","projected"]] = scores
     return summary,out,ok
 
@@ -116,7 +116,7 @@ def swapped(model):
     right = np.where(df.target_side.to_numpy()[:,None]==0,other,m)
     ref = pd.read_csv("docs/49zzao-results.csv")
     np.testing.assert_allclose(np.c_[left[:,0],right[:,0]],ref[["left","right"]],atol=1e-7)
-    out = df[["history","seed","sugar"]].copy()
+    out = df[["history","seed","sugar"]].rename(columns={"seed":"source_seed"})
     out[["old_left","new_left","old_right","new_right"]] = np.c_[left,right]
     counts = (out.iloc[:,3:]>0).groupby(out.sugar).sum()
     return out,counts,counts.new_left.min()>=19 and counts.new_right[0]>=15 and counts.new_right[1]>=19
