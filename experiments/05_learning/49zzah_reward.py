@@ -24,11 +24,11 @@ class RewardMonitor:
         brain.net.add(self.monitor)
         print("relays" if relays else "PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
-    def simulate(self,histories,edges,trial,outcome,check=False):
+    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False):
         from brian2 import mV,ms
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
         for h in histories:
-            tag = "49zzas" if self.relays else "49zzaj" if check else "49zzah"
+            tag = "49zzau" if baseline else "49zzas" if self.relays else "49zzaj" if check else "49zzah"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -66,12 +66,20 @@ class RewardMonitor:
                         ready = np.asarray(self.monitor.not_refractory[:,-n:],dtype=bool)
                         crossings = ((value>self.threshold)&ready).sum(1)
                         np.testing.assert_array_equal(crossings,whole[-1][self.ids])
+                    if baseline:
+                        assert self.relays
+                        np.testing.assert_allclose(self.monitor.t[-12000:]/ms,end_ms-200+np.arange(12000)*.1,rtol=0,atol=1e-6)
+                        value = np.array(self.monitor.v[:,-12000:]/mV)
                     signals.append(value)
                     print(h,row.arm,mn9,"verified",flush=True)
             if self.relays:
                 with np.load(f"results/exp49zzah_{h}.npz") as original:
                     np.testing.assert_array_equal(early,original["early"])
                     np.testing.assert_array_equal(whole,original["whole"])
+            if baseline:
+                np.testing.assert_array_equal(signals[0][:,:2000],signals[1][:,:2000])
+                with np.load(f"results/exp49zzas_{h}.npz") as prior:
+                    np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
             np.savez_compressed(dest,v=signals,early=early,whole=whole,indices=self.ids,
                                 roots=self.roots,side=self.side,types=self.types,threshold=self.threshold)
 

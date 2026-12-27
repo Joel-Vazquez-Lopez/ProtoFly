@@ -7,7 +7,7 @@ Last updated 27 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzao). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzau). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -56,4 +56,6 @@ Last updated 27 December 2026.
 
 [49zzah](49zzah-reward.md) found background PAM spikes at physical contacts but no reliable sugar response. On [719 selected routes](49zzai-taste-paths.md), nine first relays carried taste information and none passed through step two. Reliable upstream taste detection and native dopamine recruitment are separate milestones.
 
-[49zzaj](49zzaj-taste-check.md) found reliable bilateral CB0573 taste responses. On [four new live histories](49zzak-live.md) its labels agreed with MN9 on all 42 contacts. [Stay controls](49zzal-stay.md) passed 8/8 late comparisons. The [independent replication](49zzam-replication.md) failed one directional criterion. [Selected taste replays](49zzan-taste.md) rescued one late choice. [Layout swaps](49zzao-layout.md) implicated two MBON09 score contributions. [49zzap](49zzap-live.md) tests taste alone on fresh paired histories.
+[49zzaj](49zzaj-taste-check.md) found reliable bilateral CB0573 taste responses. On [four new live histories](49zzak-live.md) its labels agreed with MN9 on all 42 contacts. [Stay controls](49zzal-stay.md) passed 8/8 late comparisons. The [independent replication](49zzam-replication.md) failed one directional criterion. [Selected taste replays](49zzan-taste.md) rescued one late choice. [Layout swaps](49zzao-layout.md) implicated two MBON09 score contributions. [49zzap](49zzap-live.md) failed the same DM1 return criterion under both taste rules. [Both errors reversed](49zzat-return.md) when DM1 moved to the left. The [position correction](49zzaq-invariance.md) cost accuracy elsewhere. Keep the existing controller and defer a second change.
+
+[49zzar–au](49zzau-baseline.md) localized a separate reward bottleneck. Six silent taste relays responded electrically to sugar but began well below threshold. [49zzav](49zzav-balance.md) will trace their pre-contact inputs.

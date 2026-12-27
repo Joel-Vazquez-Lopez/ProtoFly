@@ -34,7 +34,7 @@ The [earlier four histories](docs/49zzp-random.md) had 8/8 successful late compa
 
 ### Does sugar activate the reward pathway?
 
-In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. The current controller still uses a feeding neuron to detect reward.
+In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. [Six silent relays](docs/49zzau-baseline.md) responded electrically to sugar but began far below firing threshold. A [fresh test of two taste rules](docs/49zzap-live.md) found that perfect taste detection still left two of four DM1 returns wrong. The controller retains the original feeding-neuron rule.
 
 ### Can the fly choose from spikes alone?
 

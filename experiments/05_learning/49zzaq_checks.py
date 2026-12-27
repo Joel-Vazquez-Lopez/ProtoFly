@@ -75,3 +75,12 @@ def test_return_swap():
     with np.load("docs/49zzap-replay.npz") as a, np.load("docs/49zzat-counts.npz") as b:
         out = mod.compare(a["diag"][df.index,:,1:],b["swapped"])
     pd.testing.assert_frame_equal(out.rename_axis("row"),pd.read_csv("docs/49zzat-results.csv",index_col="row"))
+
+
+def test_approach_voltage():
+    data = pd.read_csv("docs/49zzau-pairs.csv")
+    out = import_module("49zzau_baseline").summary(data)
+    pd.testing.assert_frame_equal(out,pd.read_csv("docs/49zzau-summary.csv"))
+    late = pd.read_csv("docs/49zzas-voltage.csv")
+    ref = late.pivot(index=["root","history"],columns="sugar",values="mean_mv")
+    np.testing.assert_allclose(data.sort_values(["root","history"])[["empty","sugar"]],ref,atol=1e-10)

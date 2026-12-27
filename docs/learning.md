@@ -18,7 +18,13 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzam · Independent replication](49zzam-replication.md) | 12/16 late pairs overall but 5/8 initially DM1. Failed the six required in each group. |
 | [49zzan · Selected taste rescue](49zzan-taste.md) | CB0573 corrected both missed rewards and rescued one late choice. Original replication remains failed. |
 | [49zzao · Matched side swap](49zzao-layout.md) | DM1 scored 20/20 left and 11/20 right. Two right MBON09 terms dominated the shift for both odours. |
-| [49zzap · Fresh taste comparison](49zzap-live.md) | Plan and schedules frozen. Results pending. |
+| [49zzap · Fresh taste comparison](49zzap-live.md) | CB0573 corrected one taste error but lost one acquisition. Both reached 14/16 late pairs and failed DM1 return at 2/4. |
+| [49zzaq · Position projection](49zzaq-invariance.md) | The right DM1 gain came with an equal left loss in swaps. Fresh transfer lost DM4 accuracy and a late pair. |
+| [49zzar · Relay input](49zzar-relays.md) | Six silent relays received consistent net input shifts. |
+| [49zzas · Voltage](49zzas-voltage.md) | All six showed a subthreshold sugar response. |
+| [49zzat · Return position](49zzat-return.md) | Both DM1 misses reversed on the left. One correct DM1 return failed on the right. |
+| [49zzau · Approach voltage](49zzau-baseline.md) | The six relays retained 83–95% of their average threshold gap during sugar. |
+| [49zzav · Input balance](49zzav-balance.md) | Plan locked for event-level attribution before contact. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -34,7 +40,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (99 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (105 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
