@@ -16,10 +16,20 @@ def panel():
     return swaps
 
 
-def connect(brain,roots,taste,links,targets):
+def subtype_roots(typ):
+    d = pd.read_csv("docs/49zzbm-coverage.csv").sort_values("root_id")
+    pool = d[(d.cell_type==typ)&(d.signed_outputs>0)]
+    selected = [k for side in ["left","right"] for k in pool[pool.side==side].root_id.head(6)]
+    assert len(set(selected))==12
+    return selected
+
+
+def connect(brain,roots,taste,links,targets,subtype=None):
     from brian2 import Synapses
     swaps = panel()
     new = [brain.index[swaps.get(roots[k],roots[k])] for k in targets]
+    if subtype:
+        new = [brain.index[k] for k in subtype_roots(subtype)]
     old = brain.neurons.rfc[targets].copy()
     new_links = Synapses(taste,brain.neurons,model="w : volt",on_pre="v_post += w")
     new_links.connect(i=np.arange(len(new)),j=new)
@@ -29,7 +39,7 @@ def connect(brain,roots,taste,links,targets):
         links.w = 0*brain.DEFAULT_PARAMS["w_syn"]
         new_links.w = brain.DEFAULT_PARAMS["w_syn"]*250
         brain.neurons.rfc[targets] = old
-        brain.neurons.rfc[new] = 0*old
+        brain.neurons.rfc[new] = 0*old[:len(new)]
     return switch
 
 

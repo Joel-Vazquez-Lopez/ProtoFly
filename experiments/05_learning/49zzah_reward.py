@@ -24,13 +24,13 @@ class RewardMonitor:
         brain.net.add(self.monitor)
         print("relays" if relays else "PAM",len(self.ids),np.unique(self.side,return_counts=True),flush=True)
 
-    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False,bilateral=False):
+    def simulate(self,histories,edges,trial,outcome,check=False,baseline=False,bilateral=False,subtype=None):
         from brian2 import mV,ms
         df = pd.read_csv("docs/49zzw-results.csv",float_precision="round_trip")
-        for h in histories:
+        for h in (range(8) if subtype else histories):
             tag = "49zzau" if baseline else "49zzas" if self.relays else "49zzaj" if check else "49zzah"
             if bilateral:
-                tag = "49zzbn"
+                tag = "49zzbn" if not subtype else f"49zzbp_{subtype}"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -40,6 +40,9 @@ class RewardMonitor:
                 assert rows.episode.tolist()==[2,5] and rows.delivered.tolist()==[True,False]
             else:
                 assert rows.arm.tolist()==["move","stay"] and rows.delivered.sum()==1
+            if subtype:
+                rows = rows[rows.delivered]
+                assert len(rows)==1 and rows.episode.iloc[0]!=5
             signals,early,whole = [],[],[]
             feeding = []
             with np.load(f"results/exp49zzw_{h}.npz") as r:

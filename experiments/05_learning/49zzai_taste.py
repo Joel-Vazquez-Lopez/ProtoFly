@@ -6,7 +6,7 @@ import pandas as pd
 from scipy.sparse import csr_matrix
 
 
-def graph():
+def graph(stimulus=None):
     with np.load("results/exp49j.npz") as g:
         roots,u,v,w = (g[k] for k in ("roots","pre","post","signed"))
         cut = np.isin(roots[u],[720575940622161366,720575940620541099]) & np.isin(v,g["walking"])
@@ -21,7 +21,7 @@ def graph():
     source = Path("experiments/00_connectome_validation/32_unlabelled_nt_diagnostic.py").read_text()
     sugar = ast.literal_eval(next(node.value for node in ast.parse(source).body
                                   if isinstance(node,ast.Assign) and getattr(node.targets[0],"id",None)=="SUGAR_REFERENCE"))
-    starts = set(np.flatnonzero(np.isin(roots,sugar)))
+    starts = set(np.flatnonzero(np.isin(roots,sugar if stimulus is None else stimulus)))
     assert len(starts)==20
     mask = (w>=5)&~kc[u]
     mat = csr_matrix((w[mask],(u[mask],v[mask])),shape=(len(roots),)*2)
