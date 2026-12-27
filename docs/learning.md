@@ -18,6 +18,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzi · Reduced readers](49zzi-sparse.md) | The right-only reader qualified offline. Both three-cell variants missed one omission or return. |
 | [49zzj · Sensory calibration](49zzj-residual.md) | Two baseline corrections reduced variability but failed the decision criteria. |
 | [49zzk · Taste sensitivity](49zzk-taste.md) | A retrospective threshold of 17 corrected the last drive error in a fixed replay. |
+| [49zzl · Right-side live choice](49zzl-right.md) | 11/11 acquisition and late contacts, 6/11 control. One missed return failed the overall test. The candidate taste threshold of 17 produced a false positive. |
+| [49zzm · Same observations](49zzm-decisions.md) | Both right and full scores gave 11/11 on 49zzl. Consistent interference from left MBONs failed its test. |
+| [49zzn · Uncertain outcomes](49zzn-uncertain.md) | Withholding updates between 17 and 29 spikes preserved the trace in a retrospective replay. |
+| [49zzo · Paired reward branches](49zzo-stay.md) | Identical paths until taste differed. Both branches reached their own target in 4/5 late pairs across two starting histories. |
 
 ## Remembering through a missing reward · 49zw onward
 

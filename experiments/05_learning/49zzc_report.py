@@ -11,7 +11,7 @@ lock = import_module("49zzb_spikes").LOCK
 
 def audit(tag, block, model):
     control = tag.endswith("control")
-    seed0 = {"49zzh": 492301, "49zzl": 492401}.get(tag.split("_")[0], 492201)
+    seed0 = {"49zzh": 492301, "49zzl": 492401, "49zzo": 492401}.get(tag.split("_")[0], 492201)
     with np.load(f"results/exp{tag}_{block}.npz") as r:
         df = pd.DataFrame(r["records"], columns=("initial episode seed layout first sugar chosen contact mn9 ms "
                                                  "up first_score second_score").split())
@@ -29,7 +29,7 @@ def audit(tag, block, model):
         t = i*2+block if control else i
         assert row.episode == t+1 and row.seed == seed0+t and row.layout == t%2 and row.first == (t//2)%2
         if not control:
-            assert row.sugar == block ^ int(t >= 7+block)
+            assert row.sugar == (block if tag.startswith("49zzo") else block ^ int(t >= 7+block))
             assert (row.mn9 < 0) == (row.contact < 0)
         else:
             assert row.mn9 == -1

@@ -7,7 +7,7 @@ Last updated 26 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzg). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzo). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -42,3 +42,8 @@ Last updated 26 December 2026.
 [49zw–49zza](49zza-live-kc.md) varied the switch episode and included an unrewarded contact before the switch. Accumulating past outcomes improved return after an omission. The live test applied learned scales to existing KC outputs but used a reference to interpret them.
 
 [49zzb–e](49zzc-live.md) removed the unmodified reference from the decision. A fixed supervised reader used only the spike counts of 30 MBONs. Correct physical contacts rose from 5/11 without updates to 8/11 in the acquisition and late reversal windows. Early acquisition failed. On all three misses, learning shifted evidence toward the intended odour but DM4 still won.
+
+
+[49zzf–k](49zzh-transfer.md) increased modulation and passed the paired development test, then failed on fresh seeds. [49zzl](49zzl-right.md) used the spike counts of right MBONs for choice. It reached 11/11 intended patches in acquisition and late reversal, but missed one return and both histories switched early. The bilateral reader scored equally well on the same recorded window. A lower taste threshold introduced a false positive. [49zzn](49zzn-uncertain.md) found that withholding an update on uncertain taste spared the recorded memory in replay. This has yet to direct a live fly.
+
+[49zzo](49zzo-stay.md) held sugar in place in matched branches of 49zzl. Both branches reached their own target in 4/5 late comparisons, with pre-taste equivalence verified. Next, vary switch timing independently of layout and sample order on fresh histories. Measure early switches, omission recovery and matched late divergence together. Retain the no-switch comparison and isolate any change in taste handling.

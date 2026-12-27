@@ -14,6 +14,14 @@
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
 | [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. A live pilot reversed preference using a hand-built memory updated by taste. Biological learning and group experiments remain open. |
 
+### Does changing the reward change where the fly goes?
+
+**In 4 of 5 late comparisons, both simulated flies reached the odour that carried sugar in their own version of the experiment.** Each [paired run](docs/49zzo-stay.md) began with the same memory, seed and path to the first patch. Sugar stayed on the familiar odour in one version and moved to the other in the second. The first difference the fly experienced was taste.
+
+![Actual contacts after sugar stayed or moved, with late comparisons shaded](docs/49zzo-contacts.png)
+
+The experiment used two starting histories. In [the original runs](docs/49zzl-right.md), both flies changed preference early and one missed the return after an empty patch. The paired test shows that later choices responded to reward location. Reliable learning across new histories remains open.
+
 ### Can the fly choose from spikes alone?
 
 **The fly learned a preference in one paired test, but the result did not repeat on fresh seeds.** With stronger modulation of existing Kenyon cell connections, it reached the intended patch on 10/11 acquisition and late reversal trials against 5/11 without updates. On [fresh seeds](docs/49zzh-transfer.md) it reached 8/11 against 6/11. Neither fresh history returned to the familiar odour immediately after sugar was withheld.

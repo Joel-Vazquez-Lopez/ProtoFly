@@ -26,12 +26,16 @@ def test_historical_counts():
         assert cells.sum() == overall and cells.min() == minimum
 
 
-@pytest.mark.parametrize("experiment", ["49zzc", "49zzf", "49zzh"])
+@pytest.mark.parametrize("experiment", ["49zzc", "49zzf", "49zzh", "49zzl"])
 def test_published_spike_scores(experiment):
     model = pd.read_csv(screen.LOCK, float_precision="round_trip")
     assert model.root.nunique() == len(model) == 30
     counts = pd.read_csv(f"docs/{experiment}-counts.csv").sort_values(["arm", "episode", "sample_order"])
-    control = "49zzh" if experiment == "49zzh" else "49zzc"
+    control = "49zzc" if experiment == "49zzf" else experiment
+    if experiment == "49zzl":
+        cells = pd.read_csv("docs/49zzg-cells.csv")
+        assert cells.side.eq("right").sum() == 15
+        model.loc[~model.root.isin(cells.root[cells.side == "right"]), "beta"] = 0
     records = pd.concat([pd.read_csv(f"docs/{experiment}-results.csv"), pd.read_csv(f"docs/{control}-control.csv")])
     records = records.sort_values(["arm", "episode"])
     assert len(records) == 36 and len(counts) == 72
@@ -112,3 +116,42 @@ def test_sparse_readers_and_taste_sensitivity():
     observed = pd.read_csv("docs/49zzk-margins.csv")
     for threshold, field in zip(summary.threshold.unique(), ("old", "new")):
         np.testing.assert_allclose(taste.replay(trials, threshold), observed[field], atol=1e-10)
+
+
+def test_paired_hemisphere_scores():
+    data = pd.read_csv("docs/49zzm-decisions.csv")
+    module = import_module("49zzm_decisions")
+    model = pd.read_csv("docs/49zzg-cells.csv", float_precision="round_trip")
+    assert len(data) == 96
+    for tag in ("49zzc", "49zzf", "49zzh", "49zzl"):
+        actual = module.audit(tag, model)
+        pd.testing.assert_frame_equal(data[data.tag == tag].reset_index(drop=True), actual, atol=1e-10)
+
+
+def test_uncertain_trace():
+    module = import_module("49zzn_uncertain")
+    rows = pd.read_csv("docs/49zzn-uncertain.csv")
+    assert len(rows) == 72
+    for tag in ("49zzf", "49zzh", "49zzl"):
+        df = pd.read_csv(f"docs/{tag}-results.csv")
+        actual = module.replay(df, tag)
+        np.testing.assert_allclose(actual, rows.loc[rows.tag == tag, list(module.RULES)], atol=1e-10)
+
+
+def test_stay_branches():
+    rows = pd.read_csv("docs/49zzo-results.csv")
+    counts = pd.read_csv("docs/49zzo-counts.csv")
+    visits = pd.read_csv("docs/49zzl-results.csv").set_index(["initial", "episode"])
+    cells = pd.read_csv("docs/49zzg-cells.csv", float_precision="round_trip")
+    weights = cells.beta.where(cells.side == "right", 0).to_numpy()
+    scores = (counts[cells.root.astype(str)].to_numpy() @ weights).reshape(-1, 2)
+    assert len(rows) == 9
+    np.testing.assert_allclose(scores, rows[["first_score", "second_score"]], atol=1e-7, rtol=0)
+    for r in rows.itertuples():
+        original = visits.loc[(r.initial, r.episode)]
+        assert r.sugar == r.initial and r.switch_sugar != r.initial
+        assert r.seed == original.seed and r.switch_contact == original.contact
+        assert r.paired == (r.contact == r.sugar and r.switch_contact == r.switch_sugar)
+        if r.offset == 0:
+            assert r.contact == r.switch_contact
+            assert r.first_score == original.first_score and r.second_score == original.second_score

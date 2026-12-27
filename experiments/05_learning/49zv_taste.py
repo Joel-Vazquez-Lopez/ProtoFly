@@ -13,7 +13,10 @@ loop = import_module("49zl_loop")
 OD = ("DM1", "DM4")
 
 
-def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False):
+def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
+         stay=False, full_stay=False):
+    if stay or full_stay:
+        assert right_only and not control and not (stay and full_stay)
     if right_only:
         assert fresh
     if fresh:
@@ -162,14 +165,31 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
     tag = "49zzf" if strong else "49zzc_control" if control else "49zzc" if spikes else "49zza" if kc else "49zx" if synaptic else "49zv"
     if fresh:
         tag = ("49zzl" if right_only else "49zzh") + ("_control" if control else "")
+    if stay or full_stay:
+        tag = "49zzo_full" if full_stay else "49zzo"
     path = Path(f"results/exp{tag}_{block}.npz")
     if path.exists():
         return
     records, samples, trajectories = [], [], []
     episodes = range(block, 12, 2) if control else range(12 if extended else 8)
+    if stay:
+        start = 7+block
+        with np.load(f"results/exp49zzl_{block}.npz") as r:
+            records = r["records"][:start].tolist()
+            samples = list(r["samples"][:start])
+            paths = r["trajectories"]
+            trajectories = paths[paths[:, 1] <= start].tolist()
+            log = r["diagnostics"].reshape(12, 2, 31)
+            for t, row in enumerate(records):
+                edges.log.extend(log[t].tolist())
+                idx, vector, _ = edges.choose(samples[t], row[-2:])
+                assert idx == int(row[4]) ^ int(row[6])
+                if row[7] >= 0:
+                    edges.contact(vector, int(row[8]))
+        episodes = range(start, 12)
     for t in episodes:
         chosen, vector, scores, obs, trace, pose, goals, order = trial(t)
-        sugar_odor = block ^ int(t >= (7+block if extended else 4))
+        sugar_odor = block if stay or full_stay else block ^ int(t >= (7+block if extended else 4))
         omitted = extended and t == 4
         d = np.linalg.norm(goals-pose[:2], axis=1)
         contact = int(d.argmin()) if d.min() <= 5 else -1
@@ -206,5 +226,8 @@ if __name__ == "__main__":
     parser.add_argument("--strong", action="store_true")
     parser.add_argument("--fresh", action="store_true")
     parser.add_argument("--right-only", action="store_true")
+    parser.add_argument("--stay", action="store_true")
+    parser.add_argument("--full-stay", action="store_true")
     args = parser.parse_args()
-    main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only)
+    main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
+         args.stay, args.full_stay)
