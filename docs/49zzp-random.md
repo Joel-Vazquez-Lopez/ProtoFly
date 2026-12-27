@@ -27,3 +27,38 @@ done
 ```
 
 The [episode records](49zzp-results.csv) use 0 for DM1, 1 for DM4 and −1 for a missed contact. Layout 0 places DM1 on the left. First identifies the first odour sampled. Offset zero denotes the first reward difference, observed only after the fly has reached a patch. Correct means the scheduled patch was reached, including the deliberate omission. Delivered records actual sugar. A single shared episode before the fork is one observation. [Pair outcomes](49zzp-pairs.csv) show both branches. [Trajectories](49zzp-traces.csv) use history and trial as their joint key. [Replay arrays](49zzp-replay.npz) are in episode-table row order and contain KC counts, side estimates, calibration means and the 30 MBON counts in [model order](49zzb-model.csv).
+
+## Results
+
+**The paired response to moving sugar passed 8/8. The overall test failed on return after omission.** In all four histories the fly went to the old target on the fork episode. Both branches had exactly the same memory, measured counts, scores, physical path and contact time up to that taste. When sugar stayed, the fly kept reaching the original target in all 16 branch episodes. When it moved, the fly reached the new target within one or two further episodes in every history.
+
+![The physical contacts before and after each randomized switch](49zzp-contacts.png)
+
+| History | Initial reward | Switch | Wrong episodes before switch | First paired success | Late pairs |
+|---|---|---:|---|---|---:|
+| 1 | DM1 | 10 | 1, 6, 9 | 11 (+1) | 2/2 |
+| 2 | DM4 | 8 | None | 10 (+2) | 2/2 |
+| 3 | DM1 | 9 | 1, 4, 6, 7 | 11 (+2) | 2/2 |
+| 4 | DM4 | 7 | 1 | 8 (+1) | 2/2 |
+
+The moving branch missed episodes 10 in history 1, 8 and 9 in history 2, 9 and 10 in history 3, and 7 in history 4. All four fork episodes precede any observation of changed taste. Late contacts were correct in both branches for each of the two late comparisons in every history, giving 4/4 pairs in each direction. These are repeated measurements from four histories, not eight independent experiments.
+
+| Check | Observed | Required | Result |
+|---|---:|---:|---|
+| Acquisition | 11/12 | ≥10 | Pass |
+| Omission | 4/4 | ≥3 | Pass |
+| Immediate return | 2/4 | ≥3 | Fail |
+| Last contact before switch | 3/4 | ≥3 | Pass |
+| Taste | 61/62 | ≥90% | Pass |
+| Taste at fork | 8/8 | 8 | Pass |
+| Minimum upright | 0.909 | ≥0.8 | Pass |
+| Late pairs | 8/8 | ≥6, ≥3 per direction and ≥1 per history | Pass |
+
+The body reached the chosen patch in 62/62 episodes. The sole taste error occurred in the final episode of history 4's moving branch (24 spikes with sugar). It could not affect any subsequent choice. Scores, trace updates and paths passed reconstruction. Both immediate return errors involved DM1. The [upstream audit](49zzq-errors.md) separates wrong choices from trace errors.
+
+| Branch, including fork | DM1 left | DM1 right | DM1 sampled first | DM4 sampled first |
+|---|---:|---:|---:|---:|
+| Moved | 4/8 | 6/8 | 3/8 | 7/8 |
+| Stayed | 8/8 | 8/8 | 8/8 | 8/8 |
+
+The apparent order effect is confounded with time since the move. DM4 came first on six of eight late pairs but only two of eight earlier pairs. This run cannot isolate an order effect. The [second change](49zzs-second.md) was withheld as planned.

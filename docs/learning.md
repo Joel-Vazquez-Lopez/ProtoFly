@@ -4,6 +4,14 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## Unpredictable reward changes · 49zzp onward
+
+| Test | Outcome |
+|---|---|
+| [49zzp · Randomized histories](49zzp-random.md) | 8/8 late pairs followed their respective reward assignments. Return after a single omission failed at 2/4. |
+| [49zzq · Error attribution](49zzq-errors.md) | The synaptic input estimate was positive on all 42 scored observations. Five pre-switch choices disagreed with it, all with DM1 intended. |
+| [49zzs · Second switch](49zzs-second.md) | Not run because the stability criterion failed. |
+
 ## Choosing from MBON spikes · 49zzb onward
 
 | Test | Outcome |

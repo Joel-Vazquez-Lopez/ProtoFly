@@ -14,13 +14,15 @@
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
 | [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. A live pilot reversed preference using a hand-built memory updated by taste. Biological learning and group experiments remain open. |
 
-### Does changing the reward change where the fly goes?
+### Can the fly follow an unpredictable change in reward?
 
-**In 4 of 5 late comparisons, both simulated flies reached the odour that carried sugar in their own version of the experiment.** Each [paired run](docs/49zzo-stay.md) began with the same memory, seed and path to the first patch. Sugar stayed on the familiar odour in one version and moved to the other in the second. The first difference the fly experienced was taste.
+**All four flies reached the new reward within two episodes of tasting the change.** In [the randomized test](docs/49zzp-random.md), each history split into two runs with identical memories and sensory input. One kept sugar on the familiar odour. The other moved it. Both branches reached their own target in **8 of 8 late comparisons**, two per history.
 
-![Actual contacts after sugar stayed or moved, with late comparisons shaded](docs/49zzo-contacts.png)
+![Four histories with sugar kept or moved at different episodes](docs/49zzp-contacts.png)
 
-The experiment used two starting histories. In [the original runs](docs/49zzl-right.md), both flies changed preference early and one missed the return after an empty patch. The paired test shows that later choices responded to reward location. Reliable learning across new histories remains open.
+**The overall test still failed.** After one empty patch, only 2 of 4 flies returned to the familiar odour when sugar came back. Both misses involved DM1. [Replaying the recorded choices](docs/49zzq-errors.md) showed that the estimated synaptic input still favoured DM1 while the spike reader selected DM4.
+
+These are four histories of the same simulated circuit. The [earlier paired pilot](docs/49zzo-stay.md) motivated the test. The controller still uses separately presented odours, a calibrated spike reader, external memory and hand-set steering.
 
 ### Can the fly choose from spikes alone?
 
