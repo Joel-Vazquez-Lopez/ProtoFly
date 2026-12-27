@@ -8,9 +8,11 @@ import pandas as pd
 loop = import_module("49zl_loop")
 
 
-def report(tag, shift=None):
+def report(tag, shift=None, rotation=False):
     data = np.load(f"results/exp49zl_{tag}.npy")
     name = f"49zm_{tag}" if shift is None else f"49zn_{shift}"
+    if rotation:
+        name = "49zp_rotate"
     frame = pd.read_csv(f"results/exp{name}.csv")
     blind = frame[frame.arm == "blind"]
     a, b = [blind[blind.reward == r].drop(columns="reward").reset_index(drop=True) for r in (0, 1)]
@@ -29,7 +31,7 @@ def report(tag, shift=None):
                     if t and new != state:
                         changes += 1
                     state = new
-                if shift is not None:
+                if shift is not None or (rotation and arm != "frozen"):
                     bank = data[(seed+t//2)%10, 0 if arm == "blind" else reward+1]
                 scores = [bank[(*state[o], o)][1] for o in (0, 1)]
                 best = (seed+t//2)%2 if scores[0] == scores[1] else int(scores[1] > scores[0])
@@ -56,7 +58,7 @@ def report(tag, shift=None):
         df["geometry"] = shift
         return df
     assert len(df) == 120
-    df.to_csv(f"docs/49zm-{tag}.csv", index=False)
+    df.to_csv("docs/49zp-rotate.csv" if rotation else f"docs/49zm-{tag}.csv", index=False)
     print(df.groupby(["arm", "reward", "side"])[["correct", "wrong", "timeout"]].sum())
     live = df[df.arm == "live"]
     switch = live.groupby(["seed", "layout"]).correct.min().unstack()

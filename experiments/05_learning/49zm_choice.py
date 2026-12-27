@@ -50,10 +50,12 @@ def trial(physics, bank, goals, seed, arm, rotate=False):
     return trace
 
 
-def main(tag, shift=None):
+def main(tag, shift=None, rotation=False):
     data = np.load(f"results/exp49zl_{tag}.npy")
     physics = loop.Physics()
     name = f"49zm_{tag}" if shift is None else f"49zn_{shift}"
+    if rotation:
+        name = "49zp_rotate"
     arms = ["live", "blind"] if shift is not None else ["live", "blind", "frozen"]
     with open(f"results/exp{name}.csv", "w", newline="") as stream:
         writer = csv.writer(stream)
@@ -61,8 +63,9 @@ def main(tag, shift=None):
         for seed, layout, reward, arm in product(range(10), range(2), range(2), arms):
             goals = geometry(layout, shift)
             assignment = 0 if arm == "blind" else reward+1
-            bank = data[seed, assignment] if shift is None else data[:, assignment]
-            trace = trial(physics, bank, goals, seed, arm, shift is not None)
+            rotate = shift is not None or (rotation and arm != "frozen")
+            bank = data[:, assignment] if rotate else data[seed, assignment]
+            trace = trial(physics, bank, goals, seed, arm, rotate)
             writer.writerows([[seed, layout, reward, arm, *r] for r in trace])
             if layout == reward == 1 and arm == arms[-1]:
                 stream.flush()
