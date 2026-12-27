@@ -38,16 +38,24 @@ def audit(g, side, arm):
 
 def report():
     rows, traces = [], []
+    bank = pd.read_csv("docs/49zq-rep-inputs.csv").set_index(["start", "assignment", "near", "side", "odor"])
     for key in product((490801, 490802), (0, 1), (0, 1), ("matched", "opposite", "frozen")):
         sd, side, o, arm = key
         g = pd.read_csv(f"results/exp49zr_{sd}_{side}_{o}_{arm}.csv")
         assert (g[["seed", "side", "odor", "arm"]] == list(key)).all().all()
         traces.append(g)
-        rows.append([*key, *audit(g, side, arm)])
-    df = pd.DataFrame(rows, columns="seed side odor arm hit ms closest up changes match".split())
+        assignment = 2-o if arm == "opposite" else o+1
+        ref = bank.loc[(sd-490801, assignment, 0, side, o)]
+        np.testing.assert_allclose([g.direction.iloc[0], g.match.iloc[0]], [ref.side_score, ref.match_score])
+        later = g.iloc[2::2]
+        errors = (later.direction*(1-2*later.right) < 0).sum()
+        rows.append([*key, *audit(g, side, arm), int((ref.match_score > 0) != (arm != "opposite")),
+                     int((ref.side_score > 0) != (side == 0)), len(later), errors, (later.direction == 0).sum()])
+    df = pd.DataFrame(rows, columns="seed side odor arm hit ms closest up changes match initial_match_error initial_side_error updates receptor_errors ties".split())
     pd.concat(traces).to_csv("docs/49zr-traces.csv", index=False)
     df.to_csv("docs/49zr-results.csv", index=False)
-    print(df.round(3).to_string(index=False))
+    print(df[["seed", "side", "odor", "arm", "hit", "ms", "match", "changes"]].round(3).to_string(index=False))
+    print(df[["initial_match_error", "initial_side_error", "updates", "receptor_errors", "ties"]].sum())
     h = df.groupby("arm").hit.sum()
     d = df.groupby("arm").closest.mean()
     matched = df[df.arm == "matched"]

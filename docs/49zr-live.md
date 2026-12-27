@@ -11,3 +11,19 @@ Require exact initial replay for every condition. Require ≥7/8 matched contact
 ## Diagnostic plan before trace comparison
 
 One left DM4 pair on 490802 reached under opposite reward and timed out under matched reward. Compare every pilot trial's initial reward and side predictions to the expected assignment and starting side. Check agreement against the 49zq export and count wrong-side indications from the receptor readout after movement begins, excluding ties. If the initial gain is reversed and subsequent receptor signs agree with the simulated sensory rates, classify the pair as consistent with a latched prediction error. This descriptive comparison does not isolate a causal effect.
+
+## Results · 27 December 2026
+
+**Pilot passed at the minimum matched contact count.** All 24 initial replays matched the saved 49zq prefix, counts and final walking windows. [Matched contacts](49zr-results.csv) were 7/8 at 1.25–1.50 s of motion, opposite 1/8 and frozen 0/8. Mean minimum distances were 5.26, 13.91 and 10.95 mm respectively. Minimum upright score was 0.902. Every matched hit followed at least two changes in actual sensory rates.
+
+[All 472 later receptor comparisons](49zr-traces.csv) agreed with the applied direction, with no ties. Initial scores matched the export. There was one initial side error and three match errors, including the duplicate frozen condition. For seed 490802 left DM4, matched scored −0.514 and opposite +0.129. The gain stayed reversed throughout both runs. The result is consistent with the decision being wrong from the start. The steering side after the first block comes from a hand-set receptor comparison. The match gain is fixed for the encounter. An initial one-second sample is followed by 100 ms neural updates between successive motion blocks, with no new update after contact or the final block.
+
+Run each block in the body environment with Brian2 available after 49zq. Replays require the neural files, not just exported controller scores.
+
+```sh
+D=experiments/05_learning
+for block in 0 1; do
+  PYTHONPATH=src .venv-body/bin/python "$D/49zr_live.py" --block "$block"
+done
+.venv/bin/python "$D/49zr_report.py"
+```
