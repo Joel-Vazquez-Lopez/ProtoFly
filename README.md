@@ -16,9 +16,9 @@
 
 ### Can the fly choose from spikes alone?
 
-**The simulated fly reached the intended patch on 10 of 11 acquisition and late reversal trials** with stronger modulation of existing Kenyon cell connections. It reached 8 of 11 with the original setting and 5 of 11 without updates. Those windows were specified before the runs. Across all episodes, including the first encounter and the reward switches, the counts were 19, 18 and 13 out of 24.
+**The fly learned a preference in one paired test, but the result did not repeat on fresh seeds.** With stronger modulation of existing Kenyon cell connections, it reached the intended patch on 10/11 acquisition and late reversal trials against 5/11 without updates. On [fresh seeds](docs/49zzh-transfer.md) it reached 8/11 against 6/11. Neither fresh history returned to the familiar odour immediately after sugar was withheld.
 
-![Patch reached by each controller with DM1 or DM4 rewarded first](docs/49zzf-contacts.png)
+![Contacts in two cohorts, each with a matched no-update control](docs/49zzh-contacts.png)
 
 The [paired test](docs/49zzf-gain.md) used the same 12 seeds for two reward schedules. The choice relied on spike counts from 30 mushroom body output neurons (MBONs). [Two right MBON07 cells and one right MBON02](docs/49zzg-sides.md) contributed most to the change in score. The fly still samples the odours separately before it walks. A supervised reader chooses the channel, a hand-set rule steers, and taste updates an external memory that changes synaptic strengths.
 

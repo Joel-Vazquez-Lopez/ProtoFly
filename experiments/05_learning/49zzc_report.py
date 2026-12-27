@@ -11,6 +11,7 @@ lock = import_module("49zzb_spikes").LOCK
 
 def audit(tag, block, model):
     control = tag.endswith("control")
+    seed0 = {"49zzh": 492301, "49zzl": 492401}.get(tag.split("_")[0], 492201)
     with np.load(f"results/exp{tag}_{block}.npz") as r:
         df = pd.DataFrame(r["records"], columns=("initial episode seed layout first sugar chosen contact mn9 ms "
                                                  "up first_score second_score").split())
@@ -26,7 +27,7 @@ def audit(tag, block, model):
     np.testing.assert_allclose(scores, df[["first_score", "second_score"]], rtol=0, atol=1e-7)
     for i, row in enumerate(df.itertuples()):
         t = i*2+block if control else i
-        assert row.episode == t+1 and row.seed == (492301 if tag.startswith("49zzh") else 492201)+t and row.layout == t%2 and row.first == (t//2)%2
+        assert row.episode == t+1 and row.seed == seed0+t and row.layout == t%2 and row.first == (t//2)%2
         if not control:
             assert row.sugar == block ^ int(t >= 7+block)
             assert (row.mn9 < 0) == (row.contact < 0)
@@ -55,7 +56,9 @@ def audit(tag, block, model):
 
 def report(name="49zzc"):
     model = pd.read_csv(lock, float_precision="round_trip")
-    ctrl = "49zzh_control" if name == "49zzh" else "49zzc_control"
+    if name == "49zzl":
+        model = import_module("49zzc_reader").right_model(model)
+    ctrl = name+"_control" if name in ("49zzh", "49zzl") else "49zzc_control"
     pieces = [audit(tag, block, model) for tag in (name, ctrl) for block in (0,1)]
     for j in (3,4):
         for other in (1,2):
@@ -87,7 +90,14 @@ def report(name="49zzc"):
           "min up", upright, "combined live/control", window.correct.sum(), window.control_correct.sum())
     print("all 24 intended choices", {k:int((df[k] == df.sugar).sum()) for k in
           ["chosen","total_choice","ratio_choice","contact","control_contact"]})
-    gain_ok = name != "49zzh" or window.correct.sum() >= 10
+    gain_ok = name not in ("49zzh", "49zzl") or window.correct.sum() >= 10
+    if name == "49zzl":
+        measured = df[df.contact >= 0]
+        for cutoff in (17, 30):
+            hit = measured.mn9 >= cutoff
+            print("threshold", cutoff, "FP", (hit & ~measured.delivered).sum(),
+                  "FN", (~hit & measured.delivered).sum())
+        print("discriminating responses", measured.mn9.between(17, 29).sum())
     if name == "49zzf":
         for i in [0, 1]:
             with np.load(f"results/exp49zzc_{i}.npz") as a, np.load(f"results/exp49zzf_{i}.npz") as b:
@@ -108,5 +118,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--strong", action="store_true")
     parser.add_argument("--fresh", action="store_true")
+    parser.add_argument("--right-only", action="store_true")
     args = parser.parse_args()
-    report("49zzh" if args.fresh else "49zzf" if args.strong else "49zzc")
+    report("49zzl" if args.right_only else "49zzh" if args.fresh else "49zzf" if args.strong else "49zzc")

@@ -26,12 +26,13 @@ def test_historical_counts():
         assert cells.sum() == overall and cells.min() == minimum
 
 
-@pytest.mark.parametrize("experiment", ["49zzc", "49zzf"])
+@pytest.mark.parametrize("experiment", ["49zzc", "49zzf", "49zzh"])
 def test_published_spike_scores(experiment):
     model = pd.read_csv(screen.LOCK, float_precision="round_trip")
     assert model.root.nunique() == len(model) == 30
     counts = pd.read_csv(f"docs/{experiment}-counts.csv").sort_values(["arm", "episode", "sample_order"])
-    records = pd.concat([pd.read_csv(f"docs/{experiment}-results.csv"), pd.read_csv("docs/49zzc-control.csv")])
+    control = "49zzh" if experiment == "49zzh" else "49zzc"
+    records = pd.concat([pd.read_csv(f"docs/{experiment}-results.csv"), pd.read_csv(f"docs/{control}-control.csv")])
     records = records.sort_values(["arm", "episode"])
     assert len(records) == 36 and len(counts) == 72
     for field in ("arm", "episode"):
@@ -74,3 +75,40 @@ def test_side_sums():
         assert len(g) == 11
         avg = g[cells.root.astype(str)].mean().to_numpy()
         np.testing.assert_allclose(avg, cells[tag+"_shift"], atol=1e-12)
+
+
+def test_sensory_calibration():
+    residual = import_module("49zzj_residual")
+    with np.load("docs/49zzj-fit.npz") as fit:
+        weights, intercept = residual.fit(fit["x"], fit["y"])
+        np.testing.assert_allclose(weights, fit["weights"], atol=1e-10)
+        np.testing.assert_allclose(intercept, fit["intercept"], atol=1e-10)
+    df = pd.read_csv("docs/49zzj-margins.csv")
+    for tag in ["49zzf", "49zzh"]:
+        with np.load(f"docs/49zzj-{tag}.npz") as data:
+            x = data["counts"].reshape(24, 2, -1)
+        trials = pd.read_csv(f"docs/{tag}-results.csv")
+        sign = 1-2*(trials["first"] ^ trials.sugar)
+        effect = ((x[:, 0]-x[:, 1]) @ weights)*sign.to_numpy()[:, None]
+        g = df[df.tag == tag]
+        for j, method in enumerate(residual.NAMES):
+            np.testing.assert_allclose(g[method+"_raw"]-g[method+"_adjusted"], effect[:, j], atol=1e-8)
+
+
+def test_sparse_readers_and_taste_sensitivity():
+    cells = pd.read_csv("docs/49zzg-cells.csv")
+    trio = import_module("49zzi_sparse").TRIO
+    counts = pd.read_csv("docs/49zzh-counts.csv")
+    trials = pd.read_csv("docs/49zzh-results.csv")
+    margins = pd.read_csv("docs/49zzi-sparse.csv")
+    assert set(cells.loc[cells.root.isin(trio), "cell_type"]) == {"MBON07", "MBON02"}
+    for i, row in enumerate(trials.itertuples()):
+        samples = counts[(counts.arm == row.arm) & (counts.episode == row.episode)]
+        total = samples[list(map(str, trio))].sum(axis=1).to_numpy()
+        target = row.sugar ^ row.first
+        assert margins["sum"][i] == total[1-target]-total[target]
+    taste = import_module("49zzk_taste")
+    summary = pd.read_csv("docs/49zzk-errors.csv")
+    observed = pd.read_csv("docs/49zzk-margins.csv")
+    for threshold, field in zip(summary.threshold.unique(), ("old", "new")):
+        np.testing.assert_allclose(taste.replay(trials, threshold), observed[field], atol=1e-10)

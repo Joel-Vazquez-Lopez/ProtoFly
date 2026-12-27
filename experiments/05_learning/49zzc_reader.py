@@ -13,11 +13,20 @@ def score(mbon, beta):
     return float(mbon @ beta)
 
 
+def right_model(lock):
+    cells = pd.read_csv("docs/49zzg-cells.csv")
+    np.testing.assert_array_equal(cells.root, lock.root)
+    assert set(cells.side) == {"left", "right"}
+    return lock.assign(beta=lock.beta.where(cells.side == "right", 0.))
+
+
 class SpikeEdges(base.Edges):
-    def __init__(self, brain, roots, ids):
+    def __init__(self, brain, roots, ids, right_only=False):
         super().__init__(brain, roots, ids)
         lock = pd.read_csv("docs/49zzb-model.csv", float_precision="round_trip")
         np.testing.assert_array_equal(roots[self.targets], lock.root)
+        if right_only:
+            lock = right_model(lock)
         self.beta = lock.beta.to_numpy()
 
     def sample(self, counts):

@@ -8,7 +8,7 @@ Repeat both 49zzc schedules on exactly the same 12 seeds and reuse their zero-up
 
 ## Reproduction
 
-Run after the standard and control arms in [49zzc](49zzc-live.md). The original multiplier of ten is inside the scaling function. The new factor of four acts on the stored trace only when applying weights. It leaves the signed update and the decay constant unchanged.
+Run after the standard and control arms in [49zzc](49zzc-live.md). The two-cohort figure and side breakdown also use the 49zzh and 49zzg files. The original multiplier of ten is inside the scaling function. The new factor of four acts on the stored trace only when applying weights. It leaves the signed update and the decay constant unchanged.
 
 ```sh
 export PYTHONPATH=src MPLCONFIGDIR=/private/tmp/pfly26

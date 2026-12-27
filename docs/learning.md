@@ -14,6 +14,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zze · Transmission](49zze-transmission.md) | The fractional drive favoured the target in 11/11. Spikes agreed with drive on 17/22 non-initial observations. A second reader failed its screen. |
 | [49zzf · Stronger modulation](49zzf-gain.md) | Passed the paired development test with 10/11 intended contacts against 8/11 standard and 5/11 without updates. |
 | [49zzg · Side attribution](49zzg-sides.md) | Two right MBON07 cells and one right MBON02 led the learned score shifts. The left side accounted for most of the additional improvement. |
+| [49zzh · New seeds](49zzh-transfer.md) | The stronger controller failed to replicate at 8/11 against 6/11 without updates. Both histories missed the return. |
+| [49zzi · Reduced readers](49zzi-sparse.md) | The right-only reader qualified offline. Both three-cell variants missed one omission or return. |
+| [49zzj · Sensory calibration](49zzj-residual.md) | Two baseline corrections reduced variability but failed the decision criteria. |
+| [49zzk · Taste sensitivity](49zzk-taste.md) | A retrospective threshold of 17 corrected the last drive error in a fixed replay. |
 
 ## Remembering through a missing reward · 49zw onward
 
