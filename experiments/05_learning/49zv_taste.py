@@ -14,7 +14,10 @@ OD = ("DM1", "DM4")
 
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
-         stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False):
+         stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False):
+    if reset_probe:
+        assert not balanced
+        balanced = True
     if balanced:
         assert not any((randomized, resample, cross))
         randomized = True
@@ -203,6 +206,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         schedule = import_module("49zzw_schedule").load()
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
+        if reset_probe:
+            return import_module("49zzz_reset").simulate(histories, edges, trial, roots)
         return import_module("49zzp_schedule").simulate(block, edges, trial, outcome,
                                                       (schedule, histories, roots))
     if randomized:
@@ -263,6 +268,7 @@ if __name__ == "__main__":
     parser.add_argument("--resample", action="store_true")
     parser.add_argument("--cross", action="store_true")
     parser.add_argument("--balanced", action="store_true")
+    parser.add_argument("--reset-probe", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe)
