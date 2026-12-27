@@ -1,0 +1,9 @@
+# 49zzah · Does sugar reach PAM during physical contact?
+
+## Plan before recording
+
+Experiment 47 found no PAM activation with isolated sugar. The moving system has concurrent odour input, ongoing spiking and a different taste setup. Replay every original 49zzw fork, both move and stay arms, restoring the recorded pre-fork memory and seed. Include every annotated cell whose type begins with PAM and is present in the model. Record all its spikes during the last 900 ms of taste and its membrane voltage at 1 ms intervals over that window after integration and before thresholding. Make no changes to gain, threshold, weights, movement or stimulation. Use the existing 20 taste inputs. Verify original whole-brain sniff counts, scores (absolute tolerance 1e-7), path (absolute tolerance 1e-7), choice, contact and exact MN9 counts or abort interpretation. Each pair must have one sugar and one empty contact.
+
+Primary test: total PAM spikes must be higher with sugar in at least 7/8 pairs, at least 3/4 per initial reward, with at least 10% of the population firing on sugar in at least 6/8 and an average active fraction gain of at least five percentage points. Report hemispheres separately. Also check the initial 100 ms of taste for transient spikes. Passing warrants fresh testing only. No replacement of MN9 from these replays.
+
+If spiking fails, test whether mean voltage across PAM cells increases by at least 0.1 mV on average with positive changes on at least 7/8 pairs, including 3/4 per initial reward. Report left and right, sampled peak distances to threshold and per-cell counts. Sampled peaks can miss brief crossings. If there is a voltage effect without spiking, investigate incoming drive before changing the model. If neither passes, locate the first weak stage on the taste pathway. No causal claim about individual routes or living animals.
