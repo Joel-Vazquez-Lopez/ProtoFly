@@ -8,6 +8,32 @@ loop = import_module("49zl_loop")
 Memory = import_module("49zt_encounters").Memory
 
 
+def audit_path(path, row):
+    g = path[path.episode == row.episode]
+    goals = np.stack([loop.sources(row.layout), loop.sources(1-row.layout)])
+    pose = np.array([0., 0., 0., 1.])
+    direction = 1
+    low, walking = 0, True
+    for t, r in enumerate(g.itertuples()):
+        if t%2 == 0:
+            states = [loop.sense(pose, goal) for goal in goals]
+            diff = [r.diff1, r.diff4][row.chosen]
+            if diff:
+                direction = np.sign(diff)
+        assert (*states[0], *states[1]) == (r.near1, r.right1, r.near4, r.right4)
+        low = low+1 if r.count < 2 else 0
+        walking = (walking and low < 2) or r.count >= 4
+        assert r.direction == direction and walking == r.walking and r.ms == 50*(t+1)
+        pose = np.array([r.x, r.y, r.yaw, r.up])
+        d = np.linalg.norm(goals-pose[:2], axis=1)
+        np.testing.assert_allclose(d, [r.d1, r.d4])
+        if t+1 < len(g):
+            assert min(d) > 5
+    assert row.contact == (int(d.argmin()) if min(d) <= 5 else -1)
+    assert row.ms == r.ms and (row.contact >= 0 or r.ms == 2400)
+    assert row.up == g.up.min()
+
+
 def report():
     results, traces, inputs = [], [], []
     for block in (0, 1):
@@ -40,29 +66,7 @@ def report():
                     frozen.contact(vector, row.mn9)
             else:
                 assert row.mn9 == -1
-            g = path[path.episode == i+1]
-            goals = np.stack([loop.sources(row.layout), loop.sources(1-row.layout)])
-            pose = np.array([0., 0., 0., 1.])
-            direction = 1
-            low, walking = 0, True
-            for t, r in enumerate(g.itertuples()):
-                if t%2 == 0:
-                    states = [loop.sense(pose, goal) for goal in goals]
-                    diff = [r.diff1, r.diff4][row.chosen]
-                    if diff:
-                        direction = np.sign(diff)
-                assert (*states[0], *states[1]) == (r.near1, r.right1, r.near4, r.right4)
-                low = low+1 if r.count < 2 else 0
-                walking = (walking and low < 2) or r.count >= 4
-                assert r.direction == direction and walking == r.walking and r.ms == 50*(t+1)
-                pose = np.array([r.x, r.y, r.yaw, r.up])
-                d = np.linalg.norm(goals-pose[:2], axis=1)
-                np.testing.assert_allclose(d, [r.d1, r.d4])
-                if t+1 < len(g):
-                    assert min(d) > 5
-            assert row.contact == (int(d.argmin()) if min(d) <= 5 else -1)
-            assert row.ms == r.ms and (row.contact >= 0 or r.ms == 2400)
-            assert row.up == g.up.min()
+            audit_path(path, row)
         results.append(df)
     np.testing.assert_array_equal(*inputs)
     samples = inputs[0]

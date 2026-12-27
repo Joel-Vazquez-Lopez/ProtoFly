@@ -13,7 +13,10 @@ loop = import_module("49zl_loop")
 OD = ("DM1", "DM4")
 
 
-def main(block):
+def main(block, synaptic=False, kc=False):
+    assert not (kc and synaptic)
+    extended = synaptic or kc
+    first_seed = 492101 if kc else 492001 if synaptic else 491001
     brain = import_module("49l_replay")
     mix = import_module("49r_mixture")
     memory = import_module("49zt_encounters").Memory()
@@ -34,6 +37,18 @@ def main(block):
     brain.neurons.rfc[targets] = 0*ms
     brain.net.add(taste, links)
     mn9 = [brain.index[FEEDING_MOTOR_NEURONS["MN9"][s]] for s in ("left", "right")]
+    if synaptic:
+        from brian2 import NeuronGroup
+        rule = import_module("49zw_omissions")
+        accumulator = NeuronGroup(1, "evidence : 1")
+        readout = Synapses(brain.neurons, accumulator, model="strength : 1",
+                           on_pre="evidence_post += strength")
+        readout.connect(i=ids, j=np.zeros(len(ids), dtype=int))
+        np.testing.assert_array_equal(readout.i[:], ids)
+        readout.strength = 0
+        brain.net.add(accumulator, readout)
+    if kc:
+        edges = import_module("49zza_edges").Edges(brain, roots, ids)
     del brain.nd, brain.cd, brain.circ, brain.pre_t, brain.post_t, brain.ann
     gc.collect()
     brain.net.store("start")
@@ -55,21 +70,47 @@ def main(block):
         return np.bincount(cells, minlength=len(roots))
 
     def trial(t):
-        sd, layout = 491001+t, t%2
+        sd, layout = first_seed+t, t%2
         goals = np.stack([loop.sources(layout), loop.sources(1-layout)])
         body.reset()
+        if synaptic:
+            retained = np.array(readout.strength[:])
         brain.net.restore("start")
+        if synaptic:
+            readout.strength[:] = retained
+        if kc:
+            edges.apply()
         seed(sd)
         order = [(t//2)%2, 1-(t//2)%2]
         initial = [(0, layout), (0, 1-layout)]
-        observations = []
+        observations, integrated = [], []
         for o in order:
             stimulate(initial, only=o)
             brain.net.run(100*ms)
             start = len(brain.mon.i)
+            if synaptic:
+                accumulator.evidence = 0
             brain.net.run(900*ms)
-            observations.append(np.bincount(groups, weights=observe(start)[ids]))
-        index, vector, scores = memory.choose(observations)
+            if synaptic:
+                integrated.append(float(accumulator.evidence[0]))
+            if kc:
+                x, score = edges.sample(observe(start))
+                observations.append(x)
+                integrated.append(score)
+            else:
+                observations.append(np.bincount(groups, weights=observe(start)[ids]))
+        if kc:
+            index, vector, scores = edges.choose(observations, integrated)
+        elif synaptic:
+            scores = np.asarray(integrated)
+            index = int(scores[1] > scores[0])
+            vector = rule.eligibility(observations, index)
+            first = np.unique(groups, return_index=True)[1]
+            weights = retained[first]
+            np.testing.assert_array_equal(weights[groups], retained)
+            np.testing.assert_allclose(scores, np.asarray(observations) @ weights, atol=1e-7, rtol=0)
+        else:
+            index, vector, scores = memory.choose(observations)
         chosen = order[index]
         direction = 1
         pose = np.array([0., 0., 0., 1.])
@@ -103,33 +144,44 @@ def main(block):
                 break
         return chosen, vector, scores, observations, trace, pose, goals, order
 
-    path = Path(f"results/exp49zv_{block}.npz")
+    tag = "49zza" if kc else "49zx" if synaptic else "49zv"
+    path = Path(f"results/exp{tag}_{block}.npz")
     if path.exists():
         return
     records, samples, trajectories = [], [], []
-    for t in range(8):
+    for t in range(12 if extended else 8):
         chosen, vector, scores, obs, trace, pose, goals, order = trial(t)
-        sugar_odor = block ^ int(t >= 4)
+        sugar_odor = block ^ int(t >= (7+block if extended else 4))
+        omitted = extended and t == 4
         d = np.linalg.norm(goals-pose[:2], axis=1)
         contact = int(d.argmin()) if d.min() <= 5 else -1
         spikes = -1
         if contact >= 0:
             stimulate([loop.sense(pose, goal) for goal in goals])
-            taste.rates = (100 if contact == sugar_odor else 0)*Hz
+            taste.rates = (100 if contact == sugar_odor and not omitted else 0)*Hz
             brain.net.run(100*ms)
             offset = len(brain.mon.i)
             brain.net.run(900*ms)
             spikes = int(observe(offset)[mn9].sum())
-            memory.contact(vector, spikes)
-        records.append([block, t+1, 491001+t, t%2, order[0], sugar_odor, chosen, contact, spikes,
+            if kc:
+                edges.contact(vector, spikes)
+            elif synaptic:
+                readout.strength[:] = rule.update(np.array(readout.strength[:]), vector[groups], spikes)
+            else:
+                memory.contact(vector, spikes)
+        records.append([block, t+1, first_seed+t, t%2, order[0], sugar_odor, chosen, contact, spikes,
                         len(trace)*50, min(row[13] for row in trace), *scores])
         samples.append(obs)
         trajectories.extend([[block, t+1, *row] for row in trace])
         print(records[-1], flush=True)
-    np.savez_compressed(path, records=records, samples=samples, trajectories=trajectories)
+    np.savez_compressed(path, records=records, samples=samples, trajectories=trajectories,
+                        diagnostics=edges.log if kc else [])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--block", type=int, required=True, choices=[0, 1])
-    main(parser.parse_args().block)
+    parser.add_argument("--synaptic", action="store_true")
+    parser.add_argument("--kc", action="store_true")
+    args = parser.parse_args()
+    main(args.block, args.synaptic, args.kc)
