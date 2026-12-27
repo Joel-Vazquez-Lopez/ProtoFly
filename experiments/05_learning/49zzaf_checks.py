@@ -79,3 +79,23 @@ def test_cb0573():
     np.testing.assert_array_equal(contacts[["history","episode","contact","mn9","delivered"]],
                                   expected[["history","episode","contact","mn9","delivered"]])
     assert len(sniffs)==232 and not sniffs.duplicated(["history","trial","slot"]).any()
+
+
+def test_live_feedback():
+    live = import_module("49zzak_live")
+    pd.testing.assert_frame_equal(live.schedule(),pd.read_csv(live.PATH))
+    df = pd.read_csv("docs/49zzak-results.csv",float_precision="round_trip")
+    paths = pd.read_csv("docs/49zzak-paths.csv",float_precision="round_trip")
+    with np.load("docs/49zzak-replay.npz") as a:
+        live.audit(df,paths,dict(a))
+    summary,_ = live.score(df)
+    pd.testing.assert_frame_equal(summary,pd.read_csv("docs/49zzak-summary.csv"))
+
+
+def test_matched_stay():
+    stay = import_module("49zzal_stay")
+    df = pd.read_csv("docs/49zzal-results.csv",float_precision="round_trip")
+    paths = pd.read_csv("docs/49zzal-paths.csv",float_precision="round_trip")
+    with np.load("docs/49zzal-replay.npz") as a:
+        move = stay.audit(df,paths,dict(a))
+    pd.testing.assert_frame_equal(stay.score(df,move),pd.read_csv("docs/49zzal-pairs.csv"))

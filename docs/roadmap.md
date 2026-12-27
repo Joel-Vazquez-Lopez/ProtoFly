@@ -1,13 +1,13 @@
 # Roadmap and status
 
-Last updated 26 December 2026.
+Last updated 27 December 2026.
 
 | # | Step | Status |
 |---|---|---|
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzae). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzal). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -52,4 +52,8 @@ Last updated 26 December 2026.
 
 [49zzr–v](49zzt-cross.md) found a left-side advantage for DM1 in a selected set of errors and successes. Repeating the same inputs, averaging across orientations and subtracting a fixed side offset all missed their advancement criteria. [49zzw](49zzw-balanced.md) balanced location and order across eight fresh histories. Return after omission passed at 7/8. One history missed both late pairs, so the second change remains deferred.
 
-[49zzx](49zzx-paths.md) found reliable DM1 responses at three right MBONs. All twelve selected motor routes lost reliability at a relay. The live reader bypasses these routes. [Late errors](49zzaa-late.md) retained a positive reward effect too small to win. [Memory removal](49zzz-reset.md) revealed a separate harmful effect at one immediate return. [Decay alone](49zzae-omission.md) reversed that choice and rescued another. Keep both return and reversal criteria before advancing.
+[49zzx](49zzx-paths.md) found reliable DM1 responses at three right MBONs. All twelve selected motor routes lost reliability at a relay. The live reader bypasses these routes. [Late errors](49zzaa-late.md) retained a positive reward effect too small to win. [Memory removal](49zzz-reset.md) revealed a separate harmful effect at one immediate return. [Decay alone](49zzae-omission.md) reversed that choice and rescued another. On [fresh draws](49zzaf-retention.md), retaining more memory harmed both return and adaptation. A [paired spike fit](49zzag-paired.md) lost early accuracy. Keep the existing controller.
+
+[49zzah](49zzah-reward.md) found background PAM spikes at physical contacts but no reliable sugar response. On [719 selected routes](49zzai-taste-paths.md), nine first relays carried taste information and none passed through step two. Reliable upstream taste detection and native dopamine recruitment are separate milestones.
+
+[49zzaj](49zzaj-taste-check.md) found reliable bilateral CB0573 taste responses. On [four new live histories](49zzak-live.md) its labels agreed with MN9 on all 42 contacts. [Stay controls](49zzal-stay.md) passed 8/8 late comparisons. The [next replication](49zzam-replication.md) specifies both arms in advance.

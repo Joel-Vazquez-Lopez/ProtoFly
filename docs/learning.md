@@ -4,7 +4,20 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
-## Balanced histories and downstream tracing · 49zzw onward
+## Retention and sensory reward · 49zzaf onward
+
+| Test | Outcome |
+|---|---|
+| [49zzaf · Retention](49zzaf-retention.md) | Increased retention lost two returns and six first post-switch decisions on fresh draws. The original decay reversal did not repeat. |
+| [49zzag · Paired reader](49zzag-paired.md) | Late pairs rose to 15/16 but early choices fell to 34/40. Both replay gates failed. |
+| [49zzah · PAM at contact](49zzah-reward.md) | All 16 physical replays verified. Total PAM firing increased with sugar in 3/8 pairs. Neither hemisphere passed. |
+| [49zzai · Taste pathways](49zzai-taste-paths.md) | Nine first relays passed. All 719 selected paths first failed at step one or two. |
+| [49zzaj · Bilateral CB0573](49zzaj-taste-check.md) | Detected 8/8 sugar contacts, including one MN9 miss. No positives on 8 omissions or 232 sniff windows. |
+| [49zzak · Live taste comparison](49zzak-live.md) | Both policies agreed on 42/42 contacts across four new histories. 11/12 acquisition, 4/4 returns and 8/8 late moves. No advantage. |
+| [49zzal · Stay control](49zzal-stay.md) | Original reward reached 16/16 times. Both branches correct on 8/8 late pairs. Move outcomes known before planning. |
+| [49zzam · Independent replication](49zzam-replication.md) | Plan locked. No results yet. |
+
+## Balanced histories and downstream tracing · 49zzw–ae
 
 | Test | Outcome |
 |---|---|
@@ -18,7 +31,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (88 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (95 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

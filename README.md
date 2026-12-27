@@ -20,6 +20,8 @@
 
 ![Contact outcomes before and after the hidden switch](docs/49zzw-contacts.png)
 
+In [four subsequent histories](docs/49zzak-live.md), all four returned after an empty patch. When sugar moved, two found it after one more episode and two after two. In the [matched stay controls](docs/49zzal-stay.md), all 16 contacts remained on the original reward. Both branches succeeded on 8/8 late comparisons. The stay controls were planned after seeing the move results, so an [independent replication](docs/49zzam-replication.md) is planned.
+
 ### Where does the DM1 signal weaken?
 
 Three right mushroom body output neurons (MBONs) responded consistently to DM1 reward history. On [12 paths to steering and walking neurons](docs/49zzx-paths.md), nine first lost that consistency at the first relay and three at the next. [CB1308’s voltage rose](docs/49zzad-voltage.md) with DM1 reward, but the cell stayed silent. In others, [opposing inputs](docs/49zzac-input.md) reduced the signal.
@@ -29,6 +31,10 @@ Three right mushroom body output neurons (MBONs) responded consistently to DM1 r
 The current fly chooses using a calibrated score from right MBONs, then steers with receptor feedback. The paths above were recorded in parallel. On [all three late misses](docs/49zzaa-late.md), reward history raised DM1’s relative score, but DM4 still won. Separate odour samples, external memory and hand-set steering remain part of the controller.
 
 The [earlier four histories](docs/49zzp-random.md) had 8/8 successful late comparisons and 2/4 returns. The new test balanced location and presentation order. Its early DM1 error gap fell below the prespecified replication threshold.
+
+### Does sugar activate the reward pathway?
+
+In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. The current controller still uses a feeding neuron to detect reward.
 
 ### Can the fly choose from spikes alone?
 

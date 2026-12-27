@@ -15,7 +15,10 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False):
+    if taste_stay:
+        assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check, live_taste))
+        balanced = True
     if live_taste:
         assert not any((balanced, reset_probe, voltage, omission_probe, retention, reward_probe, taste_check))
         balanced = True
@@ -236,6 +239,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         schedule = import_module("49zzw_schedule").load()
         histories = [[0, 4, 2, 6], [1, 3, 7, 5]][block]
         edges.whole = []
+        if taste_stay:
+            return import_module("49zzal_stay").simulate(block,edges,trial,outcome)
         if live_taste:
             return import_module("49zzak_live").simulate(block,edges,trial,outcome)
         if reward_probe:
@@ -316,6 +321,7 @@ if __name__ == "__main__":
     parser.add_argument("--reward-probe", action="store_true")
     parser.add_argument("--taste-check", action="store_true")
     parser.add_argument("--live-taste", action="store_true")
+    parser.add_argument("--taste-stay", action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay)

@@ -1,0 +1,17 @@
+history,initial,episode,offset,stay,move,both
+0,0,8,0,True,False,False
+0,0,9,1,True,False,False
+0,0,10,2,True,True,True
+0,0,11,3,True,True,True
+1,1,8,0,True,False,False
+1,1,9,1,True,False,False
+1,1,10,2,True,True,True
+1,1,11,3,True,True,True
+2,0,7,0,True,False,False
+2,0,8,1,True,True,True
+2,0,9,2,True,True,True
+2,0,10,3,True,True,True
+3,1,7,0,True,False,False
+3,1,8,1,True,True,True
+3,1,9,2,True,True,True
+3,1,10,3,True,True,True
