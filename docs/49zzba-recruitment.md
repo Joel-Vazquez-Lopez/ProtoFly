@@ -1,0 +1,7 @@
+# 49zzba · Does any PAM cell receive consistent positive sugar input?
+
+## Plan before analysis
+
+Use the original 49zzah matched contacts, with no release manipulation. Analyze all 307 PAM cells over the last 900 ms. Include all distinct signed incoming contacts from the 49j graph except the four disabled links. Confirm no target is a modified KC output target. Reconcile net contact-weighted spike differences against the 49zzai table. Report the total incoming sources for left PAM08 …028, the numbers active on empty and sugar across all eight histories, and the strongest contributors by sign. Also summarize active sources across targets.
+
+Compare sugar minus empty positive contact-weighted spikes, net input and mean voltage. For a candidate require positive shifts on ≥7/8 pairs with ≥3/4 per initial reward for all three measures, positive mean positive-input and net shifts, and mean voltage shift ≥0.1 mV. Report all candidates, their activation and closest sampled gap. Flag as near threshold only when a measured sugar peak comes within 1 mV or crosses. Count how many silent cells never receive even one positive input spike on sugar. Report left and right separately. Do not equate aggregate contact products with timed synaptic effects or treat a screen across 307 cells as a replication. If no joint candidate passes, prioritize the stage with the largest attrition. No behavioral change.
