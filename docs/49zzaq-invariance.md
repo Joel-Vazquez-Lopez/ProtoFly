@@ -26,3 +26,7 @@ For transfer use 49zzap policy 0 after its full audit, with identical balanced c
 Returns stayed at 3/4 DM1 and 4/4 DM4 on both cohorts. In the matched swaps the net right gain was exactly offset by the net left loss. Late improvements in replay do not establish closed-loop benefit.
 
 [Coefficients](49zzaq-model.csv) · [Historical validation](49zzaq-history.csv) · [MBON09 terms](49zzaq-cells.csv) · [49zzw](49zzaq-49zzw.csv) · [49zzam](49zzaq-49zzam.csv) · [Swaps](49zzaq-layout.csv). Run `.venv/bin/python experiments/05_learning/49zzaq_invariance.py` for development scores. Use `--fit` to recreate the coefficients, and `--transfer` after 49zzap has been audited.
+
+## Transfer
+
+On [49zzap MN9 records](49zzaq-49zzap.csv), the projected reader increased early DM1 from 14 to 17/20 and DM1 returns from 2 to 3/4. It lost one early DM4 choice (19 to 18/20) and one late pair (14 to 13/16). DM4 returns stayed 4/4. The no-loss criteria failed. The projected reader remains rejected.

@@ -22,3 +22,22 @@ done
 ```
 
 Each policy has 116 episode records. A shared physical observation is counted once. The scorer reconstructs both memories and verifies their separate forks. Only score after all eight history archives exist.
+
+## Results
+
+**Retain MN9. Neither policy passed.** The 232 policy records used 129 physical episodes over eight histories. Only history 5 diverged, after a rewarded episode 2 contact produced MN9 count 27 and bilateral counts 29 and 40. The policies then had separate memory states. All scores, paths, fork equivalence and updates verified. Minimum upright was 0.909 and all choices reached the selected patch.
+
+| Gate | MN9 | CB0573 |
+|---|---:|---:|
+| Taste (false positives) | 115/116 (0) | 116/116 (0) |
+| Fork taste | 16/16 | 16/16 |
+| Acquisition | 20/24 | 19/24 |
+| Empty encounter | 7/8 | 6/8 |
+| Immediate return DM1 / DM4 | 2/4 · 4/4 | 2/4 · 4/4 |
+| Last before switch | 7/8 | 7/8 |
+| Late pairs by initial DM1 / DM4 | 6/8 · 8/8 | 6/8 · 8/8 |
+| Minimum late pairs per history | 1 | 1 |
+
+CB0573 corrected the sole taste miss but lost an acquisition choice and an empty encounter. Both policies missed the DM1 return minimum of three. Histories 5 and 7 failed that return. On episodes 2–6 the original reader scored 10/10 DM1 left and 4/10 right, matching 49zzam. CB0573 gave 9/10 left and 3/10 right. Both gave DM4 10/10 left and 9/10 right. Defer the second switch.
+
+[Records](49zzap-results.csv) · [Paths](49zzap-paths.csv) · [Replay](49zzap-replay.npz) · [Summary](49zzap-summary.csv) · [MN9 pairs](49zzap-pairs-0.csv) · [CB0573 pairs](49zzap-pairs-1.csv). Policy 0 is MN9. Trial indices in paths point to policy record rows. History indices start at zero.
