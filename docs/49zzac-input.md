@@ -1,0 +1,9 @@
+# 49zzac · What reaches the first weak relay?
+
+## Plan before input analysis
+
+The paired late DM1 contrasts in 49zzx showed that nine motor paths first weakened at step 1 and three at step 2. Several relay counts were identical across all paired histories. Separate silence, unchanged firing and opposing inputs at the distinct first weak relays. Include LHCENT3 as the passing comparison. This is post-selection on observed output. Do not treat repeated routes as independent evidence.
+
+At each selected node sum signed anatomical contact count × presynaptic spike count over all its inputs in each sample. Separately sum the contribution from its immediately preceding cells on the frozen motor paths, the remaining inputs, excitatory inputs and inhibitory inputs. Check that the selected nodes have no altered incoming weights in the running model. Exclude the four disabled links. Compare rewarded minus unrewarded samples of the same odour at late paired offsets for DM1 and DM4, aligned by expected sign at the relay. Verify exact reconciliation. Mark a relay silent only if both arms total zero output spikes across all 16 comparisons. Report invariant but active separately.
+
+Call route input consistent if its signed change is positive in ≥12/16 with ≥5/8 per side and a positive mean. Apply the same gate to net signed input. Flag mean cancellation when route input passes but other inputs oppose it and reduce its mean by at least 50%. Report relative size of the route contribution versus all absolute incoming contact-weighted spikes. If route input passes but the relay is silent, prioritize insufficient effective drive for future membrane-level testing. Count products omit spike timing, decay, thresholds and other input streams and cannot establish the membrane mechanism. No artificial gain or connection changes.
