@@ -12,7 +12,15 @@
 | :--- | :--- |
 | [Brain](docs/phase0_closeout.md) | A Brian2 model uses FlyWire connectivity and leaky integrate-and-fire neurons. In the intact model, odour suppresses walking. |
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
-| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. An optional decoder translates memory into delayed steering at full intensity. The native motor pathway remains unresolved. The two-source learned choice test and group experiments remain unrun. |
+| [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. The live two-source pilot uses a supervised memory readout. Within-fly reversal and group experiments remain open. |
+
+### Following a rewarded odour with live feedback
+
+**The simulated fly reached the rewarded patch first in 8 of 8 trials** in a [two-seed pilot](docs/49zs-mixture.md). Switching reward changed the first patch reached in all four paired comparisons. Each trial began with two separate odour samples. During walking, both odours stimulated the same running Brian2 brain. Every 100 ms the body’s position and heading updated the sensory rates.
+
+![Live approach to DM1 and DM4 in both source layouts](docs/49zs-live.png)
+
+The controller ranks two supervised memory scores, then steers with receptor activity from the selected channel. The four no-update trajectories reached a patch but did not change with the reward label. This pilot leaves open whether the fly can learn from food encounters or recognise a mixture without separate samples. [The larger recorded-response experiments](docs/49zq-replication.md) include controls and a reproducible failure on weak left-side DM4.
 
 ### Steering with two distinct odours
 

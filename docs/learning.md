@@ -4,6 +4,21 @@ Goal: odour-sugar learning in the whole-brain model, then in the body: a fly tha
 predicted sugar. In flies this is mushroom-body learning: odours activate sparse Kenyon-cell (KC) sets, sugar
 activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 
+## From steering to patch entry · 49zl–s
+
+Each patch has a 5 mm radius. Entry is measured from the thorax at 50 ms intervals. No food consumption or retention is inferred. The earlier series used a continuously simulated body with a lookup table of recorded brain responses. The live pilots advance Brian2 between movement blocks.
+
+| Test | Outcome |
+|---|---|
+| [49zl · Pose feedback](49zl-feedback.md) | 40/40 matched contacts on reserved seeds, none in opposite, blind or frozen controls. The low-intensity match criterion failed. |
+| [49zm · Choice](49zm-choice.md) | 37/40 correct first contacts, three timeouts. Blind 14/40, frozen 0/40. |
+| [49zn · Asymmetric placement](49zn-shift.md) | 80/80 correct across mirrored geometries with overlapping sequences of changing responses. |
+| [49zo · Repeated observations](49zo-repeat.md) | Three-score averages brought weak left DM4 from 7/10 to 8/10 switches. This reused the diagnostic records. |
+| [49zp · Changing draws](49zp-rotation.md) | Changing only the draw schedule recovered all three prior timeouts. |
+| [49zq · Independent replication](49zq-replication.md) | Single-response choice 39/40, with the same weak neural failure. Integrated scores passed all gates, with 40/40 correct. |
+| [49zr · Live single patch](49zr-live.md) | 7/8 matched, 1/8 opposite, 0/8 frozen. A reversed initial decision persisted for the encounter. |
+| [49zs · Live two-source pilot](49zs-mixture.md) | 8/8 correct first contacts with both odours active during movement. Two seeds, separate initial samples and engineered channel selection. |
+
 ## Conditional memory · 49z
 
 [49y](49y-overlap.md) showed that shared KCs account for most interference and much of the intended change. In [49z](49z-context.md) each target MBON can reduce a shared input’s weight when the current local pattern resembles rewarded training trials. The detector requires stored training observations, explicit reward, trial boundaries and a hand-set 80% gain reduction. All trials use the 49w movement settings and hand-set starting scale ×5.
@@ -26,7 +41,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zj · Transfer](49zj-transfer.md) | At half strength the four-cell score fell to 41/48 and the body gate stayed closed. |
 | [49zk · Mixed training](49zk-mixed.md) | Adding MBON inputs and half-strength training yielded 80/80 correct match decisions and 40/40 paired improvements on fresh half-strength trials. |
 
-**Decision.** Preserve 49z as an engineering reference. It demonstrates conditional memory with a direct reward signal and a local detector. Biologically grounded learning and a working link to choice remain unresolved. Experiment 50 stays on hold.
+**Decision.** Preserve 49z as an engineering reference. It demonstrates conditional memory with a direct reward signal and a local detector. Engineered choice now works in constrained tests. Biological acquisition and native steering remain unresolved. Experiment 50 stays on hold.
 
 ## Learning and movement · experiments 49l–49y
 

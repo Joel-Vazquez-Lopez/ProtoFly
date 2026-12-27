@@ -90,3 +90,25 @@ def test_replication_tables_and_blind_labels():
         assert len(blind) == 40
         assert blind.groupby(["seed", "layout"])["first"].nunique().max() == 1
         assert choices[choices.arm == "frozen"].timeout.sum() == 40
+
+
+def test_published_live_trajectories():
+    from pathlib import Path
+    import pandas as pd
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    single = import_module("49zr_report")
+    choice = import_module("49zs_report")
+    a = pd.read_csv(docs / "49zr-traces.csv")
+    b = pd.read_csv(docs / "49zs-traces.csv")
+    hits = {"matched": 0, "opposite": 0, "frozen": 0}
+    for (_, side, _, arm), g in a.groupby(["seed", "side", "odor", "arm"]):
+        hits[arm] += single.audit(g, side, arm)[0]
+    assert hits == {"matched": 7, "opposite": 1, "frozen": 0}
+    successes, controls = 0, 0
+    for key, g in b.groupby(["seed", "layout", "assignment"]):
+        result = choice.audit(g, *key)
+        if key[2] >= 0:
+            successes += int(result[3] == key[2])
+        else:
+            controls += 1
+    assert (successes, controls) == (8, 4)

@@ -154,6 +154,10 @@ class Expression:
             return
         with np.load(RESULTS / f"exp{tag}_baseline_{sd}.npz") as ref:
             np.testing.assert_array_equal(prefix, ref["prefix"][j, o])
+        self.apply_prefix(prefix)
+
+    def apply_prefix(self, prefix):
+        """Apply the detector to a live KC observation without replay I/O."""
         opened = self.detector.predict(prefix)[0, 0]
         self.brain.synapses.w_[self.edges] = self.base * (1 - .8 * (self.active & opened[self.j]))
 
