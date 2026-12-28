@@ -1,0 +1,9 @@
+tag,positive,hits,controls,errors,min_hit_panel,max_control,passed
+bp_dh,8,8,8,0,6,0,True
+bp_dj,8,8,8,0,7,0,True
+bs_dh,8,8,8,0,7,0,True
+bs_dj,8,8,8,0,5,0,True
+co,8,8,16,0,7,0,True
+cs,8,8,16,0,7,0,True
+bv_A,4,4,4,0,6,0,True
+bv_B,4,4,4,0,1,0,True

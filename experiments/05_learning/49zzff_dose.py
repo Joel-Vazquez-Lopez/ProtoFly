@@ -39,7 +39,7 @@ def rates(arm):
     return r
 
 
-def simulate(brain,roots,edges,trial,outcome,two):
+def simulate(brain,roots,edges,trial,outcome,two,matched=False):
     from brian2 import ms,seed
     pd.testing.assert_frame_equal(seeds(),pd.read_csv("docs/49zzff-seeds.csv"))
     tag = "cs" if two else "co"
@@ -48,8 +48,12 @@ def simulate(brain,roots,edges,trial,outcome,two):
     targets = np.r_[fd.leaders().source,CB,bn.subtype_roots("LB3c"),bn.subtype_roots("LB3d")].astype(np.int64)
     ids = np.searchsorted(roots,targets)
     np.testing.assert_array_equal(roots[ids],targets)
+    series = "fj" if matched else "ff"
+    arms = [(a,i) for a in ARMS for i in [0,1]]+[("omit",2)]
+    if matched:
+        arms = arms[4:8]
     for h in range(8):
-        dest = Path(f"results/exp49zzff_{tag}_{h}.npz")
+        dest = Path(f"results/exp49zz{series}_{tag}_{h}.npz")
         if dest.exists():
             continue
         group = rows[rows.history==h]
@@ -73,7 +77,8 @@ def simulate(brain,roots,edges,trial,outcome,two):
         brain.net.store("fork")
         sd = int(seeds().query("tag==@tag and history==@h").seed.iloc[0])
         counts,readouts = [],[]
-        for arm,panel in [("verify",0)]+[(a,i) for a in ARMS for i in [0,1]]+[("omit",2)]:
+        events = {}
+        for arm,panel in [("verify",0)]+arms:
             print(tag,h,arm,panel,"restoring",flush=True)
             brain.net.restore("fork",restore_random_state=arm=="verify")
             assert len(brain.mon.i)==start and float(brain.net.t/ms)==end
@@ -93,10 +98,19 @@ def simulate(brain,roots,edges,trial,outcome,two):
                 continue
             x = np.stack([np.bincount(c[t<ms_ * 10],minlength=len(roots))[ids] for ms_ in fd.DURATIONS])
             np.testing.assert_array_equal(x[-1,3:5]-x[0,3:5],result[2:4])
+            if matched:
+                with np.load(f"results/exp49zzff_{tag}_{h}.npz") as prior:
+                    j = 2*ARMS.index(arm)+panel
+                    assert sd==prior["seed"]
+                    np.testing.assert_array_equal(targets,prior["roots"])
+                    np.testing.assert_array_equal(x,prior["counts"][j])
+                    np.testing.assert_array_equal(result,prior["readouts"][j])
+                events[f"t{len(counts)}"] = t.astype(np.int16)
+                events[f"c{len(counts)}"] = c
             counts.append(x)
             readouts.append(result)
         tmp = dest.with_suffix(".partial.npz")
-        np.savez_compressed(tmp,roots=targets,counts=counts,readouts=readouts,seed=sd)
+        np.savez_compressed(tmp,roots=targets,counts=counts,readouts=readouts,seed=sd,**events)
         tmp.replace(dest)
         print(tag,h,"verified",flush=True)
 

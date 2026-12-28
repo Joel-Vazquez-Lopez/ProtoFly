@@ -69,3 +69,29 @@ def test_reduced_relay_spikes():
     compare("fi-summary",[s])
     top = s[s.group=="720575940630461660"]
     assert len(top)==2 and top.selective.all() and top.imbalance.all() and top.fraction.min()>.7
+
+
+def test_matched_relays():
+    s = import_module("49zzfj_matched").audit(**replay("fj-replay"))
+    compare("fj-summary",[s])
+    assert s[s.group=="720575940630461660"].wins.min()==8
+    assert s[s.group=="all"].imbalance.sum()==3
+
+
+def test_arrival_timing():
+    frames = import_module("49zzfk_timing").audit(read("fk-edges"),**replay("fk-replay"))
+    compare("fk-trials fk-summary fk-leaders",frames)
+    assert frames[1].query("group=='B'").wins.tolist()==[7,4]
+
+
+def test_later_specificity():
+    d,s = import_module("49zzfl_later").audit(**replay("fl-replay"))
+    compare("fl-later fl-scores",[d,s])
+    assert s.passed.all() and d.passed.sum()==7
+
+
+def test_ordered_pam_paths():
+    d = import_module("49zzfm_routes").audit(read("fm-nodes"),read("fm-edges"),**replay("fm-replay"))
+    compare("fm-paths",[d])
+    assert len(d)==146 and d.root.nunique()==52 and not d.ordered.any()
+    assert (d.miss_first+d.miss_second==32).all()

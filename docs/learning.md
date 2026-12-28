@@ -128,6 +128,8 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzfd · Small populations](49zzfd-sources.md), [49zzfe · Half panels](49zzfe-halves.md) | Left CB0480 distinguished full panels in 100 ms but missed every LB3c contact on the second receptor subset in the original screen. |
 | [49zzff · Dose controls](49zzff-dose.md) | Only the late CB0573 rule passed every dose and subset, detecting 63/64 LB3c contacts and rejecting 80/80 controls. |
 | [49zzfg · Routing](49zzfg-routing.md), [49zzfh · Intermediates](49zzfh-relays.md), [49zzfi · Reduced responses](49zzfi-reduced.md) | Right CB0499 accounted for 75% of the early weighted A minus B difference in the original unpaired subset comparison. |
+| [49zzfj · Matched subsets](49zzfj-matched.md), [49zzfk · Timing](49zzfk-timing.md) | Right CB0499 consistently favored A, but the early pooled difference and first arrival gates failed. |
+| [49zzfl · Later spikes](49zzfl-later.md), [49zzfm · Routes to PAM](49zzfm-routes.md) | One early CB0499 spike identified 56/56 archived LB3c contacts with zero errors on 72 controls. None of 146 short excitatory paths completed an ordered chain. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -143,7 +145,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (208 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (212 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
