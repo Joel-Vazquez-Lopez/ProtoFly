@@ -236,3 +236,18 @@ def test_restricted_live():
     compare("gg-comparison gg-triples",[z,t])
     assert all(g.values()) and not z.choice_change.any() and not z.contact_change.any()
     assert z.kc_changed.max()>0 and z.mbon_changed.max()>0
+
+
+def test_complement_live():
+    z,t,g = import_module("49zzgh_control").audit()
+    compare("gh-comparison gh-triples",[z,t])
+    assert not g["retention"] and g["perfect_taste"]
+    assert z.choice_change.sum()==71 and z.miss.sum()==76
+
+
+def test_complement_first_split():
+    r,q,s = import_module("49zzgi_divergence").audit()
+    r["feature"] = r.feature.astype("int64")
+    compare("gi-ranks gi-trials gi-summary",[r,q,s])
+    assert r.feature.iloc[0]==720575940628783363
+    assert (q.query("stage=='split'").restore_leader>0).sum()==7

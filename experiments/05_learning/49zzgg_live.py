@@ -8,12 +8,13 @@ gf = import_module("49zzgf_restriction")
 co = import_module("49zzco_fresh")
 
 
-def selected():
-    return gf.fz.fy.nodes()[1].root.to_numpy()[gf.mask()]
+def selected(complement=False):
+    m = gf.mask()
+    return gf.fz.fy.nodes()[1].root.to_numpy()[~m if complement else m]
 
 
 class Restriction:
-    def __init__(self,edges,roots):
+    def __init__(self,edges,roots,complement=False):
         p = pd.read_csv("docs/49zzfy-plastic.csv")
         pre = roots[np.asarray(edges.syn.i[edges.edges])]
         post = roots[np.asarray(edges.syn.j[edges.edges])]
@@ -22,8 +23,11 @@ class Restriction:
         np.testing.assert_array_equal(edges.index,p["index"])
         np.testing.assert_allclose(edges.base,p.weight.to_numpy()*.000275*5,atol=1e-14,rtol=0)
         assert edges.gain==4
-        self.keep = np.isin(post,selected())
-        assert len(np.unique(post[self.keep]))==12
+        self.keep = np.isin(post,selected(complement))
+        assert len(np.unique(post[self.keep]))==(18 if complement else 12)
+        assert self.keep.sum()==(4747 if complement else 10788)
+        if complement:
+            np.testing.assert_array_equal(self.keep,~np.isin(post,selected()))
         print("selected pairs",self.keep.sum(),flush=True)
 
     def apply(self,edges):
@@ -36,9 +40,9 @@ class Restriction:
         np.testing.assert_array_equal(edges.actual[~self.keep],edges.base[~self.keep])
 
 
-def verify(h,data):
+def verify(h,data,complement=False):
     with np.load(f"results/exp49zzcs_{h}.npz") as baseline:
-        np.testing.assert_array_equal(data["mask"],selected())
+        np.testing.assert_array_equal(data["mask"],selected(complement))
         for key in ["obs","diag","records","traces","final"]:
             np.testing.assert_array_equal(data[key][0],baseline[key][0])
         def first(x):

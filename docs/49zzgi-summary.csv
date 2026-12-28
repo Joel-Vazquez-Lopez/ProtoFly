@@ -1,0 +1,15 @@
+stage,group,n,mean,hits,initial0,initial1,passed
+second,cs,8,0.060699506643709066,8,4,4,True
+second,gg,8,0.06455170945432173,8,4,4,True
+second,gh,8,-0.01127041804286321,3,1,2,False
+second,restore_pair,8,0.0649979637284765,7,3,4,True
+second,restore_other,8,-0.012804566911213091,5,2,3,False
+second,restore_kc,8,-0.014034726259280744,6,3,3,False
+second,restore_leader,8,0.03513795461964152,7,3,4,True
+split,cs,8,0.07052775942237875,8,4,4,True
+split,gg,8,0.060788450564639315,8,4,4,True
+split,gh,8,-0.027630407278930104,0,0,0,False
+split,restore_pair,8,0.09883632918128196,7,3,4,True
+split,restore_other,8,-0.029909797755641055,2,1,1,False
+split,restore_kc,8,-0.05365958656112234,3,2,1,False
+split,restore_leader,8,0.040656198210184,7,3,4,True

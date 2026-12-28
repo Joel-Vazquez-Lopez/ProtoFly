@@ -14,9 +14,9 @@ def data(tag):
         return d,p,dict(f)
 
 
-def compare():
-    b,p0,x = data("cs")
-    d,p,a = data("gg")
+def compare(tag="gg",baseline="cs"):
+    b,p0,x = data(baseline)
+    d,p,a = data(tag)
     triples,gates,matched = co.audit(d,p,a,two=True)
     pd.testing.assert_frame_equal(b[co.expanded(True).columns],d[co.expanded(True).columns])
     first = d.index[d.episode==1]
