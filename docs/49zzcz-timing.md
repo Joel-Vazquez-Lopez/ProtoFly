@@ -1,0 +1,7 @@
+# 49zzcz · Timed input to silent CB0631
+
+## Plan before recording
+
+Repeat all 32 matched subtype contacts from 49zzcy with unchanged circuitry. Record left CB0631 voltage and g from 99.9 ms to the end of contact at 0.1 ms resolution after group integration. Collect every incoming spike affecting the late samples using live edge weights and the verified 1.8 ms delay. Require exact earlier approach checks, original whole-neuron early and late spike counts and 49zzcy voltages, no refractory samples, and reconstruction of voltage and g to 1e-6 mV. Do not select or drop windows.
+
+Decompose mean late voltage relative to rest into starting state, left and right CB0573, left AN_GNG_30 root 720575940655014049, the two leading LHCENT1 roots from 49zzcx and remaining input. Verify additivity to 1e-6 mV. For each cohort compare paired LB3c minus LB3d mean contributions. Require the detector pair alone and then the detector pair plus AN_GNG_30 to gain ≥0.1 mV on average, positive in ≥7/8 histories and ≥3/4 per initial reward separately. Also report full mean response and median first effective arrival by panel for named sources, excluding absent events and reporting missing counts. If the detector pair passes but the combined group fails, prioritize matched fixed-input removal of AN_GNG_30 before considering any graph edits. Otherwise examine remaining inhibition. Passive decomposition cannot establish changes in network behaviour.
