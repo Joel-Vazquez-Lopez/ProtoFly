@@ -15,7 +15,14 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False,absence_events=False,dose_events=False):
+    if dose_events:
+        assert not (transfer_events or absence_events)
+        dose = import_module('49zzff_dose')
+        transfer_events = True
+    if absence_events:
+        assert not transfer_events
+        transfer_events = True
     if transfer_events:
         assert block==0 and (fresh_events or two_spike_events)
     if dpm_voltage:
@@ -355,9 +362,10 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
                 stimulus = 0 if omitted else 1 if contact==sugar_odor else 2
                 if stimulus:
                     switches[stimulus-1]()
-                taste.rates = (100 if stimulus else 0)*Hz
+                expected_rates = dose.rates(part) if dose_events else np.full(20,100 if stimulus else 0)
+                taste.rates = expected_rates*Hz
                 panel_rates = np.asarray(taste.rates[:]/Hz)
-                np.testing.assert_array_equal(panel_rates,np.full(20,100 if stimulus else 0))
+                np.testing.assert_array_equal(panel_rates,expected_rates)
                 drive = off_drive = 0
                 for label,switch in enumerate(switches,1):
                     panel_weights = np.asarray(switch.links.w_[:])
@@ -416,7 +424,9 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         if correct_sign:
             return import_module("49zzcq_correction").simulate(edges,trial,outcome)
         if transfer_events:
-            return import_module("49zzfa_transfer").simulate(brain,roots,edges,trial,outcome,two_spike_events)
+            if dose_events:
+                return dose.simulate(brain,roots,edges,trial,outcome,two_spike_events)
+            return import_module("49zzfc_absence" if absence_events else "49zzfa_transfer").simulate(brain,roots,edges,trial,outcome,two_spike_events)
         if fresh_events:
             return import_module("49zzco_fresh").simulate(block,edges,trial,outcome,two=two_spike_events)
         if hidden_omission:
@@ -559,9 +569,11 @@ if __name__ == "__main__":
     parser.add_argument("--odour-drive",choices=["on","off","restored","no-walk","no-walk-restored","cold","interrupt","corrected"])
     parser.add_argument("--terminal-cut",action="store_true")
     parser.add_argument("--relay-gain",action="store_true")
+    parser.add_argument("--dose-events",action="store_true")
+    parser.add_argument("--absence-events",action="store_true")
     parser.add_argument("--transfer-events",action="store_true")
     parser.add_argument("--dpm-voltage",action="store_true")
     parser.add_argument("--boundary-voltage",action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control, args.repeat_proxy, args.second_reversal, args.memory_control, args.hidden_omission, args.fresh_events, args.correct_sign, args.two_spike_events, args.relay_voltage, args.relay_timing, args.pam_events, args.contact_noise, args.before_events, args.odour_drive, args.terminal_cut, args.boundary_voltage,args.relay_gain,args.dpm_voltage,args.transfer_events)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control, args.repeat_proxy, args.second_reversal, args.memory_control, args.hidden_omission, args.fresh_events, args.correct_sign, args.two_spike_events, args.relay_voltage, args.relay_timing, args.pam_events, args.contact_noise, args.before_events, args.odour_drive, args.terminal_cut, args.boundary_voltage,args.relay_gain,args.dpm_voltage,args.transfer_events,args.absence_events,args.dose_events)

@@ -1,0 +1,7 @@
+panel,rule,detected,correct,even,odd,A,B,passed
+LB3c,CB0480,4,4,2,2,4,0,False
+LB3c,trio,3,3,2,1,3,0,False
+LB3c,CB0573,8,8,4,4,4,4,True
+LB3d,CB0480,0,8,4,4,4,4,True
+LB3d,trio,0,8,4,4,4,4,True
+LB3d,CB0573,0,8,4,4,4,4,True
