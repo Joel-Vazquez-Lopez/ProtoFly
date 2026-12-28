@@ -1,0 +1,7 @@
+# 49zzcm · Cost of switching immediately after one miss
+
+## Plan before analysis
+
+Use the audited proxy trials in 49zzch and 49zzci separately, followed by the carried second reversal in 49zzcj. Compare only first misses at hidden moves and scheduled omissions where the previous target was reached with no bilateral sugar detection. Require unchanged reward and a return trial after omission. Exclude timeouts, report counts, verify no bilateral signal and score the next observed choice. Inspect both initial rewards. Count first misses reached on the other odour separately. Do not mix stay controls into the comparison.
+
+Compare the actual next choice against two deterministic decision rules applied to those same events, always repeat or always switch the contacted odour. Use intended choice only, no simulated walking. Require all eligible events to be scored. A switch rule is a candidate only if it improves next-choice reversal accuracy by at least two per cohort with no decrease on omission returns in either original cohort. Separately compute the exact upper bound on correct choices for a rule that sees only the contacted odour identity and binary taste at the miss, by summing majority labels per contacted identity within each original cohort. If the bound precludes both perfect returns and perfect adaptation, retain current dynamics and plan a test with independent hidden omissions. Do not infer a bound for rules with access to memory, timing or stimulus history.
