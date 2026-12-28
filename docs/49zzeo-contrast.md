@@ -1,0 +1,7 @@
+# 49zzeo · Which DPM inputs carry reproducible contrast?
+
+## Plan before analysis
+
+For each DPM side decompose measured late voltage into starting state, positive inputs, same-side APL and remaining negative inputs using the verified 49zzem replay. Compare LB3c minus LB3d within history for each component and the total. Require a consistent direction with absolute mean ≥0.1 mV, ≥7/8 strict wins, ≥3/4 per initial reward and absolute mean larger than mean absolute within-panel reseeding change separately for each cohort and seed. Report paired variability and reseeding magnitude. Rank components by mean absolute paired difference and by reseeding magnitude. These are descriptive contributions, not independent variance shares.
+
+Then replace each time-varying contribution in turn with its mean across the 16 contacts in that cohort and seed, pooled over panels and histories without labels. Retain the other measured contributions. Repeat the 49zzen continuous APL reduction screen on both sides, scaling the common APL waveform when APL is replaced. Include possible crossings at zero reduction. Also isolate each component by holding the other three at their pooled trajectories. Require the same fixed reduction to pass all four sets within a side and condition. Verify the untouched condition against 49zzen. If none pass, deprioritize uniform DPM disinhibition. This retrospective attribution cannot establish a live intervention.
