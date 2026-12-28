@@ -57,3 +57,12 @@ def test_live_spike_proxy():
     d = pd.read_csv("docs/49zzch-summary.csv")
     assert d.passed.all() and d.late.tolist()==[16,16]
     assert d.acq.tolist()==[22,24] and d.returns.tolist()==[7,8]
+
+
+def test_independent_proxy():
+    ci = import_module("49zzci_repeat")
+    from types import SimpleNamespace
+    verify_live("ci",SimpleNamespace(load=ci.load,bw=ci.ch.bw,reconstruct=ci.ch.reconstruct))
+    d = pd.read_csv("docs/49zzci-summary.csv")
+    assert d.passed.all() and d.late.tolist()==[13,16]
+    assert d.acq.tolist()==[22,24] and d.returns.tolist()==[8,7]
