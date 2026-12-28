@@ -1,0 +1,7 @@
+# 49zzeu · Which projection operation weakens cross-cohort transfer?
+
+## Plan before analysis
+
+Use the detector-excluded distance-two inputs and 1,704 complete direct targets from 49zzet. Keep source features once per connected root, repeat them once per edge without pooling, and then weight each separate edge by its native signed count. These last two Gram matrices weight each source by outdegree or by sum of squared edge weights. Compare to pooling at the target with unit signs, native signed weights, and native signed weights divided by the square root of the sum of squared incoming projection weights at each target. Include separate nonpooled-source controls after each source is rescaled to unit outgoing squared norm before pooling with its native relative weights. Verify the raw native pooled result against 49zzet. These diagnostic normalizations are analysis controls and do not alter the simulator.
+
+Apply the same four transfer gates and familywise sign reference across all listed comparisons. Include the original unfiltered distance-two population as a benchmark, retaining all comparisons in the family. For each stage report the largest source or target shares of total paired squared differences, the top ten share, and the same for the original 52 reliable sources where identifiable. If weighting alone breaks transfer, quantify which sources dominate. If pooling breaks transfer, separate cancellation from dilution. If no operation specifically accounts for the change, report the mixed result. No causal inference or model changes.
