@@ -1,0 +1,11 @@
+tag,condition,sugar,other,sugar_ms,other_ms,sugar_gap,other_gap,passed
+bp,bound,8,8,153.3,187.8,,,False
+bp,full,0,0,,,11.26115708835173,9.189505047143975,False
+bp,no_lh,0,0,,,4.183402946203948,2.4547346624794812,False
+bp,positive,8,8,203.15,193.75,,,False
+bp,positive_no_an,8,8,203.15,193.75,,,False
+bs,bound,8,8,199.85000000000002,183.10000000000002,,,False
+bs,full,0,0,,,9.176415951051212,10.569661982500122,False
+bs,no_lh,0,0,,,3.7694261115647336,4.123681990017438,False
+bs,positive,8,8,219.60000000000002,188.25,,,False
+bs,positive_no_an,8,8,219.60000000000002,191.3,,,False

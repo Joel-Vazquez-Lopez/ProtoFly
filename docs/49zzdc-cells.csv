@@ -1,0 +1,13 @@
+root,cell,side,pam,bp_LB3c_0,bp_LB3c_1,bp_LB3c_2,bp_LB3c_3,bp_LB3c_4,bp_LB3c_5,bp_LB3c_6,bp_LB3c_7,bp_LB3d_0,bp_LB3d_1,bp_LB3d_2,bp_LB3d_3,bp_LB3d_4,bp_LB3d_5,bp_LB3d_6,bp_LB3d_7,bs_LB3c_0,bs_LB3c_1,bs_LB3c_2,bs_LB3c_3,bs_LB3c_4,bs_LB3c_5,bs_LB3c_6,bs_LB3c_7,bs_LB3d_0,bs_LB3d_1,bs_LB3d_2,bs_LB3d_3,bs_LB3d_4,bs_LB3d_5,bs_LB3d_6,bs_LB3d_7,bp_silent,bp_gain,bp_n,bp,bs_silent,bs_gain,bs_n,bs,passed
+720575940616882757,PAM11,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940617630182,CB0114,right,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940619785492,PAM01,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940622338269,PAM08,right,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940625683716,PAM01,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940627113544,CB0546,left,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940631117586,PAM06,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940631688808,PAM01,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940638663221,CB0631,left,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940642631387,PAM15,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940644747828,PAM08,right,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False
+720575940645932579,PAM01,left,True,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,True,0.0,0,False,True,0.0,0,False,False

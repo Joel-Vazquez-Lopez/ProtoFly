@@ -5,9 +5,13 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False,relay_voltage=False):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
+        self.timing = None
+        if relay_timing:
+            from importlib import import_module
+            self.timing = import_module("49zzcz_timing").Timing(brain,roots)
         self.relay_voltage = relay_voltage
         relays = relays or relay_voltage
         self.relays = relays
@@ -43,7 +47,7 @@ class RewardMonitor:
                 tag = f"49zzbv_{subtype}"
             original_tag = tag if self.relay_voltage else "49zzah"
             if self.relay_voltage:
-                tag = "49zzcy_"+tag
+                tag = ("49zzcz_" if self.timing else "49zzcy_")+tag
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -112,6 +116,9 @@ class RewardMonitor:
                 np.testing.assert_array_equal(signals[0][:,:2000],signals[1][:,:2000])
                 with np.load(f"results/exp49zzas_{h}.npz") as prior:
                     np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
+            if self.timing:
+                np.savez_compressed(dest,**self.timing.record(original_tag,h,end_ms))
+                continue
             np.savez_compressed(dest,mn9=feeding,v=signals,early=early,whole=whole,indices=self.ids,
                                 roots=self.roots,side=self.side,types=self.types,threshold=self.threshold)
 

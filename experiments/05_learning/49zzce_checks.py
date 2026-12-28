@@ -162,3 +162,48 @@ def test_silent_relay_voltages():
     late = d[d.window=="late"]
     assert not late.response.any() and not late.near.any()
     assert late[late.cell=="CB0631"].n.tolist()==[6,6]
+
+
+def test_timed_relay_and_exclusion():
+    d,s = import_module("49zzda_exclusion").evaluate()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzda-windows.csv"))
+    pd.testing.assert_frame_equal(s,pd.read_csv("docs/49zzda-summary.csv"))
+    assert s.contrast.all() and not s.near.any()
+
+
+def test_cb0631_ceiling():
+    d,s = import_module("49zzdb_ceiling").evaluate()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzdb-windows.csv"))
+    pd.testing.assert_frame_equal(s,pd.read_csv("docs/49zzdb-summary.csv"))
+    assert not s.passed.any() and not d[d.condition=="no_lh"].crossed.any()
+
+
+def test_longer_detector_paths():
+    paths = pd.read_csv("docs/49zzdc-paths.csv")
+    cells = pd.read_csv("docs/49zzdc-cells.csv")
+    pd.testing.assert_frame_equal(import_module("49zzdc_longer").audit(paths,cells),cells)
+    assert len(paths)==10 and cells.bp_silent.all() and cells.bs_silent.all()
+    d = pd.read_csv("docs/49zzdd-paths.csv")
+    s = pd.read_csv("docs/49zzdd-counts.csv")
+    assert s[s["mode"]=="reliable"].intermediates.tolist()==[148,144]
+    assert set(d["mode"])=={"active","anatomical"}
+    assert not d.reliable.any()
+    for row in d.itertuples():
+        path = list(map(int,row.path.split()))
+        assert path[0]=={"left":720575940625867056,"right":720575940631349335}[row.origin]
+        assert path[-1]==row.endpoint and len(set(path))==len(path)==row.hops+1
+    for _,g in d.groupby("origin"):
+        a,b = [g[g["mode"]==m] for m in ["active","anatomical"]]
+        assert len(a)==164 and len(b)==281 and set(a.endpoint)<=set(b.endpoint)
+        assert a.active.sum()==8
+
+
+def test_signed_pam_paths_and_voltage():
+    df = import_module("49zzdf_endpoints")
+    d = df.audit(pd.read_csv("docs/49zzdf-inputs.csv"))
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzdf-summary.csv"))
+    assert not d.sugar_spikes.any() and not d.other_spikes.any()
+    with np.load("docs/49zzdg-replay.npz") as f:
+        v = import_module("49zzdg_pamvoltage").audit(f["v"])
+    pd.testing.assert_frame_equal(v,pd.read_csv("docs/49zzdg-results.csv"))
+    assert not v.near.any() and v[v.passed].root.tolist()==[720575940623398524]*2

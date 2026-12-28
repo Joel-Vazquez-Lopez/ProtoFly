@@ -80,6 +80,14 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzcw · CB0631](49zzcw-cb0631.md) | Both detectors reached the relay. Total signed input gained in only 6/8 pairs per cohort. |
 | [49zzcx · Competition](49zzcx-competition.md) | Neither LHCENT1 source dominated alone. AN_GNG_30 lost positive drive on LB3c. |
 | [49zzcy · Voltage](49zzcy-voltage.md) | CB0631 remained ≥9.17 mV below threshold on late LB3c contacts. PAM11 stayed silent. |
+| [49zzcz · Timing](49zzcz-timing.md) | Detector gain replicated. AN_GNG_30 opposed the contrast on the other panel. |
+| [49zzda · Fixed exclusion](49zzda-exclusion.md) | Removing AN_GNG_30 arrivals restored contrast without moving sugar peaks. |
+| [49zzdb · Firing bounds](49zzdb-ceiling.md) | Dropping both LHCENT1 inputs gave no spikes. Dropping all negative arrivals recruited both panels. |
+| [49zzdc · Longer paths](49zzdc-longer.md) | Three second relays and nine PAM targets stayed silent. |
+| [49zzdd · Positive reach](49zzdd-reach.md) | No PAM endpoint via reliably increasing intermediates at any depth. |
+| [49zzde · Signed reach](49zzde-signed.md) | Five PAM endpoints, all predicted to decrease. |
+| [49zzdf · Terminal inputs](49zzdf-endpoints.md) | Three replicated total input decreases through CL129 pathways. All five targets were silent. |
+| [49zzdg · PAM08 voltage](49zzdg-pamvoltage.md) | One right PAM08 showed a replicated subthreshold decrease. No near-threshold recruitment. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -95,7 +103,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (160 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (164 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
