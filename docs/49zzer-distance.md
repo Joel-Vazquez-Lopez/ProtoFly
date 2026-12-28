@@ -1,0 +1,7 @@
+# 49zzer · How far upstream does transferable taste information appear?
+
+## Plan before analysis
+
+On the corrected fixed graph, compute minimum directed hop distance to any of the 307 PAM endpoints via nonzero links of either sign. Stop at distance four. Exclude both stimulated taste panels and PAM from intermediate and source groups. Keep CB0573 in the primary groups and repeat after excluding both detectors as features. This is distance to PAM, not distance from the sensory panel. Compare distance one with 49zzeq, accounting for the new exclusions.
+
+Use full 64 intact recordings, the same ten 100 ms count features shifted once by 1.8 ms for comparability, and the same two-way transfer and sign swaps as 49zzeq. Require ≥7/8 strict wins with ≥3/4 per initial reward and positive mean in all four sets plus familywise p ≤0.05 over eight tests. Use exact integer trial Gram matrices to avoid publishing full brain recordings and reconcile direct inputs against 49zzep. Report group sizes, active roots and the number of 49zzdx reliable late sources by distance. Verify CB0573 positions and count control. If transfer appears, identify the shortest passing distance after detector removal. Compare matched source counts and identify which direct inputs sit between this population and PAM before inferring a bottleneck. If no group passes, distinguish dilution by inactive or noisy features from absent panel information.
