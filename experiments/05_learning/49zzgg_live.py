@@ -40,7 +40,14 @@ class Restriction:
         np.testing.assert_array_equal(edges.actual[~self.keep],edges.base[~self.keep])
 
 
-def verify(h,data,complement=False):
+def verify(h,data,complement=False,independent=False):
+    if independent:
+        schedule = co.expanded(True,True).query("history==@h")
+        np.testing.assert_array_equal(data["mask"],selected())
+        np.testing.assert_array_equal(data["records"][:,:5],schedule[["episode","seed","layout","first","sugar"]])
+        assert not data["traces"][0].any()
+        np.testing.assert_array_equal(np.unique(data["paths"][:,0]),schedule.index)
+        return
     with np.load(f"results/exp49zzcs_{h}.npz") as baseline:
         np.testing.assert_array_equal(data["mask"],selected(complement))
         for key in ["obs","diag","records","traces","final"]:

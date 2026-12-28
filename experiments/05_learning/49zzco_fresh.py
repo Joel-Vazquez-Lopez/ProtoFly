@@ -10,10 +10,13 @@ base = cj.base
 
 
 
-def load(freeze=False, two=False):
+def load(freeze=False, two=False, independent=False):
     tag = "49zzcs" if two else "49zzco"
+    if independent:
+        assert two
+        tag = "49zzgj"
     path = Path(f"docs/{tag}-schedule.csv")
-    start = 507000 if two else 506000
+    start = 516000 if independent else 507000 if two else 506000
     timing = np.random.default_rng(start)
     sensory = np.random.default_rng(start+1)
     rows = []
@@ -37,9 +40,9 @@ def load(freeze=False, two=False):
     return d
 
 
-def expanded(two=False):
+def expanded(two=False,independent=False):
     parts = []
-    for h,g in load(two=two).groupby("history"):
+    for h,g in load(two=two,independent=independent).groupby("history"):
         parts.append(g.iloc[:-4].assign(arm="prefix"))
         for arm in ["move","omit","stay"]:
             parts.append(g.tail(4).assign(arm=arm))
@@ -49,14 +52,15 @@ def expanded(two=False):
     return d
 
 
-def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False):
+def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False):
+    assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgh" if complement else "49zzgg"
+        tag = "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
         gg = import_module("49zzgg_live")
-    d = expanded(two)
+    d = expanded(two,independent)
     rules = import_module("49zw_omissions")
     edges.use_reference = True
     for h in range(block,8,2):
@@ -64,7 +68,7 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         if dest.exists():
             if restricted:
                 with np.load(dest) as prior_data:
-                    gg.verify(h,prior_data,complement)
+                    gg.verify(h,prior_data,complement,independent)
             continue
         w = np.zeros(5068)
         records,paths,obs,diag,traces,final = [],[],[],[],[],[]
@@ -97,7 +101,7 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         data = dict(records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)
         if restricted:
             data["mask"] = gg.selected(complement)
-            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement)
+            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement,independent)
         np.savez_compressed(tmp,**data)
         tmp.replace(dest)
 
@@ -106,8 +110,8 @@ if __name__=="__main__" and sys.argv[1:]==["--freeze"]:
     print(load(True).groupby("history").head(1))
 
 
-def audit(d,p,a,two=False):
-    manifest = expanded(two)
+def audit(d,p,a,two=False,independent=False):
+    manifest = expanded(two,independent)
     assert len(d)==156 and set(p.trial)==set(range(156))
     pd.testing.assert_frame_equal(d[manifest.columns],manifest)
     with np.load("docs/49zzw-replay.npz") as f:
@@ -170,17 +174,18 @@ def audit(d,p,a,two=False):
     return triples,gates,matched
 
 
-def report(two=False,restricted=False,complement=False):
+def report(two=False,restricted=False,complement=False,independent=False):
+    assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgh" if complement else "49zzgg"
+        tag = "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
         with np.load(f"results/exp{tag}_{h}.npz") as r:
             if restricted:
-                import_module("49zzgg_live").verify(h,r,complement)
+                import_module("49zzgg_live").verify(h,r,complement,independent)
             for k in data:
                 data[k].append(r[k])
     a = {k:np.concatenate(v) for k,v in data.items()}
@@ -189,10 +194,10 @@ def report(two=False,restricted=False,complement=False):
         d[c] = d[c].astype(int)
     p = pd.DataFrame(a.pop("paths"),columns=base.PATH)
     for c in ["history","initial","switch","arm","offset"]:
-        d[c] = expanded(two)[c]
+        d[c] = expanded(two,independent)[c]
     d["correct"] = d.contact==d.sugar
     d["taste_ok"] = (d.contact>=0)&(((d.left>int(two))&(d.right>int(two)))==(d.stimulus==1))
-    triples,gates,matched = audit(d,p,a,two)
+    triples,gates,matched = audit(d,p,a,two,independent)
     print(gates,matched)
     if two:
         print("one-spike errors",(((d.left>0)&(d.right>0))!=(d.stimulus==1)).sum())

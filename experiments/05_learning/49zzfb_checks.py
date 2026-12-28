@@ -251,3 +251,10 @@ def test_complement_first_split():
     compare("gi-ranks gi-trials gi-summary",[r,q,s])
     assert r.feature.iloc[0]==720575940628783363
     assert (q.query("stage=='split'").restore_leader>0).sum()==7
+
+
+def test_independent_restriction():
+    z,s,t = import_module("49zzgj_fresh").audit()
+    compare("gj-terms gj-summary gj-triples",[z,s,t])
+    assert s.behavior.all() and s.retention.all() and s.direction.all()
+    assert not s.dependence.any() and s.triples_without.iloc[0]==10
