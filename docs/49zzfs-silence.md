@@ -1,0 +1,7 @@
+# 49zzfs · Why are 299 PAM endpoints silent?
+
+## Plan before analysis
+
+Use 64 49zzfj matched subset contacts in archive order and 48 co and cs full-panel and omission contacts from 49zzfa and 49zzfc. Keep the two protocols separate because their contact seeds differ. Verify subset endpoint counts against 49zzfq. For each of the 307 PAM endpoints replay only recorded positive inputs with the corrected fixed edges from 49zzeb, delay 1.8 ms and the 49zzei passive kernel, starting at rest at contact. Include post-contact emissions whose first voltage effect is strictly within one second. Check the filter against a direct recurrence and confirm count alignment. This diagnostic omits inhibition, resets, feedback and prior membrane state.
+
+Partition the subset-silent endpoints by side into no positive edge, positive edges but no arrivals, positive arrivals but no peak above 7 mV, and at least one possible crossing. Repeat on LB3c alone. Compare to full-panel contacts and omission. Report actual output separately. Require a positive-only crossing on ≥7/8 LB3c histories with ≥3/4 per initial reward in each cohort and each subset and full panel, and no crossings on any LB3d or omission, to nominate a selective candidate. Apply the same rule to actual firing. If none pass, compare which cells receive input in the absence of stimulation and whether the effect of stimulation is distinguishable from baseline before proposing interventions.
