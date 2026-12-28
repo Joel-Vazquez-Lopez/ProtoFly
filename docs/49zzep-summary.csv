@@ -1,0 +1,17 @@
+population,metric,stage,tested,passed,sources
+PAM_inputs,count,bp,17470,8,7
+PAM_inputs,count,bs,17470,0,0
+PAM_inputs,count,reseeded,17470,0,0
+PAM_inputs,count,noise,17470,0,0
+PAM_inputs,latency,bp,1747,0,0
+PAM_inputs,latency,bs,1747,0,0
+PAM_inputs,latency,reseeded,1747,0,0
+PAM_inputs,latency,noise,1747,0,0
+CB0573,count,bp,20,20,2
+CB0573,count,bs,20,20,2
+CB0573,count,reseeded,20,17,2
+CB0573,count,noise,20,17,2
+CB0573,latency,bp,2,2,2
+CB0573,latency,bs,2,2,2
+CB0573,latency,reseeded,2,2,2
+CB0573,latency,noise,2,2,2

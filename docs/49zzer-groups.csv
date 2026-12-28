@@ -1,0 +1,9 @@
+hop,exclude,roots,active,detectors,reliable
+1,False,1726,233,0,0
+1,True,1726,233,0,0
+2,False,15580,3306,2,54
+2,True,15578,3304,0,52
+3,False,37222,3734,0,152
+3,True,37222,3734,0,152
+4,False,53042,405,0,13
+4,True,53042,405,0,13

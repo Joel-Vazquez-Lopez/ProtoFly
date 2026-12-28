@@ -1,0 +1,6 @@
+source,relay,w1,target,w2,source_cell,relay_cell,target_cell,target_side,source_sign,relay_prediction,target_prediction,net,silent,gain,priority,joint,incomplete,firing,aligned,usable,possible
+720575940628029180,720575940634260636,-110,720575940627390507,11,CB0225,LAL119,PAM12,right,1,-1,-1,-1,True,907.5,False,False,False,0,True,False,False
+720575940612479205,720575940634260636,-59,720575940627390507,11,CB0225,LAL119,PAM12,right,1,-1,-1,-1,True,796.5,False,False,False,0,True,False,False
+720575940639285949,720575940634260636,-7,720575940627390507,11,CB0480,LAL119,PAM12,right,1,-1,-1,-1,True,504.0,False,False,False,0,True,False,False
+720575940628029180,720575940623847181,-17,720575940654661281,-5,CB0225,CB0337,PAM01,right,1,-1,1,0,False,140.25,False,False,False,0,False,False,False
+720575940612479205,720575940623847181,-9,720575940654661281,-5,CB0225,CB0337,PAM01,right,1,-1,1,0,False,121.5,False,False,False,0,False,False,False

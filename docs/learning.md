@@ -117,6 +117,13 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzek · Coverage](49zzek-coverage.md) | Two DPM cells reached 58/109 targets with structurally positive but inactive inputs. |
 | [49zzel · Bilateral DPM](49zzel-dpm.md) | Neither DPM fired. Neutral-state signed replay predicted 11 spurious crossings across two analysis windows. |
 | [49zzem · Native DPM state](49zzem-native.md) | Starting state and pending arrivals explained all 11. Extreme APL inhibition dominated, with no replicated panel contrast. |
+| [49zzen](49zzen-apl.md), [49zzeo](49zzeo-contrast.md) | No fixed APL reduction separated panels at DPM. Full removal predicted firing on both. |
+| [49zzep](49zzep-arrivals.md), [49zzeq](49zzeq-population.md) | Neither individual transient direct inputs nor seven direct input groups passed transfer. |
+| [49zzer](49zzer-distance.md), [49zzes](49zzes-matched.md) | Two hops from PAM, 223/256 groups matched for active cell count passed the paired transfer gates. |
+| [49zzet](49zzet-projection.md), [49zzeu](49zzeu-weight.md), [49zzev](49zzev-dilution.md) | Weighting and pooling impaired transfer. Other inputs increased trial variation while preserving most of the selected mean contrast. |
+| [49zzew](49zzew-regions.md), [49zzex](49zzex-gng.md), [49zzey](49zzey-lal119.md) | GNG passed the regional test. The strongest decrease reached silent right LAL119. None of five downstream paths passed. |
+| [49zzez · Active recipients](49zzez-active.md) | No regional comparison passed across the 210 recipients active in the original selection cohort. |
+| [49zzfa · Independent transfer](49zzfa-transfer.md) | Two hops upstream and GNG input to LAL119 distinguished 16/16 held-out pairs. Direct inputs scored 9/16. LAL119 stayed silent. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -132,7 +139,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (186 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (200 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
