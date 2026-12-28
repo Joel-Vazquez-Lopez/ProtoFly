@@ -7,12 +7,15 @@ import pandas as pd
 
 cj = import_module("49zzcj_second")
 base = cj.base
-PATH = Path("docs/49zzco-schedule.csv")
 
 
-def load(freeze=False):
-    timing = np.random.default_rng(506000)
-    sensory = np.random.default_rng(506001)
+
+def load(freeze=False, two=False):
+    tag = "49zzcs" if two else "49zzco"
+    path = Path(f"docs/{tag}-schedule.csv")
+    start = 507000 if two else 506000
+    timing = np.random.default_rng(start)
+    sensory = np.random.default_rng(start+1)
     rows = []
     for initial in [0,1]:
         k = timing.permutation([6,7,8,9])
@@ -20,7 +23,7 @@ def load(freeze=False):
         for j,n in enumerate(k):
             h = initial+2*j
             for t,combo in enumerate(np.r_[layout[:n,j],layout[9:,j]]):
-                rows.append([h,initial,n+1,t+1,506101+100*h+t,combo//2,combo%2])
+                rows.append([h,initial,n+1,t+1,start+101+100*h+t,combo//2,combo%2])
     d = pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
     d = d.sort_values(["history","episode"],ignore_index=True)
     assert len(d)==d.seed.nunique()==92
@@ -28,15 +31,15 @@ def load(freeze=False):
         for p in Path("docs").glob("49*-*.csv"):
             if "seed" in pd.read_csv(p,nrows=0).columns:
                 assert not d.seed.isin(pd.read_csv(p,usecols=["seed"]).seed).any(),p
-        d.to_csv(PATH,index=False,mode="x")
+        d.to_csv(path,index=False,mode="x")
     else:
-        pd.testing.assert_frame_equal(pd.read_csv(PATH),d)
+        pd.testing.assert_frame_equal(pd.read_csv(path),d)
     return d
 
 
-def expanded():
+def expanded(two=False):
     parts = []
-    for h,g in load().groupby("history"):
+    for h,g in load(two=two).groupby("history"):
         parts.append(g.iloc[:-4].assign(arm="prefix"))
         for arm in ["move","omit","stay"]:
             parts.append(g.tail(4).assign(arm=arm))
@@ -46,12 +49,13 @@ def expanded():
     return d
 
 
-def simulate(block,edges,trial,outcome):
-    d = expanded()
+def simulate(block,edges,trial,outcome,two=False):
+    tag = "49zzcs" if two else "49zzco"
+    d = expanded(two)
     rules = import_module("49zw_omissions")
     edges.use_reference = True
     for h in range(block,8,2):
-        dest = Path(f"results/exp49zzco_{h}.npz")
+        dest = Path(f"results/exp{tag}_{h}.npz")
         if dest.exists():
             continue
         w = np.zeros(5068)
@@ -73,7 +77,7 @@ def simulate(block,edges,trial,outcome):
             omit = row.arm=="omit" and row.offset==0
             contact,mn9,left,right,*stim = outcome(pose,goals,vector,row.sugar,omit)
             traces.append(w.copy())
-            w = rules.update(w,vector,-1 if contact<0 else 30*int(min(left,right)>0))
+            w = rules.update(w,vector,-1 if contact<0 else 30*int(min(left,right)>=1+int(two)))
             final.append(w.copy())
             paths.extend([[row.Index,row.episode,*step] for step in path])
             obs.append(x)
@@ -90,8 +94,8 @@ if __name__=="__main__" and sys.argv[1:]==["--freeze"]:
     print(load(True).groupby("history").head(1))
 
 
-def audit(d,p,a):
-    manifest = expanded()
+def audit(d,p,a,two=False):
+    manifest = expanded(two)
     assert len(d)==156 and set(p.trial)==set(range(156))
     pd.testing.assert_frame_equal(d[manifest.columns],manifest)
     with np.load("docs/49zzw-replay.npz") as f:
@@ -105,7 +109,7 @@ def audit(d,p,a):
     np.testing.assert_array_equal(d.stimulus,stim)
     np.testing.assert_array_equal(d.drive,1200*(stim>0))
     assert (d.off_drive==0).all()
-    detected = (d.left>0)&(d.right>0)
+    detected = (d.left>int(two))&(d.right>int(two))
     np.testing.assert_array_equal(d.taste_ok,(d.contact>=0)&(detected==(stim==1)))
 
     def identical(i,j):
@@ -149,13 +153,16 @@ def audit(d,p,a):
                  arms=late[["move","omit","stay"]].sum().min()>=14,joint=late.joint.sum()>=12,
                  odor=late.groupby("initial").joint.sum().min()>=6,
                  history=late.groupby("history").joint.sum().min()>=1)
+    if two:
+        gates["perfect_taste"] = d.taste_ok.all()
     return triples,gates,matched
 
 
-if __name__=="__main__" and len(sys.argv)==1:
+def report(two=False):
+    tag = "49zzcs" if two else "49zzco"
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
-        with np.load(f"results/exp49zzco_{h}.npz") as r:
+        with np.load(f"results/exp{tag}_{h}.npz") as r:
             for k in data:
                 data[k].append(r[k])
     a = {k:np.concatenate(v) for k,v in data.items()}
@@ -164,14 +171,20 @@ if __name__=="__main__" and len(sys.argv)==1:
         d[c] = d[c].astype(int)
     p = pd.DataFrame(a.pop("paths"),columns=base.PATH)
     for c in ["history","initial","switch","arm","offset"]:
-        d[c] = expanded()[c]
+        d[c] = expanded(two)[c]
     d["correct"] = d.contact==d.sugar
-    d["taste_ok"] = (d.contact>=0)&(((d.left>0)&(d.right>0))==(d.stimulus==1))
-    triples,gates,matched = audit(d,p,a)
+    d["taste_ok"] = (d.contact>=0)&(((d.left>int(two))&(d.right>int(two)))==(d.stimulus==1))
+    triples,gates,matched = audit(d,p,a,two)
     print(gates,matched)
+    if two:
+        print("one-spike errors",(((d.left>0)&(d.right>0))!=(d.stimulus==1)).sum())
     print(triples.groupby(["initial","offset"])[["move","omit","stay","joint"]].sum())
     print("taste",d.taste_ok.sum(),"up",d.up.min(),"acq",d[d.episode.between(2,4)].correct.sum(),
           "last",d[d.offset==-1].correct.sum(),"reached",(d.contact==d.chosen).sum())
     for name,frame in [("results",d),("paths",p),("triples",triples)]:
-        frame.to_csv(f"docs/49zzco-{name}.csv",index=False)
-    np.savez_compressed("docs/49zzco-replay.npz",**a)
+        frame.to_csv(f"docs/{tag}-{name}.csv",index=False)
+    np.savez_compressed(f"docs/{tag}-replay.npz",**a)
+
+
+if __name__=="__main__" and len(sys.argv)==1:
+    report()
