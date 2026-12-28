@@ -1,0 +1,7 @@
+# 49zzeh · Can native convergent excitation recruit the six targets?
+
+## Plan before analysis
+
+Use the original 64 intact 49zzdh and 49zzdj recordings. Gather every nonzero fixed input into the same six PAM cells with 49zzeb, verifying all late input counts. Reconstruct their late subthreshold 49zzea voltage from 99.9 ms with exact delayed events, estimating the initial synaptic state from the first voltage transition. Require error ≤1e-6 mV through 999.9 ms and no target spikes. Retain the native starting state and all arrivals from 99.9 ms. Decompose positive, negative and starting contributions to the late means. Report the three largest positive and negative sources by mean LB3c effect for each target, chosen on original bp then held fixed.
+
+For an optimistic fixed-input test delete all negative arrivals from 99.9 ms, leaving the measured initial state. Separately start at rest with no synaptic state to bound the selected positive trains alone. Compare each to unmodified measurements. For each endpoint require ≥7/8 LB3c crossings and ≤1/8 LB3d crossings in every set, with ≥3/4 correct per initial reward and panel. Report nonselective recruitment. If positive arrivals alone are insufficient, identify missing excitation. If both panels cross, prioritize the source of common inhibition and test whether the selective relay signal could interact with it without generic disinhibition. No live edits or adoption.
