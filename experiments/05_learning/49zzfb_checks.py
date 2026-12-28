@@ -273,3 +273,20 @@ def test_matched_first_changes():
     r,s = import_module("49zzgl_first").audit()
     compare("gl-events gl-summary",[r,s])
     assert r.earliest.sum()==7 and s.restored.tolist()==[7,2,5]
+
+
+def test_peer_freeze():
+    gm = import_module("49zzgm_peer")
+    z,t,h,s = gm.audit()
+    compare("gm-comparison gm-triples gm-histories gm-summary",[z,t,h,s])
+    assert set(gm.live.selected())-set(gm.live.selected(freeze_peer=True))=={gm.live.PEER}
+    assert (read("fy-plastic").mbon==gm.live.PEER).sum()==682
+    assert gm.sign_test(np.ones(8))==2/256 and gm.sign_test(np.zeros(8))==1
+    assert s.p.iloc[0]==40/256 and s.intact.all() and not s.supported.any()
+
+
+def test_peer_reader_controls():
+    s,f = import_module("49zzgn_coefficients").audit()
+    compare("gn-summary gn-first",[s,f])
+    assert s[s["mode"]=="equal"].triples.tolist()==[16,10,14]
+    assert len(f)==9 and f.success.all()

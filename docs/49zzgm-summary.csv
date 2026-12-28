@@ -1,0 +1,2 @@
+acq_loss,acq_histories,late_errors,overlap,splits,common_splits,changed,peer,leader,wins,losses,p,descriptive,supported,intact,contribution,retention
+0,0,2,0,2,0,2,14,8,5,1,0.15625,True,False,True,True,False
