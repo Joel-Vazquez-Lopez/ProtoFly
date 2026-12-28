@@ -7,7 +7,7 @@ Last updated 28 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzce). |
+| 3 | Biologically plausible learning | **Open.** An engineered reference-based reader passed eight balanced live histories. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzch). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -68,4 +68,6 @@ Last updated 28 December 2026.
 
 The [two receptor subsets](49zzbv-subsets.md) both retained detection. [49zzbw](49zzbw-live.md) found 22/24 acquisition and 9/16 late pairs for CB0573 versus 13/24 and 0/16 for MN9. Neither passed all gates.
 
-[Error tracing](49zzbx-errors.md) ruled out the single false alarm as a complete explanation. [Dropping MBON09](49zzby-transfer.md) and [symmetric sampling](49zzbz-sniff.md) missed their transfer criteria. [Stored KC memory](49zzcb-memory.md) favored the target on all unaffected errors. A [reference-based reader](49zzcd-efficacy.md) recovered many choices on frozen observations. [49zzce](49zzce-control.md) tests that engineered control in the moving system. It requires access to pre-learning weights.
+[Error tracing](49zzbx-errors.md) ruled out the single false alarm as a complete explanation. [Dropping MBON09](49zzby-transfer.md) and [symmetric sampling](49zzbz-sniff.md) missed their transfer criteria. [Stored KC memory](49zzcb-memory.md) favored the target on all unaffected errors. A [reference-based reader](49zzcd-efficacy.md) recovered many choices on frozen observations. [49zzce](49zzce-control.md) passed all gates on eight fresh live histories with the engineered control, which requires access to pre-learning weights.
+
+[Both readers retained identical memories](49zzcf-advantage.md). Their differences on scored choices came from errors on right DM1. A [32-feature model](49zzcg-proxy.md) learned to approximate the reference score from spike counts. [49zzch](49zzch-live.md) tests its transfer in closed loop.

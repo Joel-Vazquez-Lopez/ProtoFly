@@ -19,11 +19,12 @@ def schedule():
     return pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
 
 
-def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference_control=False):
-    if reference_control:
+def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference_control=False,proxy_control=False):
+    compare_readers = reference_control or proxy_control
+    if compare_readers:
         assert paired and subtype_live
-        manifest = import_module("49zzce_control").load()
-        tag = "49zzce"
+        manifest = import_module("49zzch_live" if proxy_control else "49zzce_control").load()
+        tag = "49zzch" if proxy_control else "49zzce"
     elif subtype_live:
         assert paired
         manifest = import_module("49zzbw_live").load()
@@ -55,14 +56,14 @@ def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference
             shared = np.array_equal(*memory)
             target = row.initial ^ int(row.episode>=row.switch and not stay)
             for j in (0,1):
-                if reference_control:
+                if compare_readers:
                     edges.use_reference = bool(j)
-                if reference_control or not j or not shared:
+                if compare_readers or not j or not shared:
                     edges.trace = memory[j].copy()
                     edges.log.clear()
                     edges.whole.clear()
                     chosen,vector,scores,x,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
-                    if reference_control and shared:
+                    if compare_readers and shared:
                         if not j:
                             first_counts = np.stack(edges.whole)
                         else:
@@ -74,7 +75,7 @@ def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference
                         np.testing.assert_array_equal(edges.whole,prior[j])
                     else:
                         prior[j] = np.stack(edges.whole)
-                feedback = mn9 if not j and not reference_control else (-1 if contact<0 else 30*int(min(cbl,cbr)>0))
+                feedback = mn9 if not j and not compare_readers else (-1 if contact<0 else 30*int(min(cbl,cbr)>0))
                 traces.append(memory[j].copy())
                 memory[j] = rules.update(memory[j],vector,feedback)
                 final.append(memory[j].copy())

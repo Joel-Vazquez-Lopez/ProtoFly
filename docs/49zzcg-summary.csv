@@ -1,0 +1,5 @@
+cohort,model,early0,early1,return0,return1,late0,late1,minimum,agreement,passed
+bw,correct,16,20,2,4,4,5,0,62,False
+bw,proxy,19,20,3,4,8,7,1,71,True
+ce,correct,17,20,3,4,4,7,0,64,False
+ce,proxy,20,20,4,4,8,8,2,72,True

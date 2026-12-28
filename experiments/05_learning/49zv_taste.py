@@ -15,7 +15,10 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False):
+    if proxy_control:
+        assert not reference_control and not subtype_live
+        subtype_live = True
     if reference_control:
         assert not subtype_live
         subtype_live = True
@@ -173,6 +176,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         edges.gain = 4 if strong else 1
         if reference_control:
             reference.verify(edges)
+        if proxy_control:
+            proxy = import_module("49zzch_live").Proxy(roots[edges.kc],roots[edges.targets])
     elif kc:
         edges = import_module("49zza_edges").Edges(brain, roots, ids)
     if reward_probe:
@@ -239,6 +244,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
                 x, score = edges.sample(activity)
                 if reference_control and edges.use_reference:
                     score = reference.score(edges,x)
+                if proxy_control and edges.use_reference:
+                    score = proxy.score(x,activity[edges.targets])
                 observations.append(x)
                 integrated.append(score)
             else:
@@ -360,7 +367,7 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
         if taste_replay:
             return import_module("49zzan_taste").simulate(block,edges,trial,outcome)
         if live_taste:
-            return import_module("49zzak_live").simulate(block,edges,trial,outcome,paired=paired_taste,subtype_live=subtype_live,reference_control=reference_control)
+            return import_module("49zzak_live").simulate(block,edges,trial,outcome,paired=paired_taste,subtype_live=subtype_live,reference_control=reference_control,proxy_control=proxy_control)
         if reward_probe:
             return reward.simulate(histories,edges,trial,outcome,check=taste_check,baseline=taste_baseline,bilateral=bilateral_probe,subtype=subtype,repeat=subtype_replication,pair_cut=pair_cut,subsets=subsets)
         if retention:
@@ -461,6 +468,7 @@ if __name__ == "__main__":
     parser.add_argument("--subtype-live",action="store_true")
     parser.add_argument("--symmetric-sniff",action="store_true")
     parser.add_argument("--reference-control",action="store_true")
+    parser.add_argument("--proxy-control",action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control)

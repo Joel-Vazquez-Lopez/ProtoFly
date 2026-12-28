@@ -1,0 +1,52 @@
+"""Audit live reader comparisons, cross-scores and proxy calibration."""
+from importlib import import_module
+
+import numpy as np
+import pandas as pd
+
+
+def verify_live(tag,mod):
+    d = pd.read_csv(f"docs/49zz{tag}-results.csv",float_precision="round_trip")
+    paths = pd.read_csv(f"docs/49zz{tag}-paths.csv",float_precision="round_trip")
+    mod.bw.audit_contacts(d)
+    with np.load(f"docs/49zz{tag}-replay.npz") as a:
+        mod.bw.paired.audit(d,paths,dict(a),mod.load,mod.reconstruct)
+    assert d.detected.eq((d.left>0)&(d.right>0)).all()
+    assert d.taste_ok.eq((d.contact>=0)&(d.detected==d.delivered)).all()
+    summary = pd.read_csv(f"docs/49zz{tag}-summary.csv").set_index("policy")
+    for policy,g in d.groupby("policy"):
+        pairs,s,gates = mod.bw.paired.balanced.metrics(g.reset_index(drop=True))
+        pd.testing.assert_frame_equal(pairs.rename_axis(columns=None),pd.read_csv(f"docs/49zz{tag}-pairs-{policy}.csv"))
+        ref = summary.loc[policy]
+        assert ref.passed==all(gates.values())
+        assert (ref.acq,ref.returns,ref.late,ref.errors)==(s.acq.sum(),s["return"].sum(),s.late.sum(),(~g.taste_ok).sum())
+
+
+def test_reference_control():
+    verify_live("ce",import_module("49zzce_control"))
+    cf = import_module("49zzcf_advantage")
+    d = cf.evaluate()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzcf-cross.csv"))
+    assert d.shared.all() and d.same_after.all()
+    g = d[d.scored&(d.policy==0)]
+    assert len(g)==72 and g.gain.sum()==8 and g.cost.sum()==0
+
+
+def test_proxy_coefficients():
+    cg = import_module("49zzcg_proxy")
+    ch = import_module("49zzch_live")
+    side = pd.read_csv(cg.SIDES)
+    lock = pd.read_csv(cg.LOCK,float_precision="round_trip")
+    pd.testing.assert_frame_equal(cg.fit(side.side.to_numpy()),lock,rtol=1e-10,atol=1e-12)
+    model = ch.Proxy(side.root_id.to_numpy(),pd.read_csv("docs/49zzg-cells.csv").root.to_numpy())
+    rows = []
+    for tag,policy in [("bw",1),("ce",0)]:
+        d,r = cg.evaluate(tag,policy,lock.beta.to_numpy(),side.side.to_numpy())
+        rows.extend(r)
+        with np.load(f"docs/49zz{tag}-replay.npz") as a:
+            obs,counts = a["obs"][d.index],a["diag"][d.index,:,1:]
+        scores = np.array([[model.score(k,m) for k,m in zip(x,y)] for x,y in zip(obs,counts)])
+        np.testing.assert_allclose((scores[:,0]-scores[:,1])*(1-2*d.target_order),d.margin,atol=1e-10)
+    ref = pd.read_csv("docs/49zzcg-summary.csv")
+    pd.testing.assert_frame_equal(pd.DataFrame(rows,columns=ref.columns),ref)
+    ch.load()
