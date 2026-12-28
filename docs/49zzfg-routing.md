@@ -1,0 +1,7 @@
+# 49zzfg · Are the two receptor halves equally connected to CB0480?
+
+## Plan before analysis
+
+Use the verified 49zzeb graph and 49zzff counts. Trace the twelve LB3c and twelve LB3d sensory roots separately to left CB0480 and the two CB0573 detectors. Count nonzero direct inputs and positive two-edge paths, excluding stimulated roots and the three readouts as intermediates. Exclude modified MBON intermediates and report their number. Verify anatomical identities and model signs. Report each source's side, rank, subset, direct signed weight, sum of positive path products and distinct intermediates. Keep these structural products separate from modeled firing.
+
+Test whether subset A supplies greater LB3c direct positive or two-hop positive structural weight to CB0480. For a structural imbalance require a ratio of at least 1.5, with a nonzero numerator. Weight the same routes by measured sensory counts separately over 100 and 1,000 ms. Require mean positive difference A minus B, ≥7/8 strict wins and ≥3/4 per initial reward in both cohorts for a realized imbalance. Also score unweighted sensory totals and actual CB0480 counts under these gates, and report paired ratios for the two reference detectors. A consistent structural imbalance is a hypothesis only. If present, identify contributing intermediates before changing the stimulus or learner. Otherwise examine nonlinear recruitment downstream.
