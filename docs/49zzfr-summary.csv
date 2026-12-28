@@ -1,0 +1,5 @@
+group,mode,co_A,co_B,cs_A,cs_B,statistic,p,passed
+PAM,centered,5,7,5,3,-6340,0.647613525390625,False
+PAM,raw,4,7,5,3,-24,0.560302734375,False
+CB0573,centered,6,1,4,5,-2860,0.6480712890625,False
+CB0573,raw,8,8,8,8,4844,3.0517578125e-05,True

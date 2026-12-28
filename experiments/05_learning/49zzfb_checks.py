@@ -95,3 +95,40 @@ def test_ordered_pam_paths():
     compare("fm-paths",[d])
     assert len(d)==146 and d.root.nunique()==52 and not d.ordered.any()
     assert (d.miss_first+d.miss_second==32).all()
+
+
+def test_bilateral_signed_routes():
+    d,s = import_module("49zzfn_signed").audit(read("fn-nodes"),read("fn-edges"),**replay("fn-replay"))
+    compare("fn-paths fn-summary",[d,s])
+    assert len(d)==703 and d.root.nunique()==102 and not d.candidate.any()
+    assert d.query("fail==2").silent.sum()==9
+
+
+def test_silent_convergence():
+    s,l = import_module("49zzfo_convergence").audit(read("fo-nodes"),read("fo-edges"),**replay("fo-replay"))
+    compare("fo-summary fo-leaders",[s,l])
+    assert not s.query("group=='total'").passed.any()
+    assert s.query("cell=='CB0631' and ms==1000 and group in ['left','right']").passed.sum()==2
+
+
+def test_cb0631_windows():
+    s = import_module("49zzfp_windows").audit(**replay("fp-replay"))
+    compare("fp-summary",[s])
+    assert s[s.selected].group.tolist()==["bin8"]
+    assert s[s.co&s.cs].group.tolist()==["trio"]
+
+
+def test_matched_pam_endpoints():
+    frames = import_module("49zzfq_endpoints").audit(read("fn-nodes"),**replay("fn-replay"))
+    compare("fq-scores fq-activity fq-pairs",frames)
+    d,s,p = frames
+    assert not (d.increase|d.decrease).any()
+    assert s.spikes.sum()==2*p.common.sum()+p.only_c.sum()+p.only_d.sum()
+    assert not p.identical.any()
+
+
+def test_cross_subset_transfer():
+    s,d = import_module("49zzfr_transfer").audit(read("fn-nodes"),**replay("fn-replay"))
+    compare("fr-summary fr-scores",[s,d])
+    assert s.passed.tolist()==[False,False,False,True]
+    assert s.p.iloc[-1]==2/65536
