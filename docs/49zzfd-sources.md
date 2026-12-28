@@ -1,0 +1,7 @@
+# 49zzfd · Can a small set of spiking inputs distinguish a single encounter?
+
+## Plan before analysis
+
+Use the three frozen GNG sources from 49zzex, right and left CB0225 and left CB0480. Verify their identities and fixed signs. Compare each cell, the CB0225 pair and the trio. Count emitted spikes from contact onset to 100, 250, 500 and 1,000 ms, half-open intervals. Use simple sums, no bin weighting. Calibrate the threshold once per group and duration as the midpoint of the original bp and bs mean LB3c and LB3d counts. Require LB3c to be higher. Ties with the midpoint count as errors. Retain all groups and durations. Reconcile original late count differences with the 49zzex weight products.
+
+Test original and reseeded bp and bs separately as development checks. Require ≥7/8 correct per panel and ≥3/4 per initial reward within every set and the same gates on co and cs for LB3c, LB3d and omission separately. Require one-sided paired label-swap p ≤0.05 on co and cs LB3c versus LB3d, using the maximum over all 20 tests. Omission gates are descriptive. Prefer the shortest passing duration, then fewest sources, then the largest minimum signed count margin on original training trials, then group name. The groups derive from earlier exploration, and the same contacts have been inspected before. Independent perturbations are needed before behavioral integration. These are externally calibrated rules. No default edits.
