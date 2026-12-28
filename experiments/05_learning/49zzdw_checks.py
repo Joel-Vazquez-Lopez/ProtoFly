@@ -90,3 +90,51 @@ def test_conditional_recruitment():
     assert set(passing[passing].index)=={("both",8),("right",16)}
     g = s[(s.side=="both")&(s.gain==8)]
     assert g.c.sum()==32 and g.d.sum()==0
+
+
+def test_live_relay():
+    ef = import_module("49zzef_live")
+    d,s = ef.audit(**replay("ef-replay"))
+    compare("ef-trials ef-summary",[d,s])
+    relay = s[s.group==str(ef.ea.dz.ROOT)]
+    assert relay.passed.all() and relay.c.sum()==395 and not relay.d.sum()
+    assert not d.pooled.any() and s.groupby("group").voltage_pass.all().sum()==4
+
+
+def test_output_gap():
+    d,s = import_module("49zzeg_gap").audit()
+    compare("eg-trials eg-summary",[d,s])
+    assert not s.residual_pass.any() and d.gap.min()>7
+    passed = s.groupby(["root","gain"]).passed.all()
+    assert passed[passed].index.get_level_values("gain").min()==32
+
+
+def test_native_convergence():
+    d,e,s = import_module("49zzeh_convergence").audit(**replay("eh-replay"))
+    compare("eh-trials eh-sources eh-summary",[d,e,s])
+    assert not d.crossed.any() and d.error.max()<1e-6
+
+
+def test_population_capacity():
+    p,_ = import_module("49zzei_population").audit(**replay("ei-replay"))
+    compare("ei-summary",[p])
+    assert p.possible.sum()==11 and p.both.sum()==9
+    assert not p.selective.any() and not p.candidate.any()
+
+
+def test_recruitable_intersection():
+    ej = import_module("49zzej_overlap")
+    p,s = ej.overlap()
+    assert not p.preferred.any() and p.possible.sum()==19
+    compare("ej-overlap",[s])
+    e,d = ej.audit(**replay("ej-replay"))
+    compare("ej-edges ej-summary",[e,d])
+    assert d[d["mode"]=="signed"].suppressed.all() and not d.selective.any()
+
+
+def test_silent_coverage():
+    p,s = import_module("49zzek_coverage").audit()
+    compare("ek-targets ek-sources",[p,s])
+    assert len(p)==135 and (p.degree>0).sum()==109 and not p.other.any()
+    pair = s[s.scope=="all"].head(2)
+    assert pair.cell.eq("DPM").all() and pair.added.sum()==58 and not pair.other_events.any()

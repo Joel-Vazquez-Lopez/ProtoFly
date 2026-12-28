@@ -109,6 +109,12 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzeb · Fixed edges](49zzeb-fixed.md), [49zzec · Scope](49zzec-scope.md) | Restoring omitted MBON outputs preserved the selected relay and added one recurrent intervention edge. |
 | [49zzed · Repeat](49zzed-repeat.md) | The corrected 220-edge interruption also suppressed background PAM firing reversibly. |
 | [49zzee · Gain](49zzee-gain.md) | An 8× hand-set gain predicted relay crossings in 32/32 LB3c and 0/32 LB3d contacts in passive replay. |
+| [49zzef · Live relay](49zzef-live.md) | Artificial 8× gain produced 395 selective relay spikes. Three of six downstream PAM cells passed a voltage criterion. None fired. |
+| [49zzeg · Output gap](49zzeg-gap.md) | The first passing output gain in replay was 32× on top of the input change. It was not adopted. |
+| [49zzeh · Convergence](49zzeh-convergence.md) | Even removing inhibition in intact replay left all six below threshold. |
+| [49zzei · Population](49zzei-population.md) | Only 11/307 cells could cross from rest on measured LB3c positive arrivals. None passed selectivity. |
+| [49zzej · Overlap](49zzej-overlap.md) | No reliable relay drive reached those 11. Right PAM05 disinhibition lacked selectivity. |
+| [49zzek · Coverage](49zzek-coverage.md) | Two DPM cells reached 58/109 targets with structurally positive but inactive inputs. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -124,7 +130,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (178 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (184 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

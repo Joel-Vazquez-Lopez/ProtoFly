@@ -5,14 +5,15 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None,terminal_cut=False,boundary_voltage=False):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None,terminal_cut=False,boundary_voltage=False,relay_gain=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
         self.terminal_cut = terminal_cut
+        self.gain = relay_gain
         self.boundary = None
         if boundary_voltage:
             from importlib import import_module
-            self.boundary = import_module("49zzea_native").Monitor(brain,roots)
+            self.boundary = import_module("49zzef_live" if relay_gain else "49zzea_native").Monitor(brain,roots)
         self.odour_drive = odour_drive
         self.withdrawal = None
         if odour_drive not in (None,"on","off"):
@@ -75,7 +76,7 @@ class RewardMonitor:
                 tag = "49zzdw_"+tag
             if self.boundary is not None:
                 baseline_tag = tag
-                tag = "49zzea_"+tag
+                tag = ("49zzef_" if self.gain else "49zzea_")+tag
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -158,6 +159,8 @@ class RewardMonitor:
                 with np.load(f"results/exp49zzas_{h}.npz") as prior:
                     np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
             if self.boundary is not None:
+                if self.gain:
+                    self.boundary.feeding = feeding[-1]
                 self.boundary.save(self.brain,baseline_tag,h,dest,end_ms,times,cells)
                 continue
             if self.terminal_cut:
