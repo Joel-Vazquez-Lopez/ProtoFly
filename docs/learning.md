@@ -39,7 +39,19 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzbh · Voltage](49zzbh-voltage.md) | Three voltage responses passed. None came within 1 mV of firing. |
 | [49zzbi · Positive inputs](49zzbi-ceiling.md) | Removing negative arrivals in replay could not restore a spike. |
 | [49zzbj · Intact trains](49zzbj-trains.md) | Even optimal alignment of intact input trains fell short across all 112 windows. |
-| [49zzbk · Strength](49zzbk-strength.md) | Fixed-input sensitivity plan committed before scoring. |
+| [49zzbk · Strength](49zzbk-strength.md) | At native weights all seven relays stayed silent. Only left CB0643 passed at 4× positive input in replay. |
+| [49zzbl · LB4b](49zzbl-lb4b.md) | The focal left cell was directly stimulated. Its CB0643 route to two PAM10 cells stopped at the first relay. |
+| [49zzbm · Sensory coverage](49zzbm-sensory.md) | The reference panel stimulated only left cells. Focal LB4b supplied 64–73% of CB0643’s paired mean voltage gain. |
+| [49zzbn · Bilateral control](49zzbn-balanced.md) | CB0573 detected 16/16 contacts correctly. MN9 missed five sugar trials. No sustained PAM pass. |
+| [49zzbo · Routes](49zzbo-routes.md) | Both CB0573 cells passed in both panels. No selected route sustained a reliable second step. |
+| [49zzbp · Subtypes](49zzbp-specificity.md) | CB0573 detected all eight LB3c trials and rejected all eight LB3d trials at matched input counts. |
+| [49zzbq · Direct drive](49zzbq-convergence.md) | Right CB0573 received nearly equal direct input from the two panels. Other inputs differed substantially. |
+| [49zzbr · Onset](49zzbr-onset.md) | A brief population effect did not generalize across panels. |
+| [49zzbs · Separate histories](49zzbs-replication.md) | Bilateral CB0573 specificity repeated on the 49zzam histories using the same receptors. |
+| [49zzbt · Indirect drive](49zzbt-indirect.md) | Both CB0473 cells led the positive indirect gains to both CB0573 targets. |
+| [49zzbu · Paired disconnection](49zzbu-pair.md) | Removing four edges during contact lost seven of eight LB3c detections with unchanged sensory counts. |
+| [49zzbv · Receptor subsets](49zzbv-subsets.md) | CB0573 passed both disjoint half-panels. MN9 detected no LB3c trials. |
+| [49zzbw · Live policies](49zzbw-live.md) | Fresh paired comparison with subtype stimulation and separate memories in progress. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -55,7 +67,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (124 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (138 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

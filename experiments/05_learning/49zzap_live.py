@@ -20,8 +20,8 @@ def load():
     return df
 
 
-def audit(df,paths,a):
-    manifest = load()
+def audit(df,paths,a,loader=load):
+    manifest = loader()
     cells = pd.read_csv("docs/49zzg-cells.csv",float_precision="round_trip")
     scores = a["diag"][:,:,1:] @ cells.beta.where(cells.side=="right",0).to_numpy()
     np.testing.assert_allclose(scores,df[["first_score","second_score"]],atol=1e-7,rtol=0)
@@ -68,14 +68,15 @@ def audit(df,paths,a):
                 assert pair[["mn9","left","right"]].nunique().eq(1).all()
 
 
-def report():
-    manifest = load()
+def report(tag="49zzap",loader=load,contact_check=None):
+    manifest = loader()
     frames,paths = [],[]
     bank = {k:[] for k in ["traces","final","obs","diag"]}
     offset = 0
     for h in range(8):
-        with np.load(f"results/exp49zzap_{h}.npz") as r:
-            g = pd.DataFrame(r["records"],columns=base.RECORD+["left","right","policy","shared"])
+        with np.load(f"results/exp{tag}_{h}.npz") as r:
+            g = pd.DataFrame(r["records"],columns=base.RECORD+["left","right","policy","shared"]+
+                             (["stimulus","drive","off_drive"] if contact_check else []))
             for col in base.RECORD[:9]+["left","right","policy","shared"]:
                 g[col] = g[col].astype(int)
             g["history"],g["initial"] = h,h%2
@@ -95,7 +96,9 @@ def report():
         a["center"] = r["center"]
     df = pd.concat(frames,ignore_index=True)
     paths = pd.concat(paths,ignore_index=True)
-    audit(df,paths,a)
+    audit(df,paths,a,loader)
+    if contact_check:
+        contact_check(df)
     df["correct"] = df.contact==df.sugar
     df["delivered"] = df.correct & (df.episode!=5)
     df["detected"] = np.where(df.policy==0,df.mn9>=30,(df.left>0)&(df.right>0))
@@ -105,7 +108,7 @@ def report():
     summaries = []
     for policy,g in df.groupby("policy"):
         pairs,s,gates = balanced.metrics(g.reset_index(drop=True))
-        pairs.to_csv(f"docs/49zzap-pairs-{policy}.csv",index=False)
+        pairs.to_csv(f"docs/{tag}-pairs-{policy}.csv",index=False)
         summaries.append(dict(policy=policy,passed=all(gates.values()),errors=(~g.taste_ok).sum(),
                               fp=(g.detected&~g.delivered).sum(),acq=s.acq.sum(),
                               returns=s["return"].sum(),late=s.late.sum()))
@@ -114,10 +117,10 @@ def report():
     advance = (y.passed and y.errors<x.errors and y.fp<=x.fp and y.acq>=x.acq and
                y.returns>=x.returns and y.late>=x.late and y.returns+y.late>x.returns+x.late)
     print(summary.to_string(index=False),"replace",advance,"physical",len(df)-df.shared.sum()//2)
-    summary.to_csv("docs/49zzap-summary.csv",index=False)
-    df.to_csv("docs/49zzap-results.csv",index=False)
-    paths.to_csv("docs/49zzap-paths.csv",index=False)
-    np.savez_compressed("docs/49zzap-replay.npz",**a)
+    summary.to_csv(f"docs/{tag}-summary.csv",index=False)
+    df.to_csv(f"docs/{tag}-results.csv",index=False)
+    paths.to_csv(f"docs/{tag}-paths.csv",index=False)
+    np.savez_compressed(f"docs/{tag}-replay.npz",**a)
 
 
 if __name__=="__main__":

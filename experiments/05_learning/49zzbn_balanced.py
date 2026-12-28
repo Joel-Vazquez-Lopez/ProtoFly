@@ -24,12 +24,15 @@ def subtype_roots(typ):
     return selected
 
 
-def connect(brain,roots,taste,links,targets,subtype=None):
+def connect(brain,roots,taste,links,targets,subtype=None,part=None):
     from brian2 import Synapses
     swaps = panel()
     new = [brain.index[swaps.get(roots[k],roots[k])] for k in targets]
     if subtype:
         new = [brain.index[k] for k in subtype_roots(subtype)]
+    if part is not None:
+        new = new[part::2]
+        assert len(new)==6
     old = brain.neurons.rfc[targets].copy()
     new_links = Synapses(taste,brain.neurons,model="w : volt",on_pre="v_post += w")
     new_links.connect(i=np.arange(len(new)),j=new)
@@ -40,6 +43,8 @@ def connect(brain,roots,taste,links,targets,subtype=None):
         new_links.w = brain.DEFAULT_PARAMS["w_syn"]*250
         brain.neurons.rfc[targets] = old
         brain.neurons.rfc[new] = 0*old[:len(new)]
+    switch.links = new_links
+    switch.targets = np.asarray(new)
     return switch
 
 

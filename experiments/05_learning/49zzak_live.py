@@ -19,8 +19,12 @@ def schedule():
     return pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
 
 
-def simulate(block,edges,trial,outcome,paired=False):
-    if paired:
+def simulate(block,edges,trial,outcome,paired=False,subtype_live=False):
+    if subtype_live:
+        assert paired
+        manifest = import_module("49zzbw_live").load()
+        tag = "49zzbw"
+    elif paired:
         manifest = import_module("49zzap_live").load()
         tag = "49zzap"
     else:
@@ -52,7 +56,7 @@ def simulate(block,edges,trial,outcome,paired=False):
                     edges.log.clear()
                     edges.whole.clear()
                     chosen,vector,scores,x,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
-                    contact,mn9,cbl,cbr = outcome(pose,goals,vector,target,row.episode==5)
+                    contact,mn9,cbl,cbr,*stim = outcome(pose,goals,vector,target,row.episode==5)
                     sample = np.array(edges.log)
                 if paired and row.episode==row.switch:
                     if stay:
@@ -67,7 +71,7 @@ def simulate(block,edges,trial,outcome,paired=False):
                 obs.append(x)
                 diag.append(sample)
                 records.append([row.episode,row.seed,row.layout,row.first,target,chosen,contact,mn9,
-                                50*len(path),min(z[13] for z in path),*scores,cbl,cbr,j,int(shared)])
+                                50*len(path),min(z[13] for z in path),*scores,cbl,cbr,j,int(shared),*stim])
                 print(h,row.episode,j,shared,contact,mn9,cbl,cbr,flush=True)
         tmp = dest.with_suffix(".partial.npz")
         np.savez_compressed(tmp,records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)

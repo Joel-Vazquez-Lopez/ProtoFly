@@ -56,3 +56,59 @@ def test_indirect_drive():
         np.testing.assert_allclose(delta.mean(axis=1)*s.weight,s.gain)
         np.testing.assert_allclose(s.groupby("side").share.sum(),1)
         assert not s.duplicated(["side","source"]).any()
+
+
+def test_pair_restoration():
+    from types import SimpleNamespace
+    import pytest
+    bu = import_module("49zzbu_pair")
+    weights = np.array([39,50,37,46,99.])*0.000275
+    syn = SimpleNamespace(i=np.array([0,0,1,1,4]),j=np.array([2,3,2,3,2]),w_=weights.copy())
+    brain = SimpleNamespace(index={k:i for i,k in enumerate(bu.sources+bp.cb)},synapses=syn)
+    with pytest.raises(RuntimeError):
+        with bu.disconnect(brain):
+            assert not syn.w_[:4].any() and syn.w_[4]==weights[4]
+            raise RuntimeError("deliberate interruption")
+    np.testing.assert_array_equal(syn.w_,weights)
+
+
+def test_pair_contacts():
+    cut = pd.read_csv("docs/49zzbu-contacts.csv")
+    intact = pd.read_csv("docs/49zzbp-contacts.csv")
+    assert len(cut)==16
+    for key in ["left","right","mn9","sensory","early","late"]:
+        np.testing.assert_array_equal(cut[key],intact[key])
+    assert (cut.loc[cut.same,"sensory"]==cut.loc[cut.same,"cut_sensory"]).all()
+    for typ in bp.types:
+        d = cut[cut.panel==typ]
+        assert d.history.tolist()==list(range(8))
+
+
+def test_subset_assignment():
+    s = pd.read_csv("docs/49zzbv-inputs.csv")
+    d = pd.read_csv("docs/49zzbv-contacts.csv")
+    assert len(s)==96 and len(d)==16 and s.spikes.min()>0
+    assert (s.part==(s.history//2)%2).all()
+    for (typ,h),g in s.groupby(["panel","history"]):
+        expected = bp.bn.subtype_roots(typ)[(h//2)%2::2]
+        assert g.sort_values("stream").root.tolist()==expected
+        row, = d[(d.panel==typ)&(d.history==h)].itertuples()
+        assert row.sensory==g.spikes.sum() and row.minimum==g.spikes.min()
+        assert row.cb==(min(row.left,row.right)>0)
+        assert row.up==(min(row.upstream_left,row.upstream_right)>0)
+        assert row.mn9_hit==(row.mn9>=30)
+
+
+def test_closed_loop_stimulus_audit():
+    import pytest
+    bw = import_module("49zzbw_live")
+    d = bw.load()
+    assert d.groupby(["initial","switch"]).history.nunique().eq(2).all()
+    frame = pd.DataFrame(dict(contact=[0,1,1,-1]*58,sugar=[0,0,1,0]*58,episode=[1,2,5,3]*58,
+                              stimulus=[1,2,0,-1]*58,drive=[1200,1200,0,0]*58,off_drive=0))
+    bw.audit_contacts(frame)
+    for col,bad in [("stimulus",2),("off_drive",1),("drive",100)]:
+        corrupt = frame.copy()
+        corrupt.loc[0,col] = bad
+        with pytest.raises(AssertionError):
+            bw.audit_contacts(corrupt)

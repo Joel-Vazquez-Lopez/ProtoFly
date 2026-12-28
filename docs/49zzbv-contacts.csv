@@ -1,0 +1,17 @@
+panel,history,part,sensory,minimum,inactive,upstream_left,upstream_right,left,right,mn9,pam,cb,mn9_hit,up
+LB3c,0,0,541,82,0,58,47,21,15,8,59,True,False,True
+LB3c,1,0,545,78,0,46,40,11,6,6,81,True,False,True
+LB3c,2,1,501,75,0,36,34,2,6,6,69,True,False,True
+LB3c,3,1,545,86,0,40,38,7,8,6,66,True,False,True
+LB3c,4,0,529,79,0,48,45,12,11,7,69,True,False,True
+LB3c,5,0,561,76,0,58,46,11,9,7,88,True,False,True
+LB3c,6,1,548,80,0,42,42,7,10,6,52,True,False,True
+LB3c,7,1,555,77,0,36,36,3,5,6,89,True,False,True
+LB3d,0,0,541,82,0,0,0,0,0,12,68,False,False,False
+LB3d,1,0,545,78,0,0,0,0,0,13,79,False,False,False
+LB3d,2,1,501,75,0,0,0,0,0,12,77,False,False,False
+LB3d,3,1,545,86,0,0,0,0,0,14,69,False,False,False
+LB3d,4,0,529,79,0,0,0,0,0,15,89,False,False,False
+LB3d,5,0,561,76,0,0,0,0,0,11,74,False,False,False
+LB3d,6,1,548,80,0,0,0,0,0,9,57,False,False,False
+LB3d,7,1,555,77,0,0,0,0,0,10,81,False,False,False
