@@ -1,0 +1,7 @@
+# 49zzef · Live CB0542 amplification at left CB0546
+
+## Plan before recording
+
+Repeat the 64 matched 49zzea simulations with only the two verified CB0542 → CB0546 weights multiplied by eight from 99.9 ms to the end of contact. Restore exactly. Keep the 100 Hz taste stimulus and original and reseeded contact schedules. Require exact whole-brain spike agreement with the intact trial through the sample before the first predicted relay spike, or the full contact for predicted silence. Require the exact predicted first spike time, including the 1.8 ms delay. Verify native voltage at the relay through first crossing within 1e-6 mV before interpreting downstream changes. Log feeding counts even if altered.
+
+Require at least one late spike at CB0546 on ≥7/8 LB3c and ≤1/8 LB3d trials in each cohort and seed condition, with ≥3/4 correct per initial reward and panel. Apply the same rule separately to each of the six left PAM targets and their pooled response. For each endpoint also require mean late LB3c minus LB3d voltage ≥0.1 mV with ≥7/8 positive and ≥3/4 per initial reward for a voltage pass. Report the full 307-cell late totals by hemisphere, relay counts and first spike times. If only the relay passes, measure the direct contribution to each silent endpoint and its remaining gap. A passing endpoint requires independent histories before use. This is a hand-set diagnostic. Preserve the default learner.
