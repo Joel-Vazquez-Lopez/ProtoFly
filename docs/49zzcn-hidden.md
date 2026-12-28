@@ -1,0 +1,7 @@
+# 49zzcn · Matched hidden omission instead of a second reversal
+
+## Plan before running
+
+Use all eight existing 49zzcj forks as unannounced omission times independent of the earlier episode-five omission. Timing is inherited from the frozen schedule and histories are reused. These are matched controls, not an independent replication. At offset zero keep the stay target but withhold sugar once using the existing omission protocol. Restore normal reward at +1 through +3. Simulate all 32 physical trials with the original seeds and proxy. The matched move has normal unrewarded contact at zero. Test the prediction that the learner cannot distinguish the two before its next contact.
+
+Require all fork sniff samples, paths and choices to match the archived move through +1 inclusive, with identical pre-choice traces at zero and +1. Verify stimulus zero and no panel drive at omission, subsequent correct stimulus, reconstructed scores within 1e-7, every choice, path, update and carried trace. Require all eight omitted contacts to be classified as empty, ≥29/32 correct taste decisions, minimum upright ≥0.8, ≥7/8 returns at +1 and ≥14/16 late successful contacts including ≥6/8 for each initial reward. Require all gates. Report all offsets against archived move and stay. If passed retain the rule and design independent timing validation. If failed isolate the earliest divergence. No fitting.
