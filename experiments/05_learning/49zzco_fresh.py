@@ -52,15 +52,22 @@ def expanded(two=False,independent=False):
     return d
 
 
+def restriction_tag(independent,complement,freeze_leader,freeze_peer):
+    if independent:
+        return {(False,False):"49zzgj",(True,False):"49zzgk",
+                (False,True):"49zzgm",(True,True):"49zzgo"}[freeze_leader,freeze_peer]
+    return "49zzgh" if complement else "49zzgg"
+
+
 def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False):
-    assert not freeze_peer or (independent and not freeze_leader)
+    assert not freeze_peer or independent
     assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgm" if freeze_peer else "49zzgk" if freeze_leader else "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
+        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer)
         gg = import_module("49zzgg_live")
     d = expanded(two,independent)
     rules = import_module("49zw_omissions")
@@ -177,14 +184,14 @@ def audit(d,p,a,two=False,independent=False):
 
 
 def report(two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False):
-    assert not freeze_peer or (independent and not freeze_leader)
+    assert not freeze_peer or independent
     assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgm" if freeze_peer else "49zzgk" if freeze_leader else "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
+        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer)
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
         with np.load(f"results/exp{tag}_{h}.npz") as r:

@@ -1,0 +1,6 @@
+check,initial0,initial1,hits,ties,lost,passed
+additive,1,4,5,0,0,False
+leader,4,4,8,0,0,True
+peer,4,4,8,0,0,True
+pair,4,4,8,0,0,True
+remaining,0,4,4,0,1,False

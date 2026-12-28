@@ -290,3 +290,30 @@ def test_peer_reader_controls():
     compare("gn-summary gn-first",[s,f])
     assert s[s["mode"]=="equal"].triples.tolist()==[16,10,14]
     assert len(f)==9 and f.success.all()
+
+
+def test_joint_freeze():
+    z,t,h,s = import_module("49zzgo_joint").audit()
+    compare("go-comparison go-triples go-histories go-summary",[z,t,h,s])
+    assert h.interaction.sum()==1 and s.descriptive.all() and not s.supported.any()
+    assert z[z.offset>=2].new_error.sum()==10
+
+
+def test_matched_memory():
+    z,s = import_module("49zzgp_early").audit()
+    compare("gp-margins gp-summary",[z,s])
+    assert z.new_miss.sum()==3 and s.hits.tolist()==[5,8,8,8,4]
+
+
+def test_independent_first_update():
+    z,s = import_module("49zzgq_onestep").audit(**replay("gq-replay"))
+    compare("gq-trials gq-summary",[z,s])
+    assert z[["gj","gk","gm","go"]].sum().tolist()==[16,14,14,13]
+    assert s.intact.all() and not s.replicated.any()
+
+
+def test_fresh_margins():
+    s,z = import_module("49zzgr_margins").audit(**replay("gq-replay"))
+    compare("gr-summary gr-terms",[s,z])
+    assert s.passed.tolist()==[False,False,True,False,False]
+    assert (z.restored>0).all()

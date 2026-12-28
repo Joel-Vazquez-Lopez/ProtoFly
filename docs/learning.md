@@ -140,6 +140,8 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzgh · Live complement](49zzgh-complement.md), [49zzgi · First divergence](49zzgi-divergence.md) | With only the complementary 18 MBONs plastic, taste classification stayed perfect but late triples fell to 1/16. One right MBON07 term restored 7/8 first divergences in a retrospective score check. |
 | [49zzgj · Independent histories](49zzgj-fresh.md), [49zzgk · Single-cell freeze](49zzgk-freeze.md), [49zzgl · First changes](49zzgl-first.md) | The 12-target result replicated at 16/16 late triples. Freezing 673 inputs to one right MBON07 reduced this to 8/16. Restoring its score term recovered the first changed choice in all seven affected histories in replay. |
 | [49zzgm · Other right MBON07](49zzgm-peer.md), [49zzgn · Reader controls](49zzgn-coefficients.md) | The second freeze retained 14/16 late triples versus 8/16 for the first. The paired comparison missed significance (p = 0.15625). Equal reader coefficients left a four-triple gap in fixed replay. |
+| [49zzgo · Joint freeze](49zzgo-joint.md), [49zzgp · First decision](49zzgp-early.md) | Freezing both right MBON07 inputs reduced late triples to 5/16. Neither comparison against a single freeze met its statistical criterion. |
+| [49zzgq · Fresh first contacts](49zzgq-onestep.md), [49zzgr · Decision margins](49zzgr-margins.md) | The early DM1 pattern failed replication. Both freezes together reduced the rewarded odour's score advantage in 15/16 histories in an exploratory analysis. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -155,7 +157,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (239 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (243 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

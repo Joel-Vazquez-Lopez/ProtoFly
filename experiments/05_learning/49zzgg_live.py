@@ -15,11 +15,10 @@ PEER = 720575940623381956
 def selected(complement=False,freeze_leader=False,freeze_peer=False):
     m = gf.mask()
     ids = gf.fz.fy.nodes()[1].root.to_numpy()[~m if complement else m]
-    if freeze_leader or freeze_peer:
-        assert not (freeze_leader and freeze_peer)
-        target = PEER if freeze_peer else LEADER
-        assert not complement and target in ids
-        ids = ids[ids!=target]
+    for enabled,target in [(freeze_leader,LEADER),(freeze_peer,PEER)]:
+        if enabled:
+            assert not complement and target in ids
+            ids = ids[ids!=target]
     return ids
 
 
@@ -34,14 +33,16 @@ class Restriction:
         np.testing.assert_allclose(edges.base,p.weight.to_numpy()*.000275*5,atol=1e-14,rtol=0)
         assert edges.gain==4
         self.keep = np.isin(post,selected(complement,freeze_leader,freeze_peer))
-        assert len(np.unique(post[self.keep]))==(11 if freeze_leader or freeze_peer else 18 if complement else 12)
-        assert self.keep.sum()==(10106 if freeze_peer else 10115 if freeze_leader else 4747 if complement else 10788)
-        if freeze_peer:
-            assert (post==PEER).sum()==682
-            np.testing.assert_array_equal(self.keep,np.isin(post,selected())&(post!=PEER))
-        if freeze_leader:
-            assert (post==LEADER).sum()==673
-            np.testing.assert_array_equal(self.keep,np.isin(post,selected())&(post!=LEADER))
+        expected = 4747 if complement else 10788-673*freeze_leader-682*freeze_peer
+        assert self.keep.sum()==expected
+        assert len(np.unique(post[self.keep]))==(18 if complement else 12-freeze_leader-freeze_peer)
+        if freeze_leader or freeze_peer:
+            mask = np.isin(post,selected())
+            for enabled,target,count in [(freeze_leader,LEADER,673),(freeze_peer,PEER,682)]:
+                if enabled:
+                    assert (post==target).sum()==count
+                    mask &= post!=target
+            np.testing.assert_array_equal(self.keep,mask)
         if complement:
             np.testing.assert_array_equal(self.keep,~np.isin(post,selected()))
         print("selected pairs",self.keep.sum(),flush=True)

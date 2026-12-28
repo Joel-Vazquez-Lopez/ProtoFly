@@ -15,11 +15,11 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False,absence_events=False,dose_events=False,matched_relays=False, restricted_targets=False, complementary_targets=False, independent_targets=False, freeze_leader=False, freeze_peer=False):
-    if freeze_peer:
-        assert not (freeze_leader or independent_targets)
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False,absence_events=False,dose_events=False,matched_relays=False, restricted_targets=False, complementary_targets=False, independent_targets=False, freeze_leader=False, freeze_peer=False, first_update=False):
+    if first_update:
+        assert not (freeze_peer or freeze_leader or independent_targets)
         independent_targets = True
-    if freeze_leader:
+    if freeze_peer or freeze_leader:
         assert not independent_targets
         independent_targets = True
     if independent_targets:
@@ -450,6 +450,8 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             if dose_events:
                 return dose.simulate(brain,roots,edges,trial,outcome,two_spike_events,matched=matched_relays)
             return import_module("49zzfc_absence" if absence_events else "49zzfa_transfer").simulate(brain,roots,edges,trial,outcome,two_spike_events)
+        if first_update:
+            return import_module("49zzgq_onestep").simulate(block,edges,roots,restriction,trial,outcome)
         if fresh_events:
             return import_module("49zzco_fresh").simulate(block,edges,trial,outcome,two=two_spike_events,restricted=restricted_targets,complement=complementary_targets,independent=independent_targets,freeze_leader=freeze_leader,freeze_peer=freeze_peer)
         if hidden_omission:
@@ -592,6 +594,7 @@ if __name__ == "__main__":
     parser.add_argument("--odour-drive",choices=["on","off","restored","no-walk","no-walk-restored","cold","interrupt","corrected"])
     parser.add_argument("--terminal-cut",action="store_true")
     parser.add_argument("--relay-gain",action="store_true")
+    parser.add_argument("--first-update",action="store_true")
     parser.add_argument("--freeze-peer",action="store_true")
     parser.add_argument("--freeze-leader",action="store_true")
     parser.add_argument("--independent-targets",action="store_true")
@@ -605,4 +608,4 @@ if __name__ == "__main__":
     parser.add_argument("--boundary-voltage",action="store_true")
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
-         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control, args.repeat_proxy, args.second_reversal, args.memory_control, args.hidden_omission, args.fresh_events, args.correct_sign, args.two_spike_events, args.relay_voltage, args.relay_timing, args.pam_events, args.contact_noise, args.before_events, args.odour_drive, args.terminal_cut, args.boundary_voltage,args.relay_gain,args.dpm_voltage,args.transfer_events,args.absence_events,args.dose_events,args.matched_relays,args.restricted_targets,args.complementary_targets,args.independent_targets,args.freeze_leader,args.freeze_peer)
+         args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control, args.repeat_proxy, args.second_reversal, args.memory_control, args.hidden_omission, args.fresh_events, args.correct_sign, args.two_spike_events, args.relay_voltage, args.relay_timing, args.pam_events, args.contact_noise, args.before_events, args.odour_drive, args.terminal_cut, args.boundary_voltage,args.relay_gain,args.dpm_voltage,args.transfer_events,args.absence_events,args.dose_events,args.matched_relays,args.restricted_targets,args.complementary_targets,args.independent_targets,args.freeze_leader,args.freeze_peer,args.first_update)
