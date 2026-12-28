@@ -50,3 +50,10 @@ def test_proxy_coefficients():
     ref = pd.read_csv("docs/49zzcg-summary.csv")
     pd.testing.assert_frame_equal(pd.DataFrame(rows,columns=ref.columns),ref)
     ch.load()
+
+
+def test_live_spike_proxy():
+    verify_live("ch",import_module("49zzch_live"))
+    d = pd.read_csv("docs/49zzch-summary.csv")
+    assert d.passed.all() and d.late.tolist()==[16,16]
+    assert d.acq.tolist()==[22,24] and d.returns.tolist()==[7,8]

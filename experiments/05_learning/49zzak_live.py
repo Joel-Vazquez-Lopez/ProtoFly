@@ -19,12 +19,17 @@ def schedule():
     return pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
 
 
-def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference_control=False,proxy_control=False):
+def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference_control=False,proxy_control=False,repeat_proxy=False):
     compare_readers = reference_control or proxy_control
     if compare_readers:
         assert paired and subtype_live
-        manifest = import_module("49zzch_live" if proxy_control else "49zzce_control").load()
-        tag = "49zzch" if proxy_control else "49zzce"
+        if repeat_proxy:
+            assert proxy_control
+            tag = "49zzci"
+            manifest = import_module("49zzci_repeat").load()
+        else:
+            manifest = import_module("49zzch_live" if proxy_control else "49zzce_control").load()
+            tag = "49zzch" if proxy_control else "49zzce"
     elif subtype_live:
         assert paired
         manifest = import_module("49zzbw_live").load()

@@ -17,3 +17,22 @@ for block in 0 1; do
 done
 .venv/bin/python experiments/05_learning/49zzch_live.py
 ```
+
+## Results
+
+**Both policies passed every absolute criterion. The proxy missed the comparative gate.** Both achieved 16/16 late pairs, so the required two-pair improvement was impossible in this cohort. No default change. All 232 physical trials passed the routing, memory, score, fork and path checks, with no score ties and every chosen patch reached. Both policies used CB0573 feedback and had 116/116 correct taste labels and 16/16 correct fork labels.
+
+| Measure | Right MBON reader | Frozen proxy |
+|---|---:|---:|
+| Minimum upright | 0.8992 | 0.9090 |
+| Acquisition | 22/24 | 24/24 |
+| Omission choices | 7/8 | 8/8 |
+| Returns DM1 / DM4 | 3/4 · 4/4 | 4/4 · 4/4 |
+| Last before switch | 7/8 | 8/8 |
+| First post-switch pairs | 5/8 | 6/8 |
+| Late pairs by initial DM1 / DM4 | 8/8 · 8/8 | 8/8 · 8/8 |
+| Minimum per history | 2 | 2 |
+
+On episodes 2–6, the original scored 10/10 left and 6/10 right DM1. The proxy scored 10/10 on each. DM4 was 10/10 on each side under both policies. The proxy made its decisions using only observed counts. Its coefficients still came from reference-supervised calibration and the update remains hand-set. The first unexpected switch cannot be predicted from the contact that has yet to occur. Perfect late performance does not imply immediate adaptation.
+
+[Records](49zzch-results.csv) · [Paths](49zzch-paths.csv) · [Replay](49zzch-replay.npz) · [Summary](49zzch-summary.csv) · [Original pairs](49zzch-pairs-0.csv) · [Proxy pairs](49zzch-pairs-1.csv) · [Replication](49zzci-repeat.md).
