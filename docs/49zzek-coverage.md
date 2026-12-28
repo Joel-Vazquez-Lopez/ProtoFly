@@ -1,0 +1,7 @@
+# 49zzek · Do silent PAM cells share a missing excitatory source?
+
+## Plan before analysis
+
+Use the 135 endpoints with no effective late LB3c positive arrivals in 49zzei. Distinguish no positive edges, silent sources and sources active only outside the effective arrival window. Verify each positive connection and target identity with 49zzeb and 49zzei. Count coverage by hemisphere and cell type. Report overlap of the missing positive-source set with the 49zzeb reliable path relays. List structural in-degree and total positive weight per target. Measure the strongest possible isolated unitary voltage from a single simultaneous volley on every positive edge at rest, using the exact kernel and excluding repeated spikes. This is a diagnostic of convergence, not an upper bound on trains.
+
+For targets with positive edges rank individual source roots by unique targets covered then total weight and ascending ID. Greedily choose up to five roots by incremental coverage with the same ties. Require one source to cover ≥25% or the five to cover ≥50% of eligible missing targets, and require those sources to have no late positive arrivals under either panel for a common silence explanation. Report LB3d exceptions. Rank candidate sources separately by hemisphere for context. If coverage is diffuse, prioritize the upstream population rather than engineering individual gains. This is a descriptive structural audit of the model, with no simulation changes.
