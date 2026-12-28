@@ -1,0 +1,7 @@
+# 49zzfj · Does right CB0499 explain the difference within the same histories?
+
+## Plan before recording
+
+Restore all 16 49zzff forks and repeat only the four A and B subset contacts per history. Use the same seeds, stream rates and refractory configuration. Repeat the archived full LB3c approach verification, then require exact 49zzff count and readout agreement on every reduced contact. Record whole-brain contact times and identities to permit subsequent timing analyses. No network changes or seed substitutions.
+
+For right CB0499 and the other 49zzfi positive intermediates count spike emissions in [0,100) and [0,1000) ms. Multiply each by the verified final edge weight into left CB0480. For each cohort and duration require aggregate LB3c A minus B to have positive mean and ≥7/8 strict wins with ≥3/4 per initial reward. Require the same gates for right CB0499 alone and at least 50% of aggregate mean difference in each set to support dominance. Report individual signed shares even if negative, the leading trio, and paired LB3c versus LB3d direction per subset with the same consistency gates. If aggregate contrast is not positive, do not report a fraction. Compare CB0480 firing with these proxies. If dominance passes, test whether real delayed arrivals precede firing differences and measure competing input before any manipulation. Otherwise inspect the actual dominant components and timing. A weighted emission count is not causal evidence.
