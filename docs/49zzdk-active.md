@@ -1,0 +1,7 @@
+# 49zzdk · Is a reliable taste contrast reaching the eight active PAM cells?
+
+## Plan before analysis
+
+Freeze the eight roots with any 49zzdh spike. Use both contact seeds for both panels and histories from 49zzdh and 49zzdj. Reconcile target counts and report new active roots separately. Compute signed incoming spike-weight sums for each active root using the 49zzbl graph excluding modified KC sources. Use the same ten 100 ms bins starting at contact and also full-contact totals. Use source spike times, not delayed arrival times. Reconcile original late sums against 49zzcu for all eight targets.
+
+For each root, window and direction require mean signed difference favoring that direction >0, ≥7/8 strict wins and ≥3/4 per initial reward separately in all four cohort-by-seed combinations. Also require the absolute mean difference to exceed the pooled within-panel mean absolute seed change in each cohort. Report how many contrasts survive each stage. If a candidate passes, decompose its sources. Otherwise rank the largest sources of positive drive and measure how much is shared across active PAM cells before considering interventions. These are aggregate inputs, not evidence of neurotransmitter release.
