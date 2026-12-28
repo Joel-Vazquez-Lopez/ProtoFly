@@ -102,3 +102,21 @@ def test_matched_hidden_omission():
     with np.load("docs/49zzcn-replay.npz") as f:
         assert all(cn.audit(d,p,dict(f)).values())
     assert d.correct.all() and d.taste_ok.all()
+
+
+def test_delayed_choices():
+    cq = import_module("49zzcq_correction")
+    with np.load("docs/49zzcq-replay.npz") as f:
+        d,passed = cq.audit(dict(f))
+    assert passed and d.contact.tolist()==[1,0,1,0]
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzcq-results.csv"))
+    _,summary = cq.cp.evaluate()
+    pd.testing.assert_frame_equal(summary,pd.read_csv("docs/49zzcp-traces.csv"))
+
+
+def test_contact_count_audit():
+    d = import_module("49zzcr_counts").evaluate()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzcr-counts.csv"))
+    assert d.fp1.sum()==2 and d.fp2.sum()==d.fn2.sum()==0
+    co = import_module("49zzco_fresh")
+    assert set(co.load().seed).isdisjoint(co.load(two=True).seed)

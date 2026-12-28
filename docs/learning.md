@@ -69,7 +69,11 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzcl · Bilateral contributions](49zzcl-contributions.md) | Right MBON07 carried the largest change. Bilateral MBON changes rescued 7/8 decisions. |
 | [49zzcm · Omission cost](49zzcm-omission.md) | Switching automatically after a miss would lose 15 correct returns. |
 | [49zzcn · Matched omissions](49zzcn-hidden.md) | 8/8 returns and 16/16 late visits after withholding sugar at the matched fork. |
-| [49zzco · Fresh histories](49zzco-fresh.md) | Independent three-arm validation from zero learned memory. |
+| [49zzco · Fresh histories](49zzco-fresh.md) | 24/24 acquisition, 8/8 returns and 14/16 late triples. |
+| [49zzcp · Error timing](49zzcp-errors.md) | Two false sugar detections preceded both delayed DM1 choices. |
+| [49zzcq · Feedback correction](49zzcq-correction.md) | Correcting the feedback sign rescued both matched walks. |
+| [49zzcr · Contact counts](49zzcr-counts.md) | Two spikes per side eliminated both false alarms in retrospective replay. |
+| [49zzcs · Prospective validation](49zzcs-validation.md) | Frozen two-spike gate on fresh histories. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -85,7 +89,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (154 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (156 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

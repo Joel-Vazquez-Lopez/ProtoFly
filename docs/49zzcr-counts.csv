@@ -1,0 +1,6 @@
+tag,timeouts,sugar,empty,min_sugar,max_empty,sugar11,collisions,fp1,fn1,fp2,fn2
+ch,0,92,24,12,0,0,0,0,0,0,0
+ci,0,91,25,12,0,0,0,0,0,0,0
+cj,0,60,16,13,0,0,0,0,0,0,0
+cn,0,24,8,18,0,0,0,0,0,0,0
+co,0,127,29,13,1,0,0,2,0,0,0
