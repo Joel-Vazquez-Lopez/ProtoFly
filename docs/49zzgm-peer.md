@@ -1,0 +1,9 @@
+# 49zzgm · Matched right MBON07 comparison
+
+## Plan before simulation
+
+Freeze only the 682 KC connections to the other right MBON07, 720575940623381956. This was the second-ranked cell in 49zzgi. It shares type and side with the 49zzgk candidate and has similar input count and total baseline reduction. Its reader coefficient differs. Keep the 49zzgj histories, 10,106 other selected plastic connections, scaled baseline elsewhere, and the unchanged spike reader and two-spike feedback. Verify every multiplier, exact first episodes and paths, equal episode-two incoming traces, forks, scores, decisions and feedback updates. Use two low-priority workers on separate blocks and isolated archives.
+
+Require all 49zzgj gates (minimum upright ≥0.8, perfect taste, acquisition ≥20/24, last stable and omission returns ≥7/8 each, ≥14/16 late per arm, ≥12/16 late triples, ≥6/8 per initial reward and ≥1 per history). Strong retention requires all gates plus ≥23/24 acquisition and ≥15/16 triples. Repeat the 49zzgk contribution test versus 49zzgj: perfect taste, all chosen sources reached, minimum upright ≥0.8 and either acquisition losses in ≥2 histories or late joint losses in ≥2 histories.
+
+Compare per-history late triples against 49zzgk. Call the original freeze more disruptive descriptively only if this control retains at least two more triples overall, wins in ≥3 histories and loses in at most one. Report the exact two-sided paired sign-swap p on the sum of differences across eight histories and require p ≤0.05 for statistical support under exchangeability. Report overlap of late misses and first divergent decisions. These are matched repeated trials, not independent animals. If both freezes impair learning, test whether the frozen reader weights or altered spiking better explain the differences. No live parameter tuning.
