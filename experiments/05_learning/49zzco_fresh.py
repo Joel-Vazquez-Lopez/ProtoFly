@@ -52,13 +52,14 @@ def expanded(two=False,independent=False):
     return d
 
 
-def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False):
+def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False,freeze_leader=False):
+    assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
+        tag = "49zzgk" if freeze_leader else "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
         gg = import_module("49zzgg_live")
     d = expanded(two,independent)
     rules = import_module("49zw_omissions")
@@ -68,7 +69,7 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         if dest.exists():
             if restricted:
                 with np.load(dest) as prior_data:
-                    gg.verify(h,prior_data,complement,independent)
+                    gg.verify(h,prior_data,complement,independent,freeze_leader)
             continue
         w = np.zeros(5068)
         records,paths,obs,diag,traces,final = [],[],[],[],[],[]
@@ -100,8 +101,8 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         tmp = dest.with_suffix(".partial.npz")
         data = dict(records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)
         if restricted:
-            data["mask"] = gg.selected(complement)
-            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement,independent)
+            data["mask"] = gg.selected(complement,freeze_leader)
+            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement,independent,freeze_leader)
         np.savez_compressed(tmp,**data)
         tmp.replace(dest)
 
@@ -174,18 +175,19 @@ def audit(d,p,a,two=False,independent=False):
     return triples,gates,matched
 
 
-def report(two=False,restricted=False,complement=False,independent=False):
+def report(two=False,restricted=False,complement=False,independent=False,freeze_leader=False):
+    assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
     assert not complement or restricted
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
+        tag = "49zzgk" if freeze_leader else "49zzgj" if independent else "49zzgh" if complement else "49zzgg"
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
         with np.load(f"results/exp{tag}_{h}.npz") as r:
             if restricted:
-                import_module("49zzgg_live").verify(h,r,complement,independent)
+                import_module("49zzgg_live").verify(h,r,complement,independent,freeze_leader)
             for k in data:
                 data[k].append(r[k])
     a = {k:np.concatenate(v) for k,v in data.items()}

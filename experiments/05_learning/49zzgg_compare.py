@@ -14,11 +14,11 @@ def data(tag):
         return d,p,dict(f)
 
 
-def compare(tag="gg",baseline="cs"):
+def compare(tag="gg",baseline="cs",independent=False):
     b,p0,x = data(baseline)
     d,p,a = data(tag)
-    triples,gates,matched = co.audit(d,p,a,two=True)
-    pd.testing.assert_frame_equal(b[co.expanded(True).columns],d[co.expanded(True).columns])
+    triples,gates,matched = co.audit(d,p,a,two=True,independent=independent)
+    pd.testing.assert_frame_equal(b[co.expanded(True,independent).columns],d[co.expanded(True,independent).columns])
     first = d.index[d.episode==1]
     pd.testing.assert_frame_equal(d.loc[first],b.loc[first])
     pd.testing.assert_frame_equal(p[p.trial.isin(first)].reset_index(drop=True),

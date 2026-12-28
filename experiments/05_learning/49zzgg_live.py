@@ -8,13 +8,20 @@ gf = import_module("49zzgf_restriction")
 co = import_module("49zzco_fresh")
 
 
-def selected(complement=False):
+LEADER = 720575940628783363
+
+
+def selected(complement=False,freeze_leader=False):
     m = gf.mask()
-    return gf.fz.fy.nodes()[1].root.to_numpy()[~m if complement else m]
+    ids = gf.fz.fy.nodes()[1].root.to_numpy()[~m if complement else m]
+    if freeze_leader:
+        assert not complement and LEADER in ids
+        ids = ids[ids!=LEADER]
+    return ids
 
 
 class Restriction:
-    def __init__(self,edges,roots,complement=False):
+    def __init__(self,edges,roots,complement=False,freeze_leader=False):
         p = pd.read_csv("docs/49zzfy-plastic.csv")
         pre = roots[np.asarray(edges.syn.i[edges.edges])]
         post = roots[np.asarray(edges.syn.j[edges.edges])]
@@ -23,9 +30,12 @@ class Restriction:
         np.testing.assert_array_equal(edges.index,p["index"])
         np.testing.assert_allclose(edges.base,p.weight.to_numpy()*.000275*5,atol=1e-14,rtol=0)
         assert edges.gain==4
-        self.keep = np.isin(post,selected(complement))
-        assert len(np.unique(post[self.keep]))==(18 if complement else 12)
-        assert self.keep.sum()==(4747 if complement else 10788)
+        self.keep = np.isin(post,selected(complement,freeze_leader))
+        assert len(np.unique(post[self.keep]))==(11 if freeze_leader else 18 if complement else 12)
+        assert self.keep.sum()==(10115 if freeze_leader else 4747 if complement else 10788)
+        if freeze_leader:
+            assert (post==LEADER).sum()==673
+            np.testing.assert_array_equal(self.keep,np.isin(post,selected())&(post!=LEADER))
         if complement:
             np.testing.assert_array_equal(self.keep,~np.isin(post,selected()))
         print("selected pairs",self.keep.sum(),flush=True)
@@ -40,16 +50,21 @@ class Restriction:
         np.testing.assert_array_equal(edges.actual[~self.keep],edges.base[~self.keep])
 
 
-def verify(h,data,complement=False,independent=False):
+def verify(h,data,complement=False,independent=False,freeze_leader=False):
     if independent:
         schedule = co.expanded(True,True).query("history==@h")
-        np.testing.assert_array_equal(data["mask"],selected())
+        np.testing.assert_array_equal(data["mask"],selected(False,freeze_leader))
         np.testing.assert_array_equal(data["records"][:,:5],schedule[["episode","seed","layout","first","sugar"]])
         assert not data["traces"][0].any()
         np.testing.assert_array_equal(np.unique(data["paths"][:,0]),schedule.index)
-        return
-    with np.load(f"results/exp49zzcs_{h}.npz") as baseline:
-        np.testing.assert_array_equal(data["mask"],selected(complement))
+        if not freeze_leader:
+            return
+        assert not complement
+    tag = "gj" if freeze_leader else "cs"
+    with np.load(f"results/exp49zz{tag}_{h}.npz") as baseline:
+        np.testing.assert_array_equal(data["mask"],selected(complement,freeze_leader))
+        if freeze_leader:
+            np.testing.assert_array_equal(data["traces"][1],baseline["traces"][1])
         for key in ["obs","diag","records","traces","final"]:
             np.testing.assert_array_equal(data[key][0],baseline[key][0])
         def first(x):

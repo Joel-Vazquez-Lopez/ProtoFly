@@ -258,3 +258,18 @@ def test_independent_restriction():
     compare("gj-terms gj-summary gj-triples",[z,s,t])
     assert s.behavior.all() and s.retention.all() and s.direction.all()
     assert not s.dependence.any() and s.triples_without.iloc[0]==10
+
+
+def test_single_target_freeze():
+    z,t,s = import_module("49zzgk_freeze").audit()
+    compare("gk-comparison gk-triples gk-summary",[z,t,s])
+    assert s.intact.all() and s.contribution.all() and not s.retention.any()
+    live = import_module("49zzgg_live")
+    assert set(live.selected())-set(live.selected(False,True))=={live.LEADER}
+    assert (read("fy-plastic").mbon==live.LEADER).sum()==673
+
+
+def test_matched_first_changes():
+    r,s = import_module("49zzgl_first").audit()
+    compare("gl-events gl-summary",[r,s])
+    assert r.earliest.sum()==7 and s.restored.tolist()==[7,2,5]
