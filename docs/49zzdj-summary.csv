@@ -1,0 +1,7 @@
+tag,group,panel,noise,difference,wins,even,odd,passed
+bp,CB0573,54.25,11.875,42.375,8,4,4,True
+bp,cells,44.125,41.0,3.125,4,2,2,False
+bp,population,33.0,32.125,0.875,3,2,1,False
+bs,CB0573,52.5,9.5,43.0,8,4,4,True
+bs,cells,42.0625,41.4375,0.625,5,1,4,False
+bs,population,33.6875,33.1875,0.5,4,1,3,False

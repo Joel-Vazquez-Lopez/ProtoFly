@@ -88,6 +88,16 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzde · Signed reach](49zzde-signed.md) | Five PAM endpoints, all predicted to decrease. |
 | [49zzdf · Terminal inputs](49zzdf-endpoints.md) | Three replicated total input decreases through CL129 pathways. All five targets were silent. |
 | [49zzdg · PAM08 voltage](49zzdg-pamvoltage.md) | One right PAM08 showed a replicated subthreshold decrease. No near-threshold recruitment. |
+| [49zzdh · PAM timing](49zzdh-transients.md) | No bin or onset comparison replicated across cohorts. |
+| [49zzdi · Onset overlap](49zzdi-onset.md) | PAM diverged before CB0573 in seven of 16 histories. |
+| [49zzdj · Contact noise](49zzdj-noise.md) | Panel differences exceeded reseeding noise reliably for CB0573 only. |
+| [49zzdk · Active PAM](49zzdk-active.md) | No time-resolved signed input comparison passed both seeds in both cohorts. |
+| [49zzdl · Shared sources](49zzdl-shared.md) | Five of eight active targets had a majority input from one source. |
+| [49zzdm · Leading sources](49zzdm-sources.md) | CRE011 and SMP177 dominated on the same side but lacked a replicated taste contrast. |
+| [49zzdn · Before contact](49zzdn-before.md) | All four leading sources were strongly active before contact. |
+| [49zzdo · Upstream](49zzdo-upstream.md) | The four cells supplied less than half of each other's input. |
+| [49zzdp · Recurrent component](49zzdp-core.md) | A larger component supplied over 99% of positive drive to those cells. It included 303 stimulated receptors. |
+| [49zzdq · Withdrawal](49zzdq-withdrawal.md) | All four leading sources retained activity despite complete olfactory target silence after 100 ms. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -103,7 +113,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (164 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (168 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

@@ -5,9 +5,13 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
+        self.odour_drive = odour_drive
+        self.pam_events = pam_events
+        self.before_events = before_events
+        self.contact_noise = contact_noise
         self.timing = None
         if relay_timing:
             from importlib import import_module
@@ -48,6 +52,12 @@ class RewardMonitor:
             original_tag = tag if self.relay_voltage else "49zzah"
             if self.relay_voltage:
                 tag = ("49zzcz_" if self.timing else "49zzcy_")+tag
+            if self.pam_events:
+                original_tag = tag
+                tag = ("49zzdj_" if self.contact_noise else "49zzdn_" if self.before_events else "49zzdh_")+tag
+            if self.odour_drive:
+                original_tag = tag
+                tag = f"49zzdq_{self.odour_drive}_{tag}"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -76,6 +86,13 @@ class RewardMonitor:
                     assert chosen==row.chosen
                     start = len(self.brain.mon.i)
                     end_ms = float(self.brain.net.t/ms)
+                    if self.contact_noise:
+                        from brian2 import seed
+                        from importlib import import_module
+                        schedule = import_module("49zzdj_noise").schedule().set_index(["tag","history"])
+                        contact_seed = int(schedule.loc[("bs" if repeat else "bp",h),"seed"])
+                        before = np.bincount(np.asarray(self.brain.mon.i),minlength=len(self.brain.index))
+                        seed(contact_seed)
                     if subsets:
                         contact,mn9 = outcome(pose,goals,vector,row.sugar,False,part=(h//2)%2)
                     elif pair_cut:
@@ -116,6 +133,44 @@ class RewardMonitor:
                 np.testing.assert_array_equal(signals[0][:,:2000],signals[1][:,:2000])
                 with np.load(f"results/exp49zzas_{h}.npz") as prior:
                     np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
+            if self.odour_drive:
+                ticks = np.rint((np.asarray(self.brain.mon.t[:start]/ms)-end_ms)*10).astype(int)
+                keep = ticks>=-5000
+                with np.load(f"results/exp49zzdn_{original_tag}_{h}.npz") as r:
+                    np.testing.assert_array_equal(ticks[keep],r["times"])
+                    np.testing.assert_array_equal(np.asarray(self.brain.mon.i[:start])[keep],r["cells"])
+                assert len(rows)==1 and times.min()>=0 and times.max()<10000
+                tmp = dest.with_suffix(".partial.npz")
+                np.savez_compressed(tmp,times=times,cells=cells,pose=pose,contact=contact,rates=self.rates)
+                tmp.replace(dest)
+                continue
+            if self.contact_noise:
+                assert len(rows)==1 and times.min()>=0 and times.max()<10000
+                tmp = dest.with_suffix(".partial.npz")
+                np.savez_compressed(tmp,times=times,cells=cells,roots=self.roots,indices=self.ids,
+                                    before=before,seed=contact_seed,contact=contact,pose=pose)
+                tmp.replace(dest)
+                continue
+            if self.pam_events:
+                with np.load(f"results/exp{original_tag}_{h}.npz") as original:
+                    for key,data in [("early",early),("whole",whole),("mn9",feeding),("v",signals),
+                                     ("roots",self.roots),("indices",self.ids)]:
+                        np.testing.assert_array_equal(original[key],data)
+                assert len(rows)==1 and times.min()>=0 and times.max()<10000
+                tmp = dest.with_suffix(".partial.npz")
+                if self.before_events:
+                    with np.load(f"results/exp49zzdh_{original_tag}_{h}.npz") as prior:
+                        np.testing.assert_array_equal(times,prior["times"])
+                        np.testing.assert_array_equal(cells,prior["cells"])
+                    ticks = np.rint((np.asarray(self.brain.mon.t[:start]/ms)-end_ms)*10).astype(int)
+                    keep = ticks>=-5000
+                    assert end_ms>=500 and ticks.max()<0
+                    np.savez_compressed(tmp,times=ticks[keep],cells=np.asarray(self.brain.mon.i[:start])[keep],
+                                        walk_ms=len(path)*50)
+                else:
+                    np.savez_compressed(tmp,times=times,cells=cells,roots=self.roots,indices=self.ids)
+                tmp.replace(dest)
+                continue
             if self.timing:
                 np.savez_compressed(dest,**self.timing.record(original_tag,h,end_ms))
                 continue
