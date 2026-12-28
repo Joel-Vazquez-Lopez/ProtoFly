@@ -1,0 +1,7 @@
+# 49zzds · Does ongoing artificial walking drive maintain PAM input activity?
+
+## Plan before recording
+
+Use the same 16 original withdrawal approaches. At contact turn off the 50 Hz BPN Poisson source in addition to taste and olfaction. Run once with original zero sensory refractory periods and once with the 49zzdr sensory restoration. Keep BPN refractory settings unchanged to isolate removal of the drive. The 49zzdq off arm and 49zzdr are the corresponding walking-drive-on controls. Match all approaches, final pre-contact events, poses and seeds. Check the BPN group identity and rates, exact zero refractory sets, and all external Poisson rates after contact. Record one second without learning.
+
+Apply the same per-source baseline persistence criteria as 49zzdr. For each of the four leading cells call dependence on walking drive if the corresponding drive-on arm passes baseline persistence and drive-off final 500 ms counts fall below half the drive-on counts in ≥7/8 histories with ≥3/4 per initial reward separately in both cohorts. Report both sensory settings separately. Report active PAM, BPN, olfactory, component, detector and whole-brain counts, including the last spike time where available. If withdrawal eliminates activity, trace the BPN input route. If all four sources persist without external Poisson drive, test whether restoring BPN refractory settings changes this and compare to unstimulated initialization. No claim about an intact fly.
