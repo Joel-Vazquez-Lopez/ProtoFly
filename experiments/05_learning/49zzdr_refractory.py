@@ -50,13 +50,13 @@ class Control:
         expected[self.sensory] = expected[self.bpn] = 0
         np.testing.assert_allclose(before,expected)
         np.testing.assert_allclose(brain.walk_pg.rates[:]/Hz,50)
-        if self.arm.endswith("restored") or self.arm in ("cold","interrupt"):
+        if self.arm.endswith("restored") or self.arm in ("cold","interrupt","corrected"):
             brain.neurons.rfc[self.sensory] = brain.DEFAULT_PARAMS["t_rfc"]
             expected[self.sensory] = 2.2
-        if self.arm in ("cold","interrupt"):
+        if self.arm in ("cold","interrupt","corrected"):
             brain.neurons.rfc[self.bpn] = brain.DEFAULT_PARAMS["t_rfc"]
             expected[self.bpn] = 2.2
-        if self.arm.startswith("no-walk") or self.arm in ("cold","interrupt"):
+        if self.arm.startswith("no-walk") or self.arm in ("cold","interrupt","corrected"):
             brain.walk_pg.rates = 0*Hz
         after = np.asarray(brain.neurons.rfc[:]/ms)
         np.testing.assert_allclose(after,expected)

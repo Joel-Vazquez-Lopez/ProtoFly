@@ -1,5 +1,7 @@
 # 49zzdp · Is there a larger recurrent source of approach activity?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use the 16 unique pre-contact windows in 49zzdn and the signed graph excluding modified KC sources. In bp restrict candidate nodes to neurons with spikes in ≥7/8 histories and ≥3/4 per initial reward. Compute each node's total positive incoming count-weight product from all sources, including less reliable sources. Iteratively remove nodes with zero total or <50% supplied by other retained nodes on average. For the surviving directed positive graph, find strongly connected components. Test only components containing one or more of the four frozen leading sources. Report membership, size, and the share from within the same component for each of the four targets against the original full denominator. Test the frozen components in bs without rebuilding.

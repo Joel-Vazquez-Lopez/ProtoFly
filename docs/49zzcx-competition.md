@@ -1,5 +1,7 @@
 # 49zzcx · Which inputs dominate CB0631?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Reconstruct the signed count-weight totals in every 49zzcw window from individual unmodified presynaptic sources. Preserve missing cell types as untyped. Require exact agreement on total positive and negative drive. Rank sources by mean negative magnitude on LB3c separately for each cohort. Name a dominant single source only if the same root contributes ≥50% of negative magnitude in both cohorts. Report the top three sources and their shares on LB3d. Remove only the leading first-cohort negative source from the arithmetic totals and report remaining negative net windows per panel. Also rank non-detector inputs by mean opposing change between LB3c and LB3d. This arithmetic exclusion cannot establish inhibition in the simulation. If the single source dominates and exclusion reverses mean net sign in both sugar cohorts, prioritize an explicit matched neural intervention. Otherwise inspect voltage before changing the graph.

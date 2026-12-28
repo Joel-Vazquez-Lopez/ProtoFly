@@ -1,5 +1,7 @@
 # 49zzdf · Do signed terminal inputs explain the five PAM endpoints?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Reconstruct the signed closure in 49zzde. Use all qualifying final edges from reachable sources, deduplicated across detectors and paths. Verify that both origins reach the same five endpoints with negative predictions only. Compute count times signed edge weight for the qualifying edges and all unmodified inputs per endpoint in every late window. Reconcile archived PAM counts and contributing source counts with the original recordings. Report identities, source response directions, total spikes, panel means and paired gains separately for both cohorts.

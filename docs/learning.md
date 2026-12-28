@@ -103,7 +103,12 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzdt · Cold starts](49zzdt-cold.md) | All 16 cold starts were silent. All matched stimulated runs retained activity for three seconds after full withdrawal. |
 | [49zzdu · Late recurrence](49zzdu-latecore.md) | A 1,620-cell component supplied 96–100% of positive input to the four leading sources. |
 | [49zzdv · Temporary interruption](49zzdv-interrupt.md) | Interrupting recurrent inputs to four cells silenced ongoing PAM firing in the scored window. It recovered after restoration. |
-| [49zzdw · Terminal control](49zzdw-terminals.md) | Planned direct terminal intervention during matched taste contacts. |
+| [49zzdw · Terminal control](49zzdw-terminals.md) | All 2,252 late PAM spikes disappeared without revealing taste selectivity. |
+| [49zzdx](49zzdx-afferents.md), [49zzdy](49zzdy-boundary.md), [49zzdz](49zzdz-cb0546.md) | No direct input passed. Two CB0542 inputs converged on silent left CB0546. See the corrected screen below. |
+| [49zzea · Native voltage](49zzea-native.md) | CB0546 voltage rose in 32/32 pairs. The relay and six downstream PAM cells remained silent. |
+| [49zzeb · Fixed edges](49zzeb-fixed.md), [49zzec · Scope](49zzec-scope.md) | Restoring omitted MBON outputs preserved the selected relay and added one recurrent intervention edge. |
+| [49zzed · Repeat](49zzed-repeat.md) | The corrected 220-edge interruption also suppressed background PAM firing reversibly. |
+| [49zzee · Gain](49zzee-gain.md) | An 8× hand-set gain predicted relay crossings in 32/32 LB3c and 0/32 LB3d contacts in passive replay. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -119,7 +124,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (171 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (178 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

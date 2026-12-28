@@ -1,5 +1,7 @@
 # 49zzdv · Does recurrent input to the four leaders maintain ongoing PAM spikes?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before recording
 
 Repeat all 16 49zzdt withdrawals under default refractory settings and with all Poisson sources off. Use the archived 49zzdt histories as controls. Verify the exact pre-contact stream and whole-brain spike events for the first 1000 ms after contact. From 1000 through 2000 ms set to zero only positive synaptic weights from the 1,620 primary 49zzdu component members into the four leading CRE011 and SMP177 roots, excluding self-links and modified KC sources. Include structurally present edges even if silent in a prior window. Verify live weights and endpoints, positive edge coverage of each leader, absence of any PAM target, and exact restoration before continuing to 3000 ms. Delayed arrivals use the weights in effect at arrival.

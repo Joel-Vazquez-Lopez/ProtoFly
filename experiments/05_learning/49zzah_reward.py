@@ -5,9 +5,14 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None,terminal_cut=False,boundary_voltage=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
+        self.terminal_cut = terminal_cut
+        self.boundary = None
+        if boundary_voltage:
+            from importlib import import_module
+            self.boundary = import_module("49zzea_native").Monitor(brain,roots)
         self.odour_drive = odour_drive
         self.withdrawal = None
         if odour_drive not in (None,"on","off"):
@@ -62,9 +67,15 @@ class RewardMonitor:
             if self.odour_drive:
                 original_tag = tag
                 series = "dq" if self.withdrawal is None else "dr" if self.odour_drive=="restored" else "ds"
-                if self.odour_drive in ("cold","interrupt"):
-                    series = "dt" if self.odour_drive=="cold" else "dv"
+                if self.odour_drive in ("cold","interrupt","corrected"):
+                    series = "dt" if self.odour_drive=="cold" else ("dv" if self.odour_drive=="interrupt" else "ed")
                 tag = f"49zz{series}_{self.odour_drive}_{tag}"
+            if self.terminal_cut:
+                original_tag = tag
+                tag = "49zzdw_"+tag
+            if self.boundary is not None:
+                baseline_tag = tag
+                tag = "49zzea_"+tag
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -85,7 +96,7 @@ class RewardMonitor:
                     edges.trace = r["traces"][t].copy()
                     edges.log.clear()
                     edges.whole.clear()
-                    if self.odour_drive in ("cold","interrupt"):
+                    if self.odour_drive in ("cold","interrupt","corrected"):
                         cold_count = self.withdrawal.cold_start(self.brain,edges,row.seed)
                     chosen,vector,scores,_,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
                     np.testing.assert_array_equal(edges.whole,r["whole"][2*t:2*t+2])
@@ -102,7 +113,11 @@ class RewardMonitor:
                         contact_seed = int(schedule.loc[("bs" if repeat else "bp",h),"seed"])
                         before = np.bincount(np.asarray(self.brain.mon.i),minlength=len(self.brain.index))
                         seed(contact_seed)
-                    if subsets:
+                    if self.terminal_cut:
+                        from importlib import import_module
+                        with import_module("49zzdw_terminals").disconnect(self.brain,original_tag,h):
+                            contact,mn9 = outcome(pose,goals,vector,row.sugar,False)
+                    elif subsets:
                         contact,mn9 = outcome(pose,goals,vector,row.sugar,False,part=(h//2)%2)
                     elif pair_cut:
                         from importlib import import_module
@@ -142,6 +157,15 @@ class RewardMonitor:
                 np.testing.assert_array_equal(signals[0][:,:2000],signals[1][:,:2000])
                 with np.load(f"results/exp49zzas_{h}.npz") as prior:
                     np.testing.assert_array_equal(np.array(signals)[:,:,3000:],prior["v"])
+            if self.boundary is not None:
+                self.boundary.save(self.brain,baseline_tag,h,dest,end_ms,times,cells)
+                continue
+            if self.terminal_cut:
+                assert len(rows)==1 and times.min()>=0 and times.max()<10000
+                tmp = dest.with_suffix(".partial.npz")
+                np.savez_compressed(tmp,times=times,cells=cells,roots=self.roots,indices=self.ids)
+                tmp.replace(dest)
+                continue
             if self.odour_drive:
                 ticks = np.rint((np.asarray(self.brain.mon.t[:start]/ms)-end_ms)*10).astype(int)
                 keep = ticks>=-5000
@@ -156,12 +180,12 @@ class RewardMonitor:
                         np.testing.assert_array_equal(pose,r["pose"])
                         np.testing.assert_array_equal(contact,r["contact"])
                     extra["settings"] = self.settings
-                    if self.odour_drive in ("cold","interrupt"):
+                    if self.odour_drive in ("cold","interrupt","corrected"):
                         from brian2 import Hz
-                        if self.odour_drive=="interrupt":
+                        if self.odour_drive in ("interrupt","corrected"):
                             from importlib import import_module
                             extra["links"] = import_module("49zzdv_interrupt").interrupt(
-                                self.brain,original_tag,h,times,cells)
+                                self.brain,original_tag,h,times,cells,corrected=self.odour_drive=="corrected")
                         else:
                             self.brain.net.run(2000*ms)
                         for group in self.withdrawal.groups:

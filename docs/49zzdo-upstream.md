@@ -1,5 +1,7 @@
 # 49zzdo · What supplies CRE011 and SMP177 before contact?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use the verified 49zzdn pre-contact counts once per paired history. For each of the four frozen leading sources compute signed input products from unmodified edges in the last 500 ms of approach. Include zero-count edges. Check spike totals against the public pre-contact extract and graph identities. Freeze the top three positive presynaptic roots on bp separately for each target, breaking ties by ascending ID. Report absolute positive and negative drive and each frozen share on bs. Inspect whether there are reciprocal positive links, self-loops or inputs from the other three leading sources.

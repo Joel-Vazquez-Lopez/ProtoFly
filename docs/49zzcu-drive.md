@@ -1,5 +1,7 @@
 # 49zzcu · Direct input to active PAM populations
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use the original 49zzbp and 49zzbs whole-neuron late spike counts and the 49zzbl signed graph. For every root of PAM05, PAM06 and PAM08 (the three active types in 49zzct), sum presynaptic count times signed edge weight excluding modified KC sources. Also report positive and negative components, and direct contributions from bilateral CB0573. Confirm recorded target counts, identities and sign decomposition. This estimates input from totals, not spike timing, membrane voltage or transmitter release.

@@ -1,5 +1,7 @@
 # 49zzde · Can decreases and negative edges bridge the sustained-response gap?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use 49zzdd exclusions and both archived cohorts. Classify each intermediate as increasing or decreasing only if the corresponding paired difference has mean ≥1 spike, positive in ≥7/8 and ≥3/4 per initial reward separately in both cohorts. Require the two CB0573 sources to increase. Propagate through a signed edge only when the upstream response sign times edge sign equals the downstream response sign. Permit any final edge to the recorded PAM set and report the predicted direction separately. Stop at PAM. No depth cutoff.

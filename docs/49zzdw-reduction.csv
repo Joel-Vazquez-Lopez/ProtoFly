@@ -1,0 +1,5 @@
+tag,panel,baseline,cut,n,even,odd,passed
+bp,LB3c,579,0,8,4,4,True
+bp,LB3d,625,0,8,4,4,True
+bs,LB3c,534,0,8,4,4,True
+bs,LB3d,514,0,8,4,4,True

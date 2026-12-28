@@ -1,5 +1,7 @@
 # 49zzdl · Which positive inputs dominate active PAM cells?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use the same eight 49zzdk roots and all 64 matched windows. Sum per-edge signed count products over the full second, excluding modified KC sources. Reconcile positive plus negative input with the 49zzdk archive. Freeze each target's top three positive sources by mean contribution across the original bp histories and both panels, breaking ties by ascending root ID. Evaluate fixed shares separately in each of the four cohort-by-seed sets. A dominant source must remain the largest and supply ≥50% of total positive input to that target in each set. Report zero-drive cases separately.

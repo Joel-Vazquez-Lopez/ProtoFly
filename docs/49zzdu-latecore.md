@@ -1,5 +1,7 @@
 # 49zzdu · Which recurrent inputs remain active after withdrawal?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Apply the 49zzdp component algorithm to the final 500 ms of each 49zzdt recording. Use bp for selection, bs for transfer. Keep the positive fixed graph, excluding modified KC sources and self-edges. Require ≥7/8 active histories and ≥3/4 per initial reward, then iteratively retain nodes receiving ≥50% of total positive input from retained cells. Check previous aggregate counts. Require one nontrivial strongly connected component containing the four leading cells, with ≥50% within-component positive input for each in both cohorts and maintained activity under the same gates. Verify no stimulated olfactory or BPN roots remain. Quantify overlap with 49zzdp.

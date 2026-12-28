@@ -1,5 +1,7 @@
 # 49zzdc · Can an active detector target reach PAM through another relay?
 
+> Scope note. The historical graph excluded fixed MBON outputs. See [49zzec](49zzec-scope.md) for corrected estimates and the effect on this result.
+
 ## Plan before analysis
 
 Use the 41 distinct CB0573 targets that passed both cohorts in 49zzcv. Enumerate simple three-edge positive paths from each CB0573 through one of these responsive targets and one additional relay to any of the 307 recorded PAM roots. Preserve the signed graph and exclude modified KC outputs, stimulated roots, detector cells and PAM roots from internal positions. Require strictly positive edge weights. Include weak edges and report separately paths with every weight ≥5.
