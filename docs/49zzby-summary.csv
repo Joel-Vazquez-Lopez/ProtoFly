@@ -1,0 +1,9 @@
+cohort,model,early0,early1,return0,return1,late0,late1,minimum,gain,loss,passes
+bw,correct,16,20,2,4,4,5,0,0,0,False
+bw,without,18,20,3,4,5,7,1,7,3,False
+w,correct,18,20,3,4,7,6,0,0,0,False
+w,without,17,18,3,3,8,8,2,8,6,False
+am,correct,14,20,3,4,5,7,1,0,0,False
+am,without,17,20,3,4,4,8,0,9,6,False
+ap,correct,12,19,2,4,6,8,1,0,0,False
+ap,without,14,20,2,4,6,7,1,13,6,False

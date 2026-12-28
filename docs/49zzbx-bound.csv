@@ -1,0 +1,17 @@
+initial,history,offset,correct,bound
+0,0,2,True,True
+0,0,3,False,False
+0,2,2,True,True
+0,2,3,False,False
+0,4,2,False,False
+0,4,3,True,True
+0,6,2,False,False
+0,6,3,True,True
+1,1,2,False,True
+1,1,3,False,True
+1,3,2,True,True
+1,3,3,True,True
+1,5,2,True,True
+1,5,3,True,True
+1,7,2,False,False
+1,7,3,True,True
