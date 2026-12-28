@@ -49,14 +49,21 @@ def expanded(two=False):
     return d
 
 
-def simulate(block,edges,trial,outcome,two=False):
+def simulate(block,edges,trial,outcome,two=False,restricted=False):
     tag = "49zzcs" if two else "49zzco"
+    if restricted:
+        assert two
+        tag = "49zzgg"
+        gg = import_module("49zzgg_live")
     d = expanded(two)
     rules = import_module("49zw_omissions")
     edges.use_reference = True
     for h in range(block,8,2):
         dest = Path(f"results/exp{tag}_{h}.npz")
         if dest.exists():
+            if restricted:
+                with np.load(dest) as prior_data:
+                    gg.verify(h,prior_data)
             continue
         w = np.zeros(5068)
         records,paths,obs,diag,traces,final = [],[],[],[],[],[]
@@ -86,7 +93,11 @@ def simulate(block,edges,trial,outcome,two=False):
                             50*len(path),min(z[13] for z in path),*scores,left,right,*stim])
             print(h,row.Index,flush=True)
         tmp = dest.with_suffix(".partial.npz")
-        np.savez_compressed(tmp,records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)
+        data = dict(records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)
+        if restricted:
+            data["mask"] = gg.selected()
+            gg.verify(h,{key:np.asarray(value) for key,value in data.items()})
+        np.savez_compressed(tmp,**data)
         tmp.replace(dest)
 
 
@@ -158,11 +169,16 @@ def audit(d,p,a,two=False):
     return triples,gates,matched
 
 
-def report(two=False):
+def report(two=False,restricted=False):
     tag = "49zzcs" if two else "49zzco"
+    if restricted:
+        assert two
+        tag = "49zzgg"
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
         with np.load(f"results/exp{tag}_{h}.npz") as r:
+            if restricted:
+                import_module("49zzgg_live").verify(h,r)
             for k in data:
                 data[k].append(r[k])
     a = {k:np.concatenate(v) for k,v in data.items()}

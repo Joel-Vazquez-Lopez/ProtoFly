@@ -1,0 +1,16 @@
+mask,group,pairs,all_kcs,active,eligible,changed,reduction,fraction,passed
+all,left,7226,5068,579,582,559,1977004.9088661575,1.0,True
+all,right,8309,5068,579,582,559,2613666.904648731,1.0,True
+all,reader,11421,5068,579,582,559,3901620.5577667523,1.0,True
+either,left,2195,3225,374,376,359,1254079.878558206,0.6343332143153048,False
+either,right,2252,3225,374,376,359,285876.3957836153,0.1093775168041301,False
+either,reader,2638,3225,374,376,359,1445892.9381384468,0.3705877895430357,False
+shared,left,48,36,0,0,0,0.0,0.0,False
+shared,right,42,36,0,0,0,0.0,0.0,False
+shared,reader,24,36,0,0,0,0.0,0.0,False
+model_shared,left,448,595,4,5,5,0.0,0.0,False
+model_shared,right,604,595,4,5,5,10512.789787590853,0.0040222377874137485,False
+model_shared,reader,328,595,4,5,5,10512.789787590853,0.002694467499322452,False
+kc_only,left,0,0,0,0,0,0.0,0.0,False
+kc_only,right,0,0,0,0,0,0.0,0.0,False
+kc_only,reader,0,0,0,0,0,0.0,0.0,False

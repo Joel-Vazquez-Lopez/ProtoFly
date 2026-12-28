@@ -1,0 +1,7 @@
+tag,mask,acquisition,stable,returns,move,omit,stay,joint,initial0,initial1,minimum,agree,trials,ties,passed
+cs,all,24,8,8,16,16,16,16,8,8,2,148,148,0,True
+cs,pair,24,8,8,16,16,16,16,8,8,2,148,148,0,True
+cs,complement,24,8,8,16,16,16,16,8,8,2,148,148,0,True
+co,all,24,8,8,14,16,16,14,8,6,1,148,148,0,True
+co,pair,24,8,8,14,16,16,14,8,6,1,148,148,0,True
+co,complement,24,8,8,14,16,16,14,8,6,1,148,148,0,True

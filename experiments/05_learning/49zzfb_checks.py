@@ -177,3 +177,62 @@ def test_population_transfer():
     s,d = import_module("49zzfx_population").audit(**replay("fx-replay"))
     compare("fx-summary fx-scores",[s,d])
     assert s.groupby("rule").passed.all().to_dict()==dict(CB0573=False,late=True,positive=False,signed=False)
+
+
+def test_pam_wiring():
+    fy = import_module("49zzfy_wiring")
+    s = fy.audit(read("fy-plastic"),read("fy-edges"))
+    compare("fy-coverage",[s])
+    assert s.query("scope=='active'").shared.sum()==90
+    assert (fy.traces()[2]>0).sum()==127
+
+
+def test_update_spread():
+    s = import_module("49zzfz_spread").audit()
+    compare("fz-spread",[s])
+    assert (s.pairs==s.down+s.up).all() and (s.pairs==s.outside_shared).all()
+
+
+def test_active_footprint():
+    r,d = import_module("49zzga_footprint").audit()
+    compare("ga-drive ga-choices",[r,d])
+    assert not r.query("mask=='shared'").active.any()
+    assert d.agreement.tolist()==[156,102,72,156,72]
+
+
+def test_pam_target_coverage():
+    d,s,g = import_module("49zzgb_targets").audit(**replay("gb-replay"))
+    compare("gb-targets gb-coverage gb-order",[d,s,g])
+    assert not g.spikes.any() and min(g.left.iloc[1],g.right.iloc[1])>.8
+
+
+def test_pam_bottlenecks():
+    d,s = import_module("49zzgc_bottleneck").audit()
+    compare("gc-inputs gc-volley",[d,s])
+    assert s.volleys.tolist()==[7,2] and not d.spikes.any()
+
+
+def test_pam_relay_boundary():
+    q,s,g = import_module("49zzgd_boundary").audit(read("gd-edges"),**replay("gd-replay"))
+    compare("gd-scores gd-relays gd-leaders",[q,s,g])
+    assert q.up.sum()==3 and not s.net_up.any() and len(g)==1
+
+
+def test_terminal_mechanism():
+    s = import_module("49zzge_mechanism").audit(read("ge-labels"))
+    compare("ge-summary",[s])
+    assert not (s.coverage&s.gate).any()
+    assert s[s.gate].prefix.tolist()==["CB0573"]
+
+
+def test_restricted_reference():
+    s,d = import_module("49zzgf_restriction").audit()
+    compare("gf-summary gf-trials",[s,d])
+    assert s.passed.all() and (s.agree==148).all()
+
+
+def test_restricted_live():
+    z,t,g = import_module("49zzgg_compare").compare()
+    compare("gg-comparison gg-triples",[z,t])
+    assert all(g.values()) and not z.choice_change.any() and not z.contact_change.any()
+    assert z.kc_changed.max()>0 and z.mbon_changed.max()>0

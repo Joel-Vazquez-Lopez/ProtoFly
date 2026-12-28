@@ -1,0 +1,6 @@
+mask,targets,reader,agreement,late,retained,ties,passed
+all,30,15,156,48,48,0,True
+either,16,8,102,48,34,0,False
+shared,7,3,72,48,23,0,False
+model_shared,25,15,156,48,48,0,True
+kc_only,0,0,72,48,23,0,False

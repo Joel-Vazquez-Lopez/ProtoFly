@@ -134,6 +134,9 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzfq · PAM endpoints](49zzfq-endpoints.md), [49zzfr · Temporal transfer](49zzfr-transfer.md) | Eight of 307 PAM cells fired. No reliable count contrast emerged. Removing counts also defeated the CB0573 timing control. |
 | [49zzfs · Silence](49zzfs-silence.md), [49zzft · Omission](49zzft-baseline.md), [49zzfu · Missing input](49zzfu-missing.md) | Of 299 silent PAM cells, 26 lacked positive edges and 104 more received no positive arrivals across 112 recordings. The same eight active cells fired during omission. |
 | [49zzfv · Upstream replay](49zzfv-upstream.md), [49zzfw · Thresholds](49zzfw-separation.md), [49zzfx · Population transfer](49zzfx-population.md) | None of 377 silent sources crossed in signed replay. Signed peak centroids detected 12/48 LB3c contacts and the late bilateral control detected 47/48. |
+| [49zzfy · PAM wiring](49zzfy-wiring.md), [49zzfz · Update spread](49zzfz-spread.md), [49zzga · Footprint](49zzga-footprint.md) | All 156 traces reproduced from external feedback. None of the 90 pairs contacted at both ends by the same active PAM changed strength. |
+| [49zzgb · Targets](49zzgb-targets.md), [49zzgc · Bottlenecks](49zzgc-bottleneck.md), [49zzgd · Input boundary](49zzgd-boundary.md) | Right PAM12 and left PAM11 reach 12 MBONs carrying most of the programmed reduction. Neither PAM cell fired. Three consistent inputs converge on silent left CB0631. |
+| [49zzge · Mechanism](49zzge-mechanism.md), [49zzgf · Restrictions](49zzgf-restriction.md), [49zzgg · Live test](49zzgg-live.md) | Restricting plasticity to 10,788 edges preserved all 156 choices and 16/16 late triples in matched histories. The programmed detector and reader remain in use. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -149,7 +152,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (223 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (232 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 
