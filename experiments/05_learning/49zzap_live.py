@@ -20,10 +20,12 @@ def load():
     return df
 
 
-def audit(df,paths,a,loader=load):
+def audit(df,paths,a,loader=load,reconstruct=None):
     manifest = loader()
     cells = pd.read_csv("docs/49zzg-cells.csv",float_precision="round_trip")
     scores = a["diag"][:,:,1:] @ cells.beta.where(cells.side=="right",0).to_numpy()
+    if reconstruct:
+        scores = reconstruct(df,a,scores)
     np.testing.assert_allclose(scores,df[["first_score","second_score"]],atol=1e-7,rtol=0)
     np.testing.assert_array_equal(df.chosen,df["first"] ^ scores.argmax(axis=1))
     def identical(i,j):
@@ -56,19 +58,22 @@ def audit(df,paths,a,loader=load):
                     x = a["obs"][i]-a["center"][a["diag"][i,:,0].astype(int)]
                     j = row.chosen ^ row.first
                     v = x[j]-x[1-j]
-                    detected = min(row.left,row.right)>0 if policy else row.mn9>=30
+                    detected = min(row.left,row.right)>0 if policy or reconstruct else row.mn9>=30
                     w = .6*w+(1 if detected else -1)*(v/max(1.,np.linalg.norm(v)))
                 np.testing.assert_array_equal(w,a["final"][i])
         for _,pair in g.groupby(["episode","arm"]):
             i,j = pair.index
             shared = np.array_equal(a["traces"][i],a["traces"][j])
             assert pair.shared.eq(shared).all()
-            if shared:
+            if shared and reconstruct:
+                for key in ["obs","diag","traces"]:
+                    np.testing.assert_array_equal(a[key][i],a[key][j])
+            elif shared:
                 identical(i,j)
                 assert pair[["mn9","left","right"]].nunique().eq(1).all()
 
 
-def report(tag="49zzap",loader=load,contact_check=None):
+def report(tag="49zzap",loader=load,contact_check=None,reconstruct=None):
     manifest = loader()
     frames,paths = [],[]
     bank = {k:[] for k in ["traces","final","obs","diag"]}
@@ -96,12 +101,14 @@ def report(tag="49zzap",loader=load,contact_check=None):
         a["center"] = r["center"]
     df = pd.concat(frames,ignore_index=True)
     paths = pd.concat(paths,ignore_index=True)
-    audit(df,paths,a,loader)
+    audit(df,paths,a,loader,reconstruct)
     if contact_check:
         contact_check(df)
     df["correct"] = df.contact==df.sugar
     df["delivered"] = df.correct & (df.episode!=5)
     df["detected"] = np.where(df.policy==0,df.mn9>=30,(df.left>0)&(df.right>0))
+    if reconstruct:
+        df["detected"] = (df.left>0)&(df.right>0)
     df["taste_ok"] = (df.contact>=0)&(df.delivered==df.detected)
     df["target_side"] = df.layout ^ df.sugar
     df["target_order"] = df["first"] ^ df.sugar
@@ -116,7 +123,14 @@ def report(tag="49zzap",loader=load,contact_check=None):
     x,y = summary.itertuples()
     advance = (y.passed and y.errors<x.errors and y.fp<=x.fp and y.acq>=x.acq and
                y.returns>=x.returns and y.late>=x.late and y.returns+y.late>x.returns+x.late)
-    print(summary.to_string(index=False),"replace",advance,"physical",len(df)-df.shared.sum()//2)
+    if reconstruct:
+        advance = (y.passed and y.acq>=x.acq and y.returns>=x.returns and
+                   y.errors<=x.errors and y.late>=x.late+2)
+        print(summary.to_string(index=False),"positive control",advance,"physical",len(df))
+        print("ties",df.first_score.eq(df.second_score).groupby(df.policy).sum())
+        print("plus one",df[df.offset==1].groupby(["policy","history"]).correct.all().groupby(level=0).sum())
+    else:
+        print(summary.to_string(index=False),"replace",advance,"physical",len(df)-df.shared.sum()//2)
     summary.to_csv(f"docs/{tag}-summary.csv",index=False)
     df.to_csv(f"docs/{tag}-results.csv",index=False)
     paths.to_csv(f"docs/{tag}-paths.csv",index=False)

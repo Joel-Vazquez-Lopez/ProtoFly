@@ -10,16 +10,17 @@ paired = import_module("49zzap_live")
 PATH = Path("docs/49zzbw-schedule.csv")
 
 
-def load(freeze=False):
-    expected = paired.schedule.schedule(501000)
-    d = expected if freeze else pd.read_csv(PATH)
+def load(freeze=False,tag="49zzbw",base=501000):
+    path = Path(f"docs/{tag}-schedule.csv")
+    expected = paired.schedule.schedule(base)
+    d = expected if freeze else pd.read_csv(path)
     pd.testing.assert_frame_equal(d,expected)
     assert len(d)==d.seed.nunique()==84
     for p in Path("docs").glob("49*-*.csv"):
-        if not p.name.startswith("49zzbw-") and "seed" in pd.read_csv(p,nrows=0).columns:
+        if not p.name.startswith(tag+"-") and "seed" in pd.read_csv(p,nrows=0).columns:
             assert not d.seed.isin(pd.read_csv(p,usecols=["seed"]).seed).any(),p
     if freeze:
-        d.to_csv(PATH,index=False,mode="x")
+        d.to_csv(path,index=False,mode="x")
     return d
 
 

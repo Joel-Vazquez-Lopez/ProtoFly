@@ -1,0 +1,13 @@
+cohort,policy,model,early0,early1,return0,return1,late0,late1,minimum,plus1,ties,passed
+w,0,correct,18,20,3,4,7,6,0,6,0,False
+w,0,efficacy,20,18,4,3,8,8,2,5,8,True
+am,0,correct,14,20,3,4,5,7,1,4,0,False
+am,0,efficacy,20,20,4,4,7,8,1,3,8,True
+ap,0,correct,14,19,2,4,6,8,1,4,0,False
+ap,0,efficacy,18,20,3,4,8,8,2,5,8,True
+ap,1,correct,12,19,2,4,6,8,1,4,0,False
+ap,1,efficacy,20,20,4,4,8,8,2,4,8,True
+bw,0,correct,9,11,1,1,0,0,0,0,0,False
+bw,0,efficacy,11,9,2,1,0,0,0,0,8,False
+bw,1,correct,16,20,2,4,4,5,0,4,0,False
+bw,1,efficacy,20,20,4,4,8,7,1,5,8,True

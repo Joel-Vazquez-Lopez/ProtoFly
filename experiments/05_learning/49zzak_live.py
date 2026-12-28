@@ -19,8 +19,12 @@ def schedule():
     return pd.DataFrame(rows,columns="history initial switch episode seed layout first".split())
 
 
-def simulate(block,edges,trial,outcome,paired=False,subtype_live=False):
-    if subtype_live:
+def simulate(block,edges,trial,outcome,paired=False,subtype_live=False,reference_control=False):
+    if reference_control:
+        assert paired and subtype_live
+        manifest = import_module("49zzce_control").load()
+        tag = "49zzce"
+    elif subtype_live:
         assert paired
         manifest = import_module("49zzbw_live").load()
         tag = "49zzbw"
@@ -51,11 +55,18 @@ def simulate(block,edges,trial,outcome,paired=False,subtype_live=False):
             shared = np.array_equal(*memory)
             target = row.initial ^ int(row.episode>=row.switch and not stay)
             for j in (0,1):
-                if not j or not shared:
+                if reference_control:
+                    edges.use_reference = bool(j)
+                if reference_control or not j or not shared:
                     edges.trace = memory[j].copy()
                     edges.log.clear()
                     edges.whole.clear()
                     chosen,vector,scores,x,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
+                    if reference_control and shared:
+                        if not j:
+                            first_counts = np.stack(edges.whole)
+                        else:
+                            np.testing.assert_array_equal(edges.whole,first_counts)
                     contact,mn9,cbl,cbr,*stim = outcome(pose,goals,vector,target,row.episode==5)
                     sample = np.array(edges.log)
                 if paired and row.episode==row.switch:
@@ -63,7 +74,7 @@ def simulate(block,edges,trial,outcome,paired=False,subtype_live=False):
                         np.testing.assert_array_equal(edges.whole,prior[j])
                     else:
                         prior[j] = np.stack(edges.whole)
-                feedback = mn9 if not j else (-1 if contact<0 else 30*int(min(cbl,cbr)>0))
+                feedback = mn9 if not j and not reference_control else (-1 if contact<0 else 30*int(min(cbl,cbr)>0))
                 traces.append(memory[j].copy())
                 memory[j] = rules.update(memory[j],vector,feedback)
                 final.append(memory[j].copy())

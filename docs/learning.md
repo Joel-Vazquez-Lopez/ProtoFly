@@ -51,7 +51,15 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzbt · Indirect drive](49zzbt-indirect.md) | Both CB0473 cells led the positive indirect gains to both CB0573 targets. |
 | [49zzbu · Paired disconnection](49zzbu-pair.md) | Removing four edges during contact lost seven of eight LB3c detections with unchanged sensory counts. |
 | [49zzbv · Receptor subsets](49zzbv-subsets.md) | CB0573 passed both disjoint half-panels. MN9 detected no LB3c trials. |
-| [49zzbw · Live policies](49zzbw-live.md) | Fresh paired comparison with subtype stimulation and separate memories in progress. |
+| [49zzbw · Live policies](49zzbw-live.md) | CB0573 achieved 115/116 correct taste labels and 22/24 acquisition but only 9/16 late pairs. MN9 achieved 0/16 late pairs. |
+| [49zzbx · Error bound](49zzbx-errors.md) | Even correcting all later choices after the sole false alarm would give at most 11/16 late pairs. |
+| [49zzby · MBON09 transfer](49zzby-transfer.md) | Dropping MBON09 gained 37 right choices and lost 21 left choices. No cohort passed. |
+| [49zzbz · Symmetric sampling](49zzbz-sniff.md) | Fixed-memory late pairs reached 13/16, but early right DM1 stayed at 7/10. |
+| [49zzca · Identity](49zzca-identity.md) | KC counts distinguished odours in 72/72 decisions under both conditions. |
+| [49zzcb · Memory](49zzcb-memory.md) | All unaffected errors retained target-oriented memory and positive fractional drive margins. |
+| [49zzcc · Right-side transmission](49zzcc-right.md) | Errors emerged at absolute drive or firing despite preserved relative efficacy. |
+| [49zzcd · Retrospective control](49zzcd-efficacy.md) | The engineered efficacy reader passed five archived comparisons. It failed the poor-feedback control. |
+| [49zzce · Live control](49zzce-control.md) | Matched spike and efficacy readers on fresh closed-loop trials with the same taste feedback. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -67,7 +75,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (138 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (146 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

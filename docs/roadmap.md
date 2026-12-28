@@ -7,7 +7,7 @@ Last updated 28 December 2026.
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzbw). |
+| 3 | Biologically plausible learning | **Open.** Engineered closed-loop approach passed in a two-seed pilot. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzce). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -66,4 +66,6 @@ Last updated 28 December 2026.
 
 [LB4b](49zzbl-lb4b.md) is a directly stimulated sensory cell in a left-only reference panel. [Distributing stimulation across sides](49zzbn-balanced.md) preserved bilateral CB0573 detection but weakened MN9. CB0573 distinguished two annotated taste subtypes on [the original](49zzbp-specificity.md) and [separate histories](49zzbs-replication.md). [Temporarily disconnecting both CB0473 cells from both CB0573 cells](49zzbu-pair.md) removed seven of eight positive detections. No reliable native PAM signal or improved navigation follows from this sensory result alone.
 
-The [two receptor subsets](49zzbv-subsets.md) both retained detection. [49zzbw](49zzbw-live.md) compares CB0573 and MN9 feedback during physical approach and reward switches on a fresh schedule.
+The [two receptor subsets](49zzbv-subsets.md) both retained detection. [49zzbw](49zzbw-live.md) found 22/24 acquisition and 9/16 late pairs for CB0573 versus 13/24 and 0/16 for MN9. Neither passed all gates.
+
+[Error tracing](49zzbx-errors.md) ruled out the single false alarm as a complete explanation. [Dropping MBON09](49zzby-transfer.md) and [symmetric sampling](49zzbz-sniff.md) missed their transfer criteria. [Stored KC memory](49zzcb-memory.md) favored the target on all unaffected errors. A [reference-based reader](49zzcd-efficacy.md) recovered many choices on frozen observations. [49zzce](49zzce-control.md) tests that engineered control in the moving system. It requires access to pre-learning weights.

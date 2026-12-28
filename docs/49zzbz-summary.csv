@@ -1,0 +1,3 @@
+model,early0,early1,return0,return1,late0,late1,right0,minimum,passed
+correct,16,20,2,4,4,5,7,0,False
+probe,17,20,3,4,7,6,7,1,False
