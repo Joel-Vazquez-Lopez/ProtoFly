@@ -1,0 +1,7 @@
+# 49zzgn · Reader coefficients versus spike changes
+
+## Plan before analysis
+
+Use 49zzgj, 49zzgk and 49zzgm. Reconstruct the frozen 32-term reader and verify every score and choice. Keep the two right MBON07 cells fixed by the prior plans. At unchanged recorded counts compare the original coefficients, assigning both their arithmetic mean, and swapping their coefficients. Keep all other terms unchanged. Recompute choices, late triples, acquisition and episode-two choices. Report agreement with original choices by run. A diagnostic is interpretable for this comparison only if it preserves ≥95% of baseline choices and ≥15/16 baseline triples. If equalizing reduces the observed six-triple difference by at least half while meeting this gate, call it sensitive to weighting. If a gap of ≥4 persists call it persistent at fixed spikes. Otherwise report an intermediate or inconclusive result.
+
+At each freeze's first divergent decision per history, verify preceding choices and stimulus labels and quantify the candidate's spike difference change oriented toward the original choice before and after applying its calibrated coefficient. Use archive order for same-episode ties after checking scores. Report whether substituting the original candidate term alone restores that decision, including each of the two omission errors. No extrapolation to rerun dynamics. This diagnostic is retrospective. A large persistent difference with weak matched evidence needs independent comparison before claims of specificity.
