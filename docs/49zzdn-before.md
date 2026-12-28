@@ -1,0 +1,7 @@
+# 49zzdn · Do the four dominant PAM inputs already fire during approach?
+
+## Plan before recording
+
+Repeat the 32 original 49zzdh approaches and contacts. Record all spike events from the final 500 ms before contact, including any odour-sampling portion if walking lasts less than 500 ms. Require every walk to cover the full window for an approach-only interpretation. Check identical event streams across panel pairs before contact, including timestamps and roots, matching 49zzdh contact events, original approach controls and unchanged original PAM voltage. Compare each CRE011 and SMP177 source, each of the eight 49zzdk PAM targets and both CB0573 detectors in −500 to 0 ms versus 0 to 500 ms, using each pre-contact recording only once per history.
+
+Require ≥1 pre-contact spike in ≥7/8 histories with ≥3/4 per initial reward separately in both cohorts for ongoing firing. Call a source strongly active before contact if it also averages at least half the LB3c first-half rate in each cohort. For contact recruitment require a mean gain of ≥1 spike per 500 ms with ≥7/8 positive and ≥3/4 per initial reward separately for each panel and cohort. No pooling. Compare with CB0573 and report total counts per target. If all leading sources are strongly active, investigate what maintains that activity before attributing it to reward. If contact recruits a source, test whether the same change occurs without taste.
