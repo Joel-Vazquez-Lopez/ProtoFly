@@ -1,0 +1,7 @@
+# 49zzbz · Can symmetric odour sampling preserve the reward decision?
+
+## Plan before recording
+
+All 37 gains after omitting MBON09 favoured a right target and all 21 losses involved a left target. Keep the 49zzbw reader, neural seeds, presentation order and recorded pre-decision memory fixed. On all 40 CB0573 episodes 2–6 and 32 late decisions, replay just the two initial 1 s samples with equal rates on both sides. Average the two nominal side rates (100/20 to 60 Hz for odour-specific inputs, 50/10 to 30 Hz for shared inputs), retaining the original distance scale of 0.5. Report side counts and nominal total changes due to population imbalance. This is an engineered way to isolate position during sampling. The standard approach and contact code remain directional. No walking or memory updates in this diagnostic.
+
+Verify stored original scores, unchanged memory and reconstructed probe scores within 1e-7. Require ≥17/20 early decisions per odour with no loss versus the original per odour, ≥3/4 returns per initial odour, ≥6/8 late joint pairs per initial odour with ≥1 per history, no loss in returns or late pairs per initial odour, and a strict gain on right DM1 early decisions. Count ties as failures. Report per-side and per-slot results, including the two records potentially affected by incorrect feedback. Require all gates before considering a live test. Otherwise retain directional sampling and distinguish loss of identity, score shifts and sample order. These histories were used to motivate the test.
