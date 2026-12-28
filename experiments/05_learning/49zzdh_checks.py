@@ -51,3 +51,34 @@ def test_odour_withdrawal():
     pd.testing.assert_frame_equal(s,table("dq-summary"))
     assert s[s.group.isin(map(str,dq.dn.targets()[:4]))].persistent.all()
     assert d[(d.group=="olfactory")&(d.arm=="off")][dq.BINS[1:]].to_numpy().sum()==0
+
+
+def test_sensory_and_walking_controls():
+    dr = import_module("49zzdr_refractory")
+    d = dr.audit(table("ds-bins"),table("ds-controls"))
+    pd.testing.assert_frame_equal(d,table("ds-summary"))
+    assert d[d.group.isin(map(str,dr.dq.dn.targets()[:4]))].persistent.all()
+    assert d.dependent.eq(d.group.eq("bpn")&d.arm.str.startswith("no-walk")).all()
+
+
+def test_cold_and_late_component():
+    dt = import_module("49zzdt_cold")
+    d = dt.audit(table("dt-bins"),table("dt-controls"))
+    pd.testing.assert_frame_equal(d,table("dt-summary"))
+    assert d[d.group.isin(map(str,dt.dr.dq.dn.targets()[:4]))].persistent.all()
+    assert not d.dependent.any()
+    with np.load("docs/49zzdu-replay.npz") as f:
+        summary,members,ranks = import_module("49zzdu_latecore").evaluate(**dict(f))
+    for k,g in [("summary",summary),("members",members),("ranks",ranks)]:
+        pd.testing.assert_frame_equal(g,table("du-"+k))
+    assert summary[summary.cutoff==.5]["size"].eq(1620).all()
+    assert summary[summary.cutoff==.9]["size"].eq(0).all()
+
+
+def test_recurrent_interruption():
+    dv = import_module("49zzdv_interrupt")
+    s = dv.audit(table("dv-bins"),table("dv-edges"))
+    pd.testing.assert_frame_equal(s,table("dv-summary"))
+    primary = s[s.group.isin([*map(str,dv.dr.dq.dn.targets()[:4]),"pam","rest"])]
+    assert len(primary)==12 and primary.passed.all() and primary.recovered.all()
+    assert s[s.group=="all_pam"].cut.sum()==0

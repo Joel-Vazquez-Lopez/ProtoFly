@@ -9,6 +9,10 @@ class RewardMonitor:
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
         self.odour_drive = odour_drive
+        self.withdrawal = None
+        if odour_drive not in (None,"on","off"):
+            from importlib import import_module
+            self.withdrawal = import_module("49zzdr_refractory").Control(brain,roots,odour_drive)
         self.pam_events = pam_events
         self.before_events = before_events
         self.contact_noise = contact_noise
@@ -57,7 +61,10 @@ class RewardMonitor:
                 tag = ("49zzdj_" if self.contact_noise else "49zzdn_" if self.before_events else "49zzdh_")+tag
             if self.odour_drive:
                 original_tag = tag
-                tag = f"49zzdq_{self.odour_drive}_{tag}"
+                series = "dq" if self.withdrawal is None else "dr" if self.odour_drive=="restored" else "ds"
+                if self.odour_drive in ("cold","interrupt"):
+                    series = "dt" if self.odour_drive=="cold" else "dv"
+                tag = f"49zz{series}_{self.odour_drive}_{tag}"
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -78,6 +85,8 @@ class RewardMonitor:
                     edges.trace = r["traces"][t].copy()
                     edges.log.clear()
                     edges.whole.clear()
+                    if self.odour_drive in ("cold","interrupt"):
+                        cold_count = self.withdrawal.cold_start(self.brain,edges,row.seed)
                     chosen,vector,scores,_,path,pose,goals,_ = trial(row.seed,row.layout,row.first)
                     np.testing.assert_array_equal(edges.whole,r["whole"][2*t:2*t+2])
                     np.testing.assert_allclose(scores,[row.first_score,row.second_score],rtol=0,atol=1e-7)
@@ -141,7 +150,28 @@ class RewardMonitor:
                     np.testing.assert_array_equal(np.asarray(self.brain.mon.i[:start])[keep],r["cells"])
                 assert len(rows)==1 and times.min()>=0 and times.max()<10000
                 tmp = dest.with_suffix(".partial.npz")
-                np.savez_compressed(tmp,times=times,cells=cells,pose=pose,contact=contact,rates=self.rates)
+                extra = {}
+                if self.withdrawal is not None:
+                    with np.load(f"results/exp49zzdq_off_{original_tag}_{h}.npz") as r:
+                        np.testing.assert_array_equal(pose,r["pose"])
+                        np.testing.assert_array_equal(contact,r["contact"])
+                    extra["settings"] = self.settings
+                    if self.odour_drive in ("cold","interrupt"):
+                        from brian2 import Hz
+                        if self.odour_drive=="interrupt":
+                            from importlib import import_module
+                            extra["links"] = import_module("49zzdv_interrupt").interrupt(
+                                self.brain,original_tag,h,times,cells)
+                        else:
+                            self.brain.net.run(2000*ms)
+                        for group in self.withdrawal.groups:
+                            np.testing.assert_allclose(group.rates[:]/Hz,0)
+                        np.testing.assert_allclose(self.brain.neurons.rfc[:]/ms,2.2)
+                        times = np.rint((np.asarray(self.brain.mon.t[start:]/ms)-end_ms)*10).astype(int)
+                        cells = np.asarray(self.brain.mon.i[start:])
+                        assert times.min()>=0 and times.max()<30000
+                        extra["cold_count"] = cold_count
+                np.savez_compressed(tmp,times=times,cells=cells,pose=pose,contact=contact,rates=self.rates,**extra)
                 tmp.replace(dest)
                 continue
             if self.contact_noise:

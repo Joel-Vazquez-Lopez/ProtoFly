@@ -9,3 +9,17 @@ Repeat the 49zzdq bin and persistence checks against the same pre-contact baseli
 ## Correction before recording
 
 Source inspection of 49o_lateral.prepare revealed that 49zzdq also retained a 50 Hz artificial walking drive to BOLT protocerebral neurons (BPNs). These non-sensory cells have zero refractory periods by design. The original requirement that every cell have the default afterward was incompatible with isolating receptor settings. Require the exact union of sensory and BPN zeros initially, then only the BPN set at zero and every other cell at 2.2 ms. Preserve BPN input and settings here. No trial ran before this correction. The separate [49zzds control](49zzds-walking.md) removes walking drive.
+
+## Results
+
+Restoring all 1,509 sensory refractory periods at contact left only the 32 artificially driven walking cells at zero. In 9/16 histories, every recorded spike time and neuron index matched the corresponding 49zzdq withdrawal. Both cohorts passed persistence for all four sources in 8/8 histories each. None fell below half of its original withdrawal count.
+
+| Source | bp restored / original | bs restored / original |
+|---|---:|---:|
+| Right SMP177 | 514 / 516 | 517 / 507 |
+| Left SMP177 | 394 / 394 | 381 / 372 |
+| Right CRE011 | 596 / 593 | 589 / 595 |
+| Left CRE011 | 340 / 342 | 334 / 325 |
+| Total ratio | 99.95% | 101.22% |
+
+The olfactory targets were silent in the final 500 ms. The result addresses settings after withdrawal and does not rule out effects of the earlier sensory drive. Use the 49zzdq commands with `--odour-drive restored`. Score after completing [49zzds](49zzds-walking.md). [Combined controls](49zzds-controls.csv) · [Bins](49zzds-bins.csv) · [Summary](49zzds-summary.csv)

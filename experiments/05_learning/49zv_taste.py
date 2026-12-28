@@ -362,9 +362,11 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             if odour_drive:
                 taste.rates = 0*Hz
                 groups_odour = [brain.pgs[o] for o in OD]+[pg]
-                if odour_drive=="off":
+                if odour_drive!="on":
                     for group in groups_odour:
                         group.rates = 0*Hz
+                if reward.withdrawal is not None:
+                    reward.settings = reward.withdrawal.apply(brain)
                 reward.rates = np.array([np.sum(group.rates[:]/Hz) for group in groups_odour]+[np.sum(taste.rates[:]/Hz)])
                 assert reward.rates[-1]==0 and ((reward.rates[:3]>0)==(odour_drive=="on")).all()
             brain.net.run(100*ms)
@@ -535,7 +537,7 @@ if __name__ == "__main__":
     parser.add_argument("--pam-events",action="store_true")
     parser.add_argument("--contact-noise",action="store_true")
     parser.add_argument("--before-events",action="store_true")
-    parser.add_argument("--odour-drive",choices=["on","off"])
+    parser.add_argument("--odour-drive",choices=["on","off","restored","no-walk","no-walk-restored","cold","interrupt"])
     args = parser.parse_args()
     main(args.block, args.synaptic, args.kc, args.spikes, args.control, args.strong, args.fresh, args.right_only,
          args.stay, args.full_stay, args.randomized, args.resample, args.cross, args.balanced, args.reset_probe, args.voltage, args.omission_probe, args.retention, args.reward_probe, args.taste_check, args.live_taste, args.taste_stay, args.replicate, args.taste_replay, args.swap_layout, args.paired_taste, args.taste_voltage, args.return_swap, args.taste_baseline, args.balance, args.release_probe, args.recurrent_probe, args.pam_probe, args.apl_probe, args.relay_probe, args.bilateral_probe, args.subtype, args.subtype_replication, args.pair_cut, args.subsets, args.subtype_live, args.symmetric_sniff, args.reference_control, args.proxy_control, args.repeat_proxy, args.second_reversal, args.memory_control, args.hidden_omission, args.fresh_events, args.correct_sign, args.two_spike_events, args.relay_voltage, args.relay_timing, args.pam_events, args.contact_noise, args.before_events, args.odour_drive)

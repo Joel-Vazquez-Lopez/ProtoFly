@@ -98,6 +98,12 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzdo · Upstream](49zzdo-upstream.md) | The four cells supplied less than half of each other's input. |
 | [49zzdp · Recurrent component](49zzdp-core.md) | A larger component supplied over 99% of positive drive to those cells. It included 303 stimulated receptors. |
 | [49zzdq · Withdrawal](49zzdq-withdrawal.md) | All four leading sources retained activity despite complete olfactory target silence after 100 ms. |
+| [49zzdr · Refractory periods](49zzdr-refractory.md) | All four leading sources maintained firing after sensory refractory restoration. |
+| [49zzds · Walking drive](49zzds-walking.md) | Removing the continuous 50 Hz BPN drive left the four sources active. |
+| [49zzdt · Cold starts](49zzdt-cold.md) | All 16 cold starts were silent. All matched stimulated runs retained activity for three seconds after full withdrawal. |
+| [49zzdu · Late recurrence](49zzdu-latecore.md) | A 1,620-cell component supplied 96–100% of positive input to the four leading sources. |
+| [49zzdv · Temporary interruption](49zzdv-interrupt.md) | Interrupting recurrent inputs to four cells silenced ongoing PAM firing in the scored window. It recovered after restoration. |
+| [49zzdw · Terminal control](49zzdw-terminals.md) | Planned direct terminal intervention during matched taste contacts. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -113,7 +119,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (168 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (171 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

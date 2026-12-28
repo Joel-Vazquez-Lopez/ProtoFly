@@ -28,6 +28,7 @@ def prepare(brain, common):
     links.w = brain.DEFAULT_PARAMS["w_syn"] * 250
     brain.neurons.rfc[targets] = 0 * ms
     brain.net.add(bpn, links)
+    brain.walk_pg,brain.walk_links = bpn,links
     if common:
         return (motor, *common(brain))
     return motor, None, None
