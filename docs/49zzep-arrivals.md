@@ -1,0 +1,7 @@
+# 49zzep · Are there brief panel signals in direct PAM afferents?
+
+## Plan before analysis
+
+Use the 64 intact 49zzdh and 49zzdj contact archives, all 1,747 fixed presynaptic sources of the 307 PAM cells in 49zzeb, and the two CB0573 detectors as positive controls. Keep the 1.8 ms delay and analyze only post-contact emissions that can arrive during the contact. Compare counts in ten 100 ms arrival bins starting at zero, plus first arrival time censored at 200 ms. Reconcile source counts against 49zzeb late emissions and CB0573 against the 49zzdj detector result. Verify source and target identities. Analyze all direct fixed contacts including inhibitory links, without fitting a classifier.
+
+Freeze the source, bin or latency, and direction on original bp. Require a mean difference of ≥1 spike or ≥10 ms, ≥7/8 strict wins with ≥3/4 per initial reward, then repeat unchanged on original bs and both reseeded sets. Require mean magnitude strictly above the within-panel mean absolute change across seeds for each cohort and each seed. Report attrition at each stage, same-bin transfer and source counts, and counts of affected targets by hemisphere. Favor earlier arrival or increased excitation and later arrival or decreased inhibition on LB3c. A replicated source merits timed input decomposition at its strongest edge before testing live intervention. If none pass, assess where contrast disappears across the input populations rather than assigning new weights. This is a retrospective screen with repeated histories and multiple comparisons.
