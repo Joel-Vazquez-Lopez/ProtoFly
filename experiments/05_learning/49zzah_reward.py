@@ -5,12 +5,15 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
+        self.relay_voltage = relay_voltage
+        relays = relays or relay_voltage
         self.relays = relays
         if relays:
-            selected = pd.read_csv("docs/49zzar-summary.csv").root.to_numpy()
+            selected = (np.array([720575940638663221,720575940616882757]) if relay_voltage
+                        else pd.read_csv("docs/49zzar-summary.csv").root.to_numpy())
             self.ids = np.searchsorted(roots,selected)
             np.testing.assert_array_equal(roots[self.ids],selected)
         else:
@@ -38,6 +41,9 @@ class RewardMonitor:
                 tag = f"49zzbu_{subtype}"
             if subsets:
                 tag = f"49zzbv_{subtype}"
+            original_tag = tag if self.relay_voltage else "49zzah"
+            if self.relay_voltage:
+                tag = "49zzcy_"+tag
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue
@@ -93,10 +99,13 @@ class RewardMonitor:
                         assert self.relays
                         np.testing.assert_allclose(self.monitor.t[-12000:]/ms,end_ms-200+np.arange(12000)*.1,rtol=0,atol=1e-6)
                         value = np.array(self.monitor.v[:,-12000:]/mV)
+                    if self.relay_voltage:
+                        np.testing.assert_allclose(self.monitor.t[-10000:]/ms,end_ms+np.arange(10000)*.1,rtol=0,atol=1e-6)
+                        value = np.array(self.monitor.v[:,-10000:]/mV)
                     signals.append(value)
                     print(h,row.arm,mn9,"verified",flush=True)
             if self.relays:
-                with np.load(f"results/exp49zzah_{h}.npz") as original:
+                with np.load(f"results/exp{original_tag}_{h}.npz") as original:
                     np.testing.assert_array_equal(early,original["early"])
                     np.testing.assert_array_equal(whole,original["whole"])
             if baseline:

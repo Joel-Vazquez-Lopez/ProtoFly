@@ -73,7 +73,13 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzcp · Error timing](49zzcp-errors.md) | Two false sugar detections preceded both delayed DM1 choices. |
 | [49zzcq · Feedback correction](49zzcq-correction.md) | Correcting the feedback sign rescued both matched walks. |
 | [49zzcr · Contact counts](49zzcr-counts.md) | Two spikes per side eliminated both false alarms in retrospective replay. |
-| [49zzcs · Prospective validation](49zzcs-validation.md) | Frozen two-spike gate on fresh histories. |
+| [49zzcs · Prospective validation](49zzcs-validation.md) | 156/156 taste and 16/16 late triples. Both gates classified these contacts perfectly. |
+| [49zzct · PAM groups](49zzct-pam.md) | No reproducible population response across 45 groups. |
+| [49zzcu · Direct drive](49zzcu-drive.md) | All six active type and side groups reversed mean input direction across cohorts. |
+| [49zzcv · Detector targets](49zzcv-targets.md) | 41 of 290 targets responded reliably. Only silent CB0631 had a positive two-edge route to PAM. |
+| [49zzcw · CB0631](49zzcw-cb0631.md) | Both detectors reached the relay. Total signed input gained in only 6/8 pairs per cohort. |
+| [49zzcx · Competition](49zzcx-competition.md) | Neither LHCENT1 source dominated alone. AN_GNG_30 lost positive drive on LB3c. |
+| [49zzcy · Voltage](49zzcy-voltage.md) | CB0631 remained ≥9.17 mV below threshold on late LB3c contacts. PAM11 stayed silent. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -89,7 +95,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (156 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (160 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

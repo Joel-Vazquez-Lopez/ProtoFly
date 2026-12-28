@@ -120,3 +120,45 @@ def test_contact_count_audit():
     assert d.fp1.sum()==2 and d.fp2.sum()==d.fn2.sum()==0
     co = import_module("49zzco_fresh")
     assert set(co.load().seed).isdisjoint(co.load(two=True).seed)
+
+
+def test_prospective_two_spike():
+    co = import_module("49zzco_fresh")
+    d = pd.read_csv("docs/49zzcs-results.csv",float_precision="round_trip")
+    p = pd.read_csv("docs/49zzcs-paths.csv",float_precision="round_trip")
+    with np.load("docs/49zzcs-replay.npz") as f:
+        triples,gates,matched = co.audit(d,p,dict(f),two=True)
+    pd.testing.assert_frame_equal(triples,pd.read_csv("docs/49zzcs-triples.csv"))
+    assert all(gates.values()) and matched==8 and triples.joint.sum()==16
+    assert ((d.left>0)&(d.right>0)).eq(d.stimulus==1).all()
+
+
+def test_pam_groups_and_inputs():
+    s = import_module("49zzct_pam").evaluate()
+    pd.testing.assert_frame_equal(s,pd.read_csv("docs/49zzct-groups.csv"))
+    assert not s.passed.any()
+    g = import_module("49zzcu_drive").audit(pd.read_csv("docs/49zzcu-inputs.csv"))
+    pd.testing.assert_frame_equal(g,pd.read_csv("docs/49zzcu-summary.csv"))
+    assert not g.passed.any()
+
+
+def test_detector_targets_and_competition():
+    d = pd.read_csv("docs/49zzcv-targets.csv")
+    g = import_module("49zzcv_targets").score(d)
+    pd.testing.assert_frame_equal(d,g)
+    assert g[g.pass_both].target.nunique()==41 and not g[g.route].pass_both.any()
+    assert g[g.route].target.unique().tolist()==[720575940638663221]
+    w = import_module("49zzcw_cb0631").audit(pd.read_csv("docs/49zzcw-inputs.csv"))
+    assert w.passed.eq(w.key=="cb").all()
+    s = import_module("49zzcx_competition").audit(pd.read_csv("docs/49zzcx-sources.csv"))
+    pd.testing.assert_frame_equal(s,pd.read_csv("docs/49zzcx-summary.csv"))
+    assert s.LB3c_share.max()<.5
+
+
+def test_silent_relay_voltages():
+    with np.load("docs/49zzcy-replay.npz") as f:
+        d = import_module("49zzcy_voltage").audit(dict(f))
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzcy-results.csv"))
+    late = d[d.window=="late"]
+    assert not late.response.any() and not late.near.any()
+    assert late[late.cell=="CB0631"].n.tolist()==[6,6]

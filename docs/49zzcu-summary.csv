@@ -1,0 +1,13 @@
+tag,cell,side,net,positive,negative,cb,n,even,odd,passed
+bp,PAM05,left,-561.75,-595.5,33.75,0.0,1,1,0,False
+bp,PAM05,right,-326.0,-366.625,40.625,0.0,2,2,0,False
+bp,PAM06,left,-531.875,-611.375,79.5,0.0,1,1,0,False
+bp,PAM06,right,-654.5,-668.25,13.75,0.0,1,1,0,False
+bp,PAM08,left,-444.875,-508.625,63.75,0.0,2,1,1,False
+bp,PAM08,right,-695.0,-783.0,88.0,0.0,1,1,0,False
+bs,PAM05,left,301.0,314.25,-13.25,0.0,5,2,3,False
+bs,PAM05,right,225.25,270.5,-45.25,0.0,6,3,3,False
+bs,PAM06,left,399.125,368.0,31.125,0.0,5,2,3,False
+bs,PAM06,right,396.75,471.0,-74.25,0.0,6,3,3,False
+bs,PAM08,left,308.0,304.625,3.375,0.0,6,3,3,False
+bs,PAM08,right,204.375,222.75,-18.375,0.0,5,2,3,False
