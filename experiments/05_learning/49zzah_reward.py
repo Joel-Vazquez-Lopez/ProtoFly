@@ -5,7 +5,7 @@ import pandas as pd
 
 
 class RewardMonitor:
-    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None,terminal_cut=False,boundary_voltage=False,relay_gain=False):
+    def __init__(self,brain,roots,relays=False,relay_voltage=False,relay_timing=False,pam_events=False,contact_noise=False,before_events=False,odour_drive=None,terminal_cut=False,boundary_voltage=False,relay_gain=False,dpm_voltage=False):
         from brian2 import StateMonitor,ms,mV
         self.brain = brain
         self.terminal_cut = terminal_cut
@@ -13,7 +13,9 @@ class RewardMonitor:
         self.boundary = None
         if boundary_voltage:
             from importlib import import_module
-            self.boundary = import_module("49zzef_live" if relay_gain else "49zzea_native").Monitor(brain,roots)
+            module = "49zzem_native" if dpm_voltage else "49zzef_live" if relay_gain else "49zzea_native"
+            self.series = module.split("_")[0]
+            self.boundary = import_module(module).Monitor(brain,roots)
         self.odour_drive = odour_drive
         self.withdrawal = None
         if odour_drive not in (None,"on","off"):
@@ -76,7 +78,7 @@ class RewardMonitor:
                 tag = "49zzdw_"+tag
             if self.boundary is not None:
                 baseline_tag = tag
-                tag = ("49zzef_" if self.gain else "49zzea_")+tag
+                tag = self.series+"_"+tag
             dest = Path(f"results/exp{tag}_{h}.npz")
             if dest.exists():
                 continue

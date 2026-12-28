@@ -138,3 +138,23 @@ def test_silent_coverage():
     assert len(p)==135 and (p.degree>0).sum()==109 and not p.other.any()
     pair = s[s.scope=="all"].head(2)
     assert pair.cell.eq("DPM").all() and pair.added.sum()==58 and not pair.other_events.any()
+
+
+def test_bilateral_dpm_inputs():
+    el = import_module("49zzel_dpm")
+    d,z,o,s = el.audit(read("el-inputs"),**replay("el-replay"))
+    compare("el-trials el-sources el-outputs el-summary",[d,z,o,s])
+    assert not z.response.any() and o[o.missing].target.nunique()==58
+    assert not d.early.any() and not d.late.any()
+    assert d[d["mode"]=="signed"].crossed.sum()==11
+    assert not s.passed.any() and not s.voltage_pass.any()
+
+
+def test_bilateral_dpm_state():
+    em = import_module("49zzem_native")
+    d,h,s = em.audit(**replay("em-replay"))
+    compare("em-trials em-crossings em-summary",[d,h,s])
+    assert len(d)==128 and len(h)==11 and len(s)==16
+    assert d[["error","contact_error"]].max().max()<=1e-6
+    np.testing.assert_allclose(h.neutral+h.state+h.pending,h.measured,atol=1e-6,rtol=0)
+    assert (h.measured<=-45).all() and (h.neutral>-45).all()
