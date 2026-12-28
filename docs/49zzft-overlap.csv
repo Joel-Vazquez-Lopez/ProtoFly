@@ -1,0 +1,14 @@
+metric,LB3c,LB3d,omission,cells,silent
+input,False,False,False,131,131
+input,False,False,True,3,3
+input,False,True,False,1,1
+input,False,True,True,2,2
+input,True,False,False,2,2
+input,True,True,False,1,1
+input,True,True,True,167,159
+peak,False,False,False,295,295
+peak,False,True,False,1,1
+peak,True,True,False,1,1
+peak,True,True,True,10,2
+output,False,False,False,299,299
+output,True,True,True,8,0

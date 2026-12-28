@@ -132,6 +132,8 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzfl · Later spikes](49zzfl-later.md), [49zzfm · Routes to PAM](49zzfm-routes.md) | One early CB0499 spike identified 56/56 archived LB3c contacts with zero errors on 72 controls. None of 146 short excitatory paths completed an ordered chain. |
 | [49zzfn · Signed paths](49zzfn-signed.md), [49zzfo · Convergence](49zzfo-convergence.md), [49zzfp · Timing](49zzfp-windows.md) | None of 703 short CB0573 routes passed. Both CB0573 inputs favored LB3c in all pairs but left CB0631 stayed silent. |
 | [49zzfq · PAM endpoints](49zzfq-endpoints.md), [49zzfr · Temporal transfer](49zzfr-transfer.md) | Eight of 307 PAM cells fired. No reliable count contrast emerged. Removing counts also defeated the CB0573 timing control. |
+| [49zzfs · Silence](49zzfs-silence.md), [49zzft · Omission](49zzft-baseline.md), [49zzfu · Missing input](49zzfu-missing.md) | Of 299 silent PAM cells, 26 lacked positive edges and 104 more received no positive arrivals across 112 recordings. The same eight active cells fired during omission. |
+| [49zzfv · Upstream replay](49zzfv-upstream.md), [49zzfw · Thresholds](49zzfw-separation.md), [49zzfx · Population transfer](49zzfx-population.md) | None of 377 silent sources crossed in signed replay. Signed peak centroids detected 12/48 LB3c contacts and the late bilateral control detected 47/48. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 
@@ -147,7 +149,7 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzad · Membrane voltage](49zzad-voltage.md) | CB1308 retained a +0.453 mV DM1 effect. Its highest peak remained 22.4 mV below threshold. |
 | [49zzae · Empty contact](49zzae-omission.md) | Decay reversed one correct choice and rescued another. The negative update reduced 6/8 margins but changed no choices. |
 
-The full project and learning checks passed (217 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
+The full project and learning checks passed (223 tests). Run `PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests experiments/05_learning/*_checks.py` from the repository root.
 
 ## Unpredictable reward changes · 49zzp–v
 

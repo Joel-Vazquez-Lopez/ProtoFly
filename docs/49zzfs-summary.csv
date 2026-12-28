@@ -1,0 +1,11 @@
+group,side,silent,no_edge,no_arrival,below,cross,fired
+subset,left,151,15,52,83,1,0
+subset,right,148,11,57,77,3,0
+subset_c,left,151,15,52,83,1,0
+subset_c,right,148,11,57,79,1,0
+full_c,left,151,15,54,81,1,0
+full_c,right,148,11,57,78,2,0
+full_d,left,151,15,52,83,1,0
+full_d,right,148,11,58,76,3,0
+omit,left,151,15,53,82,1,0
+omit,right,148,11,56,80,1,0

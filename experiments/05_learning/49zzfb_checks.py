@@ -132,3 +132,48 @@ def test_cross_subset_transfer():
     compare("fr-summary fr-scores",[s,d])
     assert s.passed.tolist()==[False,False,False,True]
     assert s.p.iloc[-1]==2/65536
+
+
+def test_silence_partition():
+    d,s,metrics = import_module("49zzfs_silence").audit(**replay("fs-replay"))
+    compare("fs-cells fs-summary",[d,s])
+    gold = replay("fs-metrics")
+    for key,x in metrics.items():
+        np.testing.assert_allclose(x,gold[key],atol=1e-8)
+    assert d.silent.sum()==299 and not d.cross_selective.any()
+
+
+def test_baseline_contrasts():
+    ft = import_module("49zzft_baseline")
+    d,s = ft.audit(**replay("fs-metrics"))
+    compare("ft-scores ft-overlap",[d,s])
+    assert not d.strict.any()
+    direction,p = ft.contrast(np.ones((16,1)),True)
+    assert direction[0]==1 and p[0]==2/65536
+
+
+def test_persistent_silence():
+    d,n,s = import_module("49zzfu_missing").audit(**replay("fu-replay"))
+    compare("fu-cells fu-sources fu-activity",[d,n,s])
+    assert d.persistent.sum()==104 and n.eligible.sum()==377
+
+
+def test_upstream_peaks():
+    n,s,peaks = import_module("49zzfv_upstream").audit(read("fv-edges"),**replay("fv-replay"))
+    compare("fv-sources fv-summary",[n,s])
+    np.testing.assert_allclose(peaks,replay("fv-metrics")["peaks"],atol=1e-8)
+    assert n.signed_peak.max()<7 and n.positive_reliable.sum()==48
+
+
+def test_threshold_bounds():
+    fw = import_module("49zzfw_separation")
+    d,p = fw.audit(**replay("fv-metrics"))
+    compare("fw-bounds fw-targets",[d,p])
+    assert d[d.possible].group.tolist()==["full"]
+    assert not fw.bounds(np.ones((6,8,1)),np.ones((64,1)))[2].any()
+
+
+def test_population_transfer():
+    s,d = import_module("49zzfx_population").audit(**replay("fx-replay"))
+    compare("fx-summary fx-scores",[s,d])
+    assert s.groupby("rule").passed.all().to_dict()==dict(CB0573=False,late=True,positive=False,signed=False)
