@@ -1,0 +1,7 @@
+# 49zzca · Does symmetric sampling preserve odour identity in KC activity?
+
+## Conditional plan before scoring
+
+If 49zzbz fails, separate loss of odour identity, presentation order and a shift in output scores using the same paired 72 records. Use raw KC counts only. Estimate one fixed mean DM1 minus DM4 vector using only the 40 episodes 2–6 from 49zzw, aligning by the presented odour. Do not use correct choices, reward labels or 49zzbw/49zzbz outcomes to form it. Compare each sample pair by projecting first minus second KC counts on that vector. A positive projection indicates DM1 first. Ties are failures. This is a supervised diagnostic of information availability and cannot drive the learner.
+
+Require ≥95% identity accuracy on both sets, ≥90% per order on symmetric samples, and at most two additional identity errors overall to call identity retained. Report median signed projections relative to the original and the right MBON target score margins by target and order. Flag an order effect if one order accounts for ≥75% of at least four new errors. If identity is retained, compute paired trial changes in the reward margin decomposed by right MBON type, verifying sums within 1e-7. Prioritize a type only if removing its change alone from symmetric scores would recover at least half the new errors while costing at most one correct symmetric choice. Otherwise keep the original sampling and consider a separate memory-versus-reader test. No policy change.
