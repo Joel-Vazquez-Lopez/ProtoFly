@@ -1,0 +1,7 @@
+# 49zzej · Do the reliable pathways reach recruitable PAM cells?
+
+## Plan before analysis
+
+Intersect the 342 signed paths in 49zzeb with the 49zzei population, separating any positive-only LB3c crossing, replicated crossings on both panels, real LB3c activity and the remainder. Report source, relay, path and endpoint counts by side and predicted direction. Keep incomplete intermediate totals distinct. A preferred route requires a favorable predicted direction, matching reliable complete net relay response, positive final edge, and an endpoint with some but no reliable bilateral-panel crossing. Prioritize a passing path by largest minimum first-edge change, then largest final weight and ascending IDs. Also report any sign-consistent alternative in the recruitable set. Never infer propagation from graph overlap.
+
+If no preferred route exists, inspect the one right PAM05 with replicated positive-only crossings but no actual LB3c spikes. Reconstruct the late signed envelope from rest and contrast against the positive-only envelope. Require loss of ≥7/8 crossings and ≥3/4 per initial reward per panel and set to implicate inhibition under fixed inputs. Rank negative sources by absolute mean contribution across panels in original bp. Test removing each frozen top-three source separately. Require ≥7/8 LB3c and ≤1/8 LB3d crossings with ≥3/4 correct per initial reward in each set for a candidate. If only nonspecific rescue occurs, deprioritize disinhibition. This replay ignores starting state and cannot demonstrate native suppression.
