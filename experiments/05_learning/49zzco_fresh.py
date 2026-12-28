@@ -88,3 +88,90 @@ def simulate(block,edges,trial,outcome):
 
 if __name__=="__main__" and sys.argv[1:]==["--freeze"]:
     print(load(True).groupby("history").head(1))
+
+
+def audit(d,p,a):
+    manifest = expanded()
+    assert len(d)==156 and set(p.trial)==set(range(156))
+    pd.testing.assert_frame_equal(d[manifest.columns],manifest)
+    with np.load("docs/49zzw-replay.npz") as f:
+        center = f["center"]
+    scores = cj.ci.ch.reconstruct(d.assign(policy=1),a,np.zeros((156,2)))
+    np.testing.assert_allclose(scores,d[["first_score","second_score"]],atol=1e-7,rtol=0)
+    np.testing.assert_array_equal(d.chosen,d["first"]^scores.argmax(1))
+    np.testing.assert_array_equal(d.correct,d.contact==d.sugar)
+    omitted = (d.arm=="omit")&(d.offset==0)
+    stim = np.where(d.contact<0,-1,np.where(omitted,0,np.where(d.correct,1,2)))
+    np.testing.assert_array_equal(d.stimulus,stim)
+    np.testing.assert_array_equal(d.drive,1200*(stim>0))
+    assert (d.off_drive==0).all()
+    detected = (d.left>0)&(d.right>0)
+    np.testing.assert_array_equal(d.taste_ok,(d.contact>=0)&(detected==(stim==1)))
+
+    def identical(i,j):
+        for key in ["traces","obs","diag"]:
+            np.testing.assert_array_equal(a[key][i],a[key][j])
+        np.testing.assert_array_equal(p.loc[p.trial==i,base.PATH[1:]],p.loc[p.trial==j,base.PATH[1:]])
+        assert d.chosen[i]==d.chosen[j]
+
+    matched = 0
+    for h,g in d.groupby("history"):
+        w = np.zeros(5068)
+        for row in g.itertuples():
+            i = row.Index
+            path = p[p.trial==i]
+            assert len(path)*50==row.ms and (path.episode==row.episode).all() and path.up.min()==row.up
+            base.audit_path(path,row)
+            if row.offset==0:
+                if row.arm=="move":
+                    start,fork = i,w.copy()
+                else:
+                    w = fork.copy()
+                    identical(start,i)
+                    if row.arm=="omit" and row.contact>=0 and not detected[start] and not detected[i]:
+                        matched += 1
+                        identical(start+1,i+1)
+            np.testing.assert_array_equal(w,a["traces"][i])
+            if row.contact>=0:
+                x = a["obs"][i]-center[a["diag"][i,:,0].astype(int)]
+                idx = row.first^row.chosen
+                v = x[idx]-x[1-idx]
+                w = .6*w+(1 if detected[i] else -1)*(v/max(1.,np.linalg.norm(v)))
+            np.testing.assert_array_equal(w,a["final"][i])
+    triples = d[d.offset>=0].pivot(index=["initial","history","offset"],columns="arm",values="correct")
+    triples["joint"] = triples.all(axis=1)
+    triples = triples.reset_index().rename_axis(columns=None)
+    late = triples[triples.offset>=2]
+    acq = d[(d.arm=="prefix")&d.episode.between(2,4)]
+    gates = dict(upright=d.up.min()>=.8,taste=d.taste_ok.mean()>=.95,
+                 forks=d[d.offset==0].taste_ok.sum()==24,acq=acq.correct.sum()>=20,
+                 stable=d[d.offset==-1].correct.sum()>=7,returns=triples[triples.offset==1].omit.sum()>=7,
+                 arms=late[["move","omit","stay"]].sum().min()>=14,joint=late.joint.sum()>=12,
+                 odor=late.groupby("initial").joint.sum().min()>=6,
+                 history=late.groupby("history").joint.sum().min()>=1)
+    return triples,gates,matched
+
+
+if __name__=="__main__" and len(sys.argv)==1:
+    data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
+    for h in range(8):
+        with np.load(f"results/exp49zzco_{h}.npz") as r:
+            for k in data:
+                data[k].append(r[k])
+    a = {k:np.concatenate(v) for k,v in data.items()}
+    d = pd.DataFrame(a.pop("records"),columns=base.RECORD+["left","right","stimulus","drive","off_drive"])
+    for c in base.RECORD[:9]+["left","right"]:
+        d[c] = d[c].astype(int)
+    p = pd.DataFrame(a.pop("paths"),columns=base.PATH)
+    for c in ["history","initial","switch","arm","offset"]:
+        d[c] = expanded()[c]
+    d["correct"] = d.contact==d.sugar
+    d["taste_ok"] = (d.contact>=0)&(((d.left>0)&(d.right>0))==(d.stimulus==1))
+    triples,gates,matched = audit(d,p,a)
+    print(gates,matched)
+    print(triples.groupby(["initial","offset"])[["move","omit","stay","joint"]].sum())
+    print("taste",d.taste_ok.sum(),"up",d.up.min(),"acq",d[d.episode.between(2,4)].correct.sum(),
+          "last",d[d.offset==-1].correct.sum(),"reached",(d.contact==d.chosen).sum())
+    for name,frame in [("results",d),("paths",p),("triples",triples)]:
+        frame.to_csv(f"docs/49zzco-{name}.csv",index=False)
+    np.savez_compressed("docs/49zzco-replay.npz",**a)

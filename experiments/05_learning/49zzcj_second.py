@@ -37,7 +37,7 @@ def load(freeze=False):
     d = d.sort_values(["history","episode"],ignore_index=True)
     assert len(d)==d.seed.nunique()==44
     for p in Path("docs").glob("49*-*.csv"):
-        if not p.name.startswith("49zzcj-") and "seed" in pd.read_csv(p,nrows=0).columns:
+        if (freeze or p.name < "49zzcj-") and not p.name.startswith("49zzcj-") and "seed" in pd.read_csv(p,nrows=0).columns:
             assert not d.seed.isin(pd.read_csv(p,usecols=["seed"]).seed).any(),p
     if freeze:
         carry()

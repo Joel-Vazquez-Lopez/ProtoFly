@@ -66,3 +66,39 @@ def test_independent_proxy():
     d = pd.read_csv("docs/49zzci-summary.csv")
     assert d.passed.all() and d.late.tolist()==[13,16]
     assert d.acq.tolist()==[22,24] and d.returns.tolist()==[8,7]
+
+
+def test_second_reversal():
+    ck = import_module("49zzck_memory")
+    d,_ = ck.inputs()
+    assert len(d)==8 and d.correct.all()
+    p = pd.read_csv("docs/49zzcj-pairs.csv")
+    assert p.stay.all() and p.paired.eq(p.offset>=2).all()
+
+
+def test_matched_updates_and_contributions():
+    s,f = import_module("49zzcl_contributions").evaluate()
+    pd.testing.assert_frame_equal(s,pd.read_csv("docs/49zzcl-summary.csv"))
+    pd.testing.assert_frame_equal(f,pd.read_csv("docs/49zzcl-features.csv",dtype={"feature":str}))
+    both = s[s.initial==-1].set_index("group")
+    assert both.loc["MBON","alone"]==7 and both.loc["MBON07_right","alone"]==6
+    assert (both.removed>=2).all()
+
+
+def test_omission_tradeoff():
+    d = import_module("49zzcm_omission").evaluate()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/49zzcm-events.csv"))
+    assert d.eligible.all()
+    assert d[d.event=="omission"].actual.sum()==15
+    for tag in ["ch","ci"]:
+        g = d[d.tag==tag]
+        assert pd.crosstab(g.contact,g.target).max(axis=1).sum()==8
+
+
+def test_matched_hidden_omission():
+    cn = import_module("49zzcn_hidden")
+    d = pd.read_csv("docs/49zzcn-results.csv",float_precision="round_trip")
+    p = pd.read_csv("docs/49zzcn-paths.csv",float_precision="round_trip")
+    with np.load("docs/49zzcn-replay.npz") as f:
+        assert all(cn.audit(d,p,dict(f)).values())
+    assert d.correct.all() and d.taste_ok.all()
