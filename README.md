@@ -4,6 +4,12 @@
 
 [Research question](docs/research_question.md) · [Roadmap](docs/roadmap.md) · [Experiment log](docs/learning.md) · [Run locally](#run-locally)
 
+## What happens without food or odour?
+
+From rest, the simulated brain stays silent. After five seconds of artificial walking drive, two runs kept moving intermittently through the rest of the minute. Both flies circled left about 18 times. Mirroring the steering commands reversed the circles.
+
+[See the paths, neural activity and steering tests](docs/autonomy.md)
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

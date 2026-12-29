@@ -11,6 +11,10 @@ Last updated 29 December 2026.
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
+## Spontaneous behaviour
+
+[Empty-arena tests A01–A05](autonomy.md) show persistent activity after brief stimulation and a strong left steering bias. The intact model stays silent from rest. Next, test whether the firing imbalance develops under matched starting inputs. Keep the learned-choice benchmark separate until spontaneous starts, pauses and steering are characterized.
+
 ## Where step 3 stands
 
 - The plain mushroom-body rule (dopamine-paired depression of the KC to MBON synapses of the Kenyon cells active
