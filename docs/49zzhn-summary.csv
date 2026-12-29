@@ -1,0 +1,8 @@
+feature,threshold,hits,errors,ties,median_ms,passed,perfect
+subset1,0,80,4,92,49.95,False,False
+subset2,0,80,2,94,61.900000000000006,False,False
+subset3,0,80,6,90,49.95,False,False
+subset4,60,80,0,2,252.75,True,True
+subset5,60,80,0,2,166.75,True,True
+subset6,60,80,0,2,172.3,True,True
+subset7,60,80,0,2,139.55,True,True

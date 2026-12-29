@@ -14,6 +14,12 @@
 | [Body](docs/embodiment.md) | With four DNge054 → DNg100 connections disabled, the brain steers a NeuroMechFly body using a gait trained in simulation. Experiment 46d used hand-set drive `min(1, DNg100 spikes / 8)` and turn gain `0.4`. |
 | [Learning](docs/learning.md) | **Step 3 of 9 remains open.** The engineered memory passed its neural tests at two intensities. A live pilot reversed preference using a hand-built memory updated by taste. Biological learning and group experiments remain open. |
 
+### Does the first taste change where the fly walks next?
+
+**All 16 histories succeeded with either reward assignment.** In [two-walk trials](docs/49zzhp-walks.md), the simulated fly reached the rewarded odour on 16/16 second walks. Clearing memory gave 7/16 correct decisions. With [the opposite taste on the same first approach](docs/49zzhq-opposite.md), the fly reversed its next choice in all 16 histories and again reached the rewarded odour every time.
+
+A program counts spikes from three cells to update memory. A calibrated reader chooses between two odours. The brain and body reset between walks. [Tracing 49 silent cells](docs/49zzhi-candidates.md) left the native dopamine pathway unresolved.
+
 ### Can the fly follow an unpredictable change in reward?
 
 **In eight fresh histories the fly returned to the familiar odour 7 of 8 times after one empty patch.** Each history then split in two. Sugar moved in one branch and stayed in the other. In [13 of 16 late comparisons](docs/49zzw-balanced.md) both branches reached their own reward. One history missed both late comparisons, so the test failed its consistency requirement.
@@ -34,7 +40,7 @@ The [earlier four histories](docs/49zzp-random.md) had 8/8 successful late compa
 
 ### Does sugar activate the reward pathway?
 
-In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. [Six silent relays](docs/49zzau-baseline.md) responded electrically to sugar but began far below firing threshold. A [fresh test of two taste rules](docs/49zzap-live.md) found that perfect taste detection still left two of four DM1 returns wrong. The controller retains the original feeding-neuron rule.
+In [eight matched contact pairs](docs/49zzah-reward.md), sugar increased total firing across 307 PAM dopamine neurons only three times. [Tracing the taste pathway](docs/49zzai-taste-paths.md) found nine reliable first relays. None of the 719 selected paths carried a consistent response through the second connection. [Six silent relays](docs/49zzau-baseline.md) responded electrically to sugar but began far below firing threshold. A [fresh test of two taste rules](docs/49zzap-live.md) found that perfect taste detection still left two of four DM1 returns wrong. That experiment retained the original feeding-neuron rule.
 
 In a [temporary circuit intervention](docs/49zzax-recurrent.md), silencing 19 negative inputs made one relay fire on all eight sugar contacts and none of eight empty contacts. Its downstream dopamine neuron [received a small voltage increase](docs/49zzay-pam.md) and remained silent. How to recruit a reliable native reward signal remains open.
 

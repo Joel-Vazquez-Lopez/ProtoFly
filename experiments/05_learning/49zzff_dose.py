@@ -39,7 +39,7 @@ def rates(arm):
     return r
 
 
-def simulate(brain,roots,edges,trial,outcome,two,matched=False):
+def simulate(brain,roots,edges,trial,outcome,two,matched=False,trio=False):
     from brian2 import ms,seed
     pd.testing.assert_frame_equal(seeds(),pd.read_csv("docs/49zzff-seeds.csv"))
     tag = "cs" if two else "co"
@@ -48,7 +48,15 @@ def simulate(brain,roots,edges,trial,outcome,two,matched=False):
     targets = np.r_[fd.leaders().source,CB,bn.subtype_roots("LB3c"),bn.subtype_roots("LB3d")].astype(np.int64)
     ids = np.searchsorted(roots,targets)
     np.testing.assert_array_equal(roots[ids],targets)
-    series = "fj" if matched else "ff"
+    schedule = seeds()
+    if trio:
+        assert not matched
+        ho = import_module("49zzho_fresh")
+        schedule = ho.seeds()
+        pd.testing.assert_frame_equal(schedule,pd.read_csv("docs/49zzho-seeds.csv"))
+        trio_ids = np.searchsorted(roots,ho.sources())
+        np.testing.assert_array_equal(roots[trio_ids],ho.sources())
+    series = "ho" if trio else "fj" if matched else "ff"
     arms = [(a,i) for a in ARMS for i in [0,1]]+[("omit",2)]
     if matched:
         arms = arms[4:8]
@@ -75,7 +83,7 @@ def simulate(brain,roots,edges,trial,outcome,two,matched=False):
         start = len(brain.mon.i)
         end = float(brain.net.t/ms)
         brain.net.store("fork")
-        sd = int(seeds().query("tag==@tag and history==@h").seed.iloc[0])
+        sd = int(schedule.query("tag==@tag and history==@h").seed.iloc[0])
         counts,readouts = [],[]
         events = {}
         for arm,panel in [("verify",0)]+arms:
@@ -107,6 +115,11 @@ def simulate(brain,roots,edges,trial,outcome,two,matched=False):
                     np.testing.assert_array_equal(result,prior["readouts"][j])
                 events[f"t{len(counts)}"] = t.astype(np.int16)
                 events[f"c{len(counts)}"] = c
+            if trio:
+                select = np.isin(c,trio_ids)
+                events[f"t{len(counts)}"] = t[select].astype(np.int16)
+                events[f"c{len(counts)}"] = np.searchsorted(trio_ids,c[select]).astype(np.int8)
+                events["trio"] = roots[trio_ids]
             counts.append(x)
             readouts.append(result)
         tmp = dest.with_suffix(".partial.npz")

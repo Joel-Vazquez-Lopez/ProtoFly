@@ -150,6 +150,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzhd · Gain bounds](49zzhd-gain.md), [49zzhe · Transfer](49zzhe-transfer.md) | Multiplying three inputs by 21.88 in passive replay gave 47/48 reward crossings and 0/64 false alarms. Separate full-panel recordings gave 32/32 and 0/32. |
 | [49zzhf · Left PAM11](49zzhf-pam11.md), [49zzhg · Convergence](49zzhg-convergence.md) | Short positive routes from CB0631 end at different PAM11 cells. Neither can reach 7 mV from rest by itself. |
 | [49zzhh · Excitation limits](49zzhh-headroom.md) | Across 17 PAM partners and 112 contacts the best timing bound at recorded spike counts was 3.968 mV, below 7 mV from rest. |
+| [49zzhi · 49 candidates](49zzhi-candidates.md), [49zzhj · Delivery](49zzhj-delivery.md) | None crossed with signed drive. Artificially removing inhibition produced one marginal left PAM11 crossing in 48 reward trials with recorded background. |
+| [49zzhk · Partial inhibition](49zzhk-inhibition.md), [49zzhl · Alignment](49zzhl-overlap.md) | No constant inhibitory fraction gave selective first crossings. Even ideal alignment with the amplified CB0631 signal reached only 2/48. |
+| [49zzhm · Arrival counts](49zzhm-integral.md), [49zzhn · Subsets](49zzhn-removals.md), [49zzho · Fresh seeds](49zzho-fresh.md) | Three unscaled inputs classified 64/64 rewards and rejected all 80 controls on fresh contact seeds. Four rewards were missed at 500 ms. |
+| [49zzhp · Independent walks](49zzhp-walks.md), [49zzhq · Opposite taste](49zzhq-opposite.md) | With programmed feedback, the fly reached the rewarded odour on the second walk in 16/16 histories under both assignments. The opposite taste reversed every update. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 

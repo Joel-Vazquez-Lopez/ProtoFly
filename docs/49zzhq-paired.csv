@@ -1,0 +1,17 @@
+history,initial,received,swapped,learned,zero,opposite_taste,opposite_trace,obs_match,diag_match,scores_match,prediction_match,both
+0,1,False,False,True,True,True,True,True,True,True,True,True
+1,0,False,True,True,False,True,True,True,True,True,True,True
+2,1,False,False,True,False,True,True,True,True,True,True,True
+3,0,False,True,True,False,True,True,True,True,True,True,True
+4,1,False,True,True,True,True,True,True,True,True,True,True
+5,0,False,False,True,False,True,True,True,True,True,True,True
+6,1,True,False,True,True,True,True,True,True,True,True,True
+7,0,False,True,True,False,True,True,True,True,True,True,True
+8,1,True,False,True,True,True,True,True,True,True,True,True
+9,0,False,False,True,False,True,True,True,True,True,True,True
+10,1,False,False,True,True,True,True,True,True,True,True,True
+11,0,False,True,True,True,True,True,True,True,True,True,True
+12,1,False,True,True,True,True,True,True,True,True,True,True
+13,0,False,False,True,True,True,True,True,True,True,True,True
+14,1,True,False,True,False,True,True,True,True,True,True,True
+15,0,False,False,True,True,True,True,True,True,True,True,True

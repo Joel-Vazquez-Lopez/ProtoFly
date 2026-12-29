@@ -15,7 +15,7 @@ OD = ("DM1", "DM4")
 
 def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=False, fresh=False, right_only=False,
          stay=False, full_stay=False, randomized=False, resample=False, cross=False, balanced=False, reset_probe=False, voltage=False,
-         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False,absence_events=False,dose_events=False,matched_relays=False, restricted_targets=False, complementary_targets=False, independent_targets=False, freeze_leader=False, freeze_peer=False, first_update=False, pair_only=False, pair_live=False):
+         omission_probe=False, retention=False, reward_probe=False, taste_check=False, live_taste=False, taste_stay=False, replicate=False, taste_replay=False, swap_layout=False, paired_taste=False, taste_voltage=False, return_swap=False, taste_baseline=False, balance=False, release_probe=False, recurrent_probe=False, pam_probe=False, apl_probe=False, relay_probe=False, bilateral_probe=False, subtype=None, subtype_replication=False, pair_cut=False, subsets=False, subtype_live=False, symmetric_sniff=False, reference_control=False, proxy_control=False, repeat_proxy=False, second_reversal=False, memory_control=False, hidden_omission=False, fresh_events=False, correct_sign=False, two_spike_events=False, relay_voltage=False, relay_timing=False, pam_events=False, contact_noise=False, before_events=False, odour_drive=None, terminal_cut=False, boundary_voltage=False,relay_gain=False,dpm_voltage=False,transfer_events=False,absence_events=False,dose_events=False,matched_relays=False, restricted_targets=False, complementary_targets=False, independent_targets=False, freeze_leader=False, freeze_peer=False, first_update=False, pair_only=False, pair_live=False, trio_events=False, trio_walks=False, opposite=False):
     if pair_live:
         assert not (independent_targets or first_update or pair_only or freeze_peer or freeze_leader)
         independent_targets = True
@@ -454,8 +454,11 @@ def main(block, synaptic=False, kc=False, spikes=False, control=False, strong=Fa
             return import_module("49zzcq_correction").simulate(edges,trial,outcome)
         if transfer_events:
             if dose_events:
-                return dose.simulate(brain,roots,edges,trial,outcome,two_spike_events,matched=matched_relays)
+                return dose.simulate(brain,roots,edges,trial,outcome,two_spike_events,matched=matched_relays,trio=trio_events)
             return import_module("49zzfc_absence" if absence_events else "49zzfa_transfer").simulate(brain,roots,edges,trial,outcome,two_spike_events)
+        if trio_walks:
+            assert independent_targets and two_spike_events and restriction.keep.sum()==10788
+            return import_module("49zzhp_walks").simulate(block,brain,roots,edges,trial,outcome,opposite=opposite)
         if first_update:
             return import_module("49zzgq_onestep").simulate(block,edges,roots,restriction,trial,outcome,pair_only=pair_only)
         if fresh_events:

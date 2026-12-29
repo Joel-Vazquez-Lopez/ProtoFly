@@ -1,0 +1,3 @@
+mode,lower,upper,test,hits,controls
+native_gain,32.325543384079616,inf,32.32554438407961,46,0
+added_gain,6.875348007090625,inf,6.875349007090625,46,0

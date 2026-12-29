@@ -1,0 +1,11 @@
+rule,ms,hits,errors,ties,median_ms,passed
+subset4,500,45,0,-1,313.4,False
+subset4,1000,64,0,0,367.5,True
+subset5,500,53,0,-1,239.1,False
+subset5,1000,64,0,0,276.55,True
+subset6,500,58,0,-1,238.0,False
+subset6,1000,64,0,0,249.05,True
+subset7,500,60,0,-1,202.5,False
+subset7,1000,64,0,0,207.45,True
+bilateral,500,57,0,-1,207.6,False
+bilateral,1000,63,0,0,233.7,True
