@@ -1,0 +1,9 @@
+seed,replace,omit,forward,active,retained,passed
+625001,False,False,0,0,0.0,False
+625001,False,True,29,9,0.3333333333333333,False
+625001,True,False,22,4,0.25287356321839083,False
+625001,True,True,97,20,1.1149425287356323,True
+625002,False,False,0,0,0.0,False
+625002,False,True,25,7,0.45454545454545453,False
+625002,True,False,15,4,0.2727272727272727,False
+625002,True,True,64,18,1.1636363636363636,True

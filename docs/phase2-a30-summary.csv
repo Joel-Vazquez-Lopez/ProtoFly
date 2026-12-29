@@ -1,0 +1,9 @@
+seed,replace,omit,strong_active,already_active,first_bin,forward,active,ratio,passed
+625001,False,False,2,False,-1,0,0,0.0,False
+625001,False,True,20,True,1,50,10,0.5747126436781609,False
+625001,True,False,2,False,-1,2,0,0.022988505747126436,False
+625001,True,True,20,True,1,98,20,1.1264367816091954,True
+625002,False,False,0,False,-1,0,0,0.0,False
+625002,False,True,16,False,2,35,11,0.6363636363636364,False
+625002,True,False,0,False,-1,2,0,0.03636363636363636,False
+625002,True,True,16,False,2,71,17,1.290909090909091,True

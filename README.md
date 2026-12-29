@@ -10,6 +10,8 @@ From rest, the simulated brain stays silent. After five seconds of artificial wa
 
 With matched bilateral stimulation, the right steering neuron fired first on both histories. The left took a lasting lead within 80 ms. Removing 12 connections nearly eliminated the bias in short tests but weakened odour steering.
 
+An optional motor correction reduced net circling by **84–86%** in two empty-arena body replays. Separate tests preserved over 95% of strong odour steering contrast, but the flies often stopped walking. [See the measured paths and restart tests](docs/balance.md).
+
 [See the paths, neural activity and steering tests](docs/autonomy.md)
 
 ## What one fly can do

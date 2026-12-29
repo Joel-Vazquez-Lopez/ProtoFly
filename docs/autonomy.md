@@ -36,6 +36,8 @@ The six types are DNg75, CB0564, DNae005, DNa11, DNa06 and LAL051. Only their di
 
 These brain-only experiments reused two histories across conditions. No lesion has been adopted. The source of the upstream firing asymmetry remains open. The next priority is to separate sustained walking from restarting during odour exposure while preserving sensory steering.
 
+See [A15–A31](balance.md) for the recurrent interventions, optional motor correction, fresh sensory challenges and walking restart tests.
+
 ## Reproduce the checks
 
 From the repository root with NumPy, pandas and pytest installed, audit the saved measurements without simulating a fly.

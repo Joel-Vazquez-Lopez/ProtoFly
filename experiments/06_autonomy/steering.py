@@ -12,13 +12,13 @@ MODES = {"original":1,"mirror":-1,"straight":0}
 POSE = ["x","y","z","yaw","up"]
 
 
-def simulate(name):
+def simulate(name,trace=None,modes=MODES):
     from flygym.anatomy import BodySegment
     from flygym.compose import ActuatorType
     from protofly.agents.nmf_gait import build_sim, Gait, _yaw
 
-    d = read(name)
-    for mode,factor in MODES.items():
+    d = read(name) if trace is None else trace
+    for mode,factor in modes.items():
         sim,fly,pose = build_sim()
         th = fly.get_bodysegs_order().index(BodySegment("c_thorax"))
         gait = Gait(fly,pose,np.load("results/exp42c_best.npy"))
