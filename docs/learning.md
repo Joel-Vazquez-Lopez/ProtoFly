@@ -145,6 +145,11 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzgs · First update](49zzgs-pair.md), [49zzgt · Live reversals](49zzgt-reversals.md) | The right MBON07 pair alone scored 15/16 fresh second choices and 15/16 late triples on reused histories. Last stable choices missed the criterion at 6/8. |
 | [49zzgu · First losses](49zzgu-losses.md), [49zzgv · Reader](49zzgv-reader.md) | No group explained enough losses. Removing direct KC totals reduced late triples to 11/16 for 12 targets and 6/16 for the pair in fixed replay. |
 | [49zzgw · Direct PAM partners](49zzgw-pam.md), [49zzgx · Right PAM11](49zzgx-arrivals.md) | All 17 direct PAM partners were silent. Only right LHAD1b5 supplied positive arrivals to the strongest common partner. No peak threshold rejected every control while detecting any LB3c contact. |
+| [49zzgy · LHAD1b5](49zzgy-lhad.md), [49zzgz · Upstream](49zzgz-upstream.md) | No signed contribution into LHAD1b5 or its ten active inputs consistently separated the panels. |
+| [49zzha · PAM partners](49zzha-partners.md), [49zzhb · Active inputs](49zzhb-relays.md), [49zzhc · Silent inputs](49zzhc-silent.md) | Across all 17 partners, three reliable inputs converged at silent left CB0631. Their pooled contrast won 64/64 comparisons and the net won 51/64. |
+| [49zzhd · Gain bounds](49zzhd-gain.md), [49zzhe · Transfer](49zzhe-transfer.md) | Multiplying three inputs by 21.88 in passive replay gave 47/48 reward crossings and 0/64 false alarms. Separate full-panel recordings gave 32/32 and 0/32. |
+| [49zzhf · Left PAM11](49zzhf-pam11.md), [49zzhg · Convergence](49zzhg-convergence.md) | Short positive routes from CB0631 end at different PAM11 cells. Neither can reach 7 mV from rest by itself. |
+| [49zzhh · Excitation limits](49zzhh-headroom.md) | Across 17 PAM partners and 112 contacts the best timing bound at recorded spike counts was 3.968 mV, below 7 mV from rest. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 

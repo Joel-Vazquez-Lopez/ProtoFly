@@ -1,0 +1,9 @@
+cohort,run,gain,hits,even,odd,false_alarms,passed
+bp,dh,1.0,0,0,0,0,False
+bp,dh,21.879920786727862,8,4,4,0,True
+bp,dj,1.0,0,0,0,0,False
+bp,dj,21.879920786727862,8,4,4,0,True
+bs,dh,1.0,0,0,0,0,False
+bs,dh,21.879920786727862,8,4,4,0,True
+bs,dj,1.0,0,0,0,0,False
+bs,dj,21.879920786727862,8,4,4,0,True

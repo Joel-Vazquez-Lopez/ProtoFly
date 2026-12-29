@@ -1,13 +1,13 @@
 # Roadmap and status
 
-Last updated 28 December 2026.
+Last updated 29 December 2026.
 
 | # | Step | Status |
 |---|---|---|
 | 1 | Reconstruct a connectome-constrained digital *Drosophila* | Done (Phase 0). FlyWire-based whole-brain LIF model. |
 | 2 | Validate neural and sensory dynamics | Mostly done; limits documented in [biological_fidelity.md](biological_fidelity.md) and [dynamics_fidelity.md](dynamics_fidelity.md). In this model any odour recruits DNge054 and silences the walking command DNg100; a diagnostic lesion is used to work around it ([phase0_closeout.md](phase0_closeout.md)). |
 | - | Body (NeuroMechFly, flygym 2.1.1) | Working ([embodiment.md](embodiment.md)): own trained gait; with the lesion the brain steers the body towards odour; 8 of 10 runs reach food, with increased MN9 activity on the patch. |
-| 3 | Biologically plausible learning | **Open.** A calibrated spike reader passed two cohorts and adapted to a second reversal. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzgx). |
+| 3 | Biologically plausible learning | **Open.** A calibrated spike reader passed two cohorts and adapted to a second reversal. Native reward acquisition and action selection remain unresolved ([learning.md](learning.md), 47–49zzhh). |
 | 4 | Validate learning in a single digital fly | Not started (needs 3). |
 | 5-9 | Five learning flies, information transfer, shared signalling, language-like properties, mechanisms | Not started. |
 
@@ -96,4 +96,6 @@ On [16 held-out histories](49zzfa-transfer.md) the two-hop population and GNG in
 
 On [16 fresh histories](49zzgq-onestep.md), the baseline made 16/16 correct second choices and the joint freeze made 13/16. The early DM1 pattern did not replicate. The [exploratory score analysis](49zzgr-margins.md) found smaller rewarded odour margins in 15/16 histories. The [pair alone](49zzgs-pair.md) scored 15/16 fresh second choices. It reached [15/16 late triples](49zzgt-reversals.md) but missed stability at 6/8. [Removing direct KC terms](49zzgv-reader.md) impaired replay. Keep the 12-target reference.
 
-All [17 direct PAM partners](49zzgw-pam.md) were silent in the taste archive. [Right PAM11](49zzgx-arrivals.md) received positive arrivals from right LHAD1b5 alone. Trace signed inputs to LHAD1b5 next. Native reward acquisition and action selection remain open.
+All [17 direct PAM partners](49zzgw-pam.md) were silent in the taste archive. [Right PAM11](49zzgx-arrivals.md) received positive arrivals from right LHAD1b5 alone. [Signed inputs](49zzgy-lhad.md) failed to distinguish reward consistently. Native reward acquisition and action selection remain open.
+
+[Three converging signals](49zzhc-silent.md) at left CB0631 distinguished reward in all 64 paired contrasts. A hand-set 21.88× multiplier gave [32/32 detections with zero false alarms](49zzhe-transfer.md) in separate full-panel replay. The [downstream bound](49zzhf-pam11.md) and [additional route](49zzhg-convergence.md) show that the short positive paths cannot drive either PAM11 cell alone from rest. The live model is unchanged. [Timing bounds](49zzhh-headroom.md) exclude a timing-only rescue at recorded counts in all 17 partners from rest. Next check which of the 49 silent candidates receive enough excitation to contribute, then test reward selectivity before any live intervention.

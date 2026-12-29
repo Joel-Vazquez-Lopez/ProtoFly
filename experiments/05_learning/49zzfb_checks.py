@@ -361,3 +361,57 @@ def test_common_pam_arrivals():
     compare("gx-inputs gx-threshold",[s,g])
     assert (s.maximum>0).sum()==3 and not g.hits.any()
     assert not s[["increase","decrease"]].any().any()
+
+
+def test_lhad_inputs():
+    s,g,q = import_module("49zzgy_lhad").audit(read("gy-edges"),**replay("gy-replay"))
+    compare("gy-sources gy-summary gy-contacts",[s,g,q])
+    assert (s.active>0).sum()==10 and (q.output>0).sum()==106
+    assert not g[["increase","decrease"]].any().any()
+
+
+def test_pair_upstream_screens():
+    for key,module,n,active,passing in [
+        ("gz","upstream",2467,971,0),("ha","partners",348,34,0),
+        ("hb","relays",10182,2242,0),("hc","silent",14647,2364,3)
+    ]:
+        mod = import_module("49zz"+key+"_"+module)
+        s,g = mod.audit(read(key+"-edges"),**replay(key+"-replay"))
+        compare(key+"-sources "+key+"-summary",[s,g])
+        assert len(s)==n and (s.active>0).sum()==active
+        assert s.increase.sum()==passing and not s.decrease.any()
+        assert not g[g.measure=="net"][["increase","decrease"]].any().any()
+    compare("hc-routes",[mod.routes(s,g)])
+
+
+def test_cb0631_first_crossings():
+    s,d,g = import_module("49zzhd_gain").audit(**replay("hd-replay"))
+    compare("hd-summary hd-contacts hd-gates",[s,d,g])
+    assert g.feasible.all() and g.hits.item()==47 and not g.false_alarms.any()
+    assert s.trio_wins.sum()==64 and s.net_wins.sum()==51
+
+
+def test_frozen_gain_transfer():
+    d,s = import_module("49zzhe_transfer").audit(**replay("he-replay"))
+    compare("he-trials he-summary",[d,s])
+    assert s.passed.equals(s.gain>1) and s.hits.sum()==32 and not s.false_alarms.any()
+
+
+def test_pam11_bound():
+    d,s = import_module("49zzhf_pam11").audit(**replay("hf-replay"))
+    compare("hf-contacts hf-summary",[d,s])
+    assert s.upper_bound.max()<3.32 and not s.hits.any()
+
+
+def test_cb0631_convergence():
+    d,s = import_module("49zzhg_convergence").audit(**replay("hg-replay"))
+    compare("hg-contacts hg-summary",[d,s])
+    assert not d.new.any() and s.bound.max()<4 and not s.passed.any()
+
+
+def test_pam_timing_ceiling():
+    s,d,c = import_module("49zzhh_headroom").audit()
+    compare("hh-summary hh-contacts hh-candidates",[s,d,c])
+    assert len(d)==17*112 and d.budget.max()<4
+    assert (s.active_bound>7).sum()==3 and (s.wired_bound>7).sum()==15
+    assert not s.possible.any() and (s.combined<4).all()
