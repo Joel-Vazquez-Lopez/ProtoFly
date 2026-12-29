@@ -1,0 +1,7 @@
+# 49zzgt · Can two right MBON07 cells support live reversals?
+
+## Plan before simulation
+
+Restrict the existing learned multiplier to the 1,355 KC pairs ending at right MBON07 roots 720575940628783363 and 720575940623381956. Verify that this is exactly the 49zzgj mask minus 49zzgo. Keep the 49zzgj eight histories, empty memories, three branches, two-spike feedback, episode resets and all calibrated score terms. Validate weights on each trial, identical first paths and neural observations, equal episode-two incoming traces, subsequent updates, score reconstruction and contact classifications. Use at most two low-priority workers in disjoint blocks.
+
+Require all chosen sources reached, perfect taste classification and minimum upright ≥0.8. Require ≥20/24 acquisition, ≥7/8 last stable, ≥7/8 omission returns, ≥14/16 late per arm, ≥12/16 jointly correct late triples with ≥6/8 per initial reward and ≥1 per history. Strong retention additionally requires ≥23/24 acquisition and ≥15/16 triples. Report all early and late outcomes and first divergence against the 12-target baseline. Compare late triples per history to the complementary ten targets with a two-sided paired sign-swap test (p ≤0.05). Call the pair behaviorally sufficient only if every absolute gate passes. Report statistical superiority separately. A failure prompts a trace of first losses and reader terms before choosing another intervention. A pass requires independent reversal histories. This is a fixed engineered protocol, not a demonstration of native reward learning.
