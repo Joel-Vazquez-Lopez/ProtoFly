@@ -13,7 +13,7 @@ Last updated 29 December 2026.
 
 ## Spontaneous behaviour
 
-[Empty-arena tests A01–A05](autonomy.md) show persistent activity after brief stimulation and a strong left steering bias. The intact model stays silent from rest. Next, test whether the firing imbalance develops under matched starting inputs. Keep the learned-choice benchmark separate until spontaneous starts, pauses and steering are characterized.
+[Autonomy tests A01–A12](autonomy.md) show persistent activity after brief stimulation and a strong left steering bias. The intact model stays silent from rest. The imbalance persists with matched input. Removing six steering inputs per side also weakens odour discrimination. Investigate how the intact fly sustains and restarts walking during odour encounters. Keep the learned-choice benchmark separate until spontaneous starts, pauses and steering are characterized.
 
 ## Where step 3 stands
 

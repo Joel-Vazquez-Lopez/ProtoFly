@@ -1,0 +1,11 @@
+seed,test,high,before,after,first_off_bin,walking_target,passed
+620601,a09,none,10,10,-1,9.8,True
+620601,a10,left,10,2,3,2.0,False
+620601,a10,right,10,3,4,-0.4,False
+620601,a11,left,10,10,-1,9.8,True
+620601,a11,right,10,9,10,-4.4,True
+620602,a09,none,10,10,-1,10.0,True
+620602,a10,left,10,2,3,2.0,False
+620602,a10,right,10,3,4,-1.0,False
+620602,a11,left,10,10,-1,8.8,True
+620602,a11,right,10,10,-1,-4.4,True

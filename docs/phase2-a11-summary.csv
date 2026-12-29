@@ -1,0 +1,5 @@
+seed,high,ge,baseline_forward,forward,ready_bins,left,right,target,walk_and_sign,contrast,baseline_contrast,passed
+620601,left,89,5,41,6,59,12,9.8,True,15.0,14.799999999999999,True
+620601,right,96,9,23,2,28,40,-5.2,False,15.0,14.799999999999999,False
+620602,left,95,10,41,4,54,20,8.8,False,13.200000000000001,14.6,False
+620602,right,94,12,32,2,23,45,-4.4,False,13.200000000000001,14.6,False

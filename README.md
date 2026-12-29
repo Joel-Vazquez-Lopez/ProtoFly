@@ -8,6 +8,8 @@
 
 From rest, the simulated brain stays silent. After five seconds of artificial walking drive, two runs kept moving intermittently through the rest of the minute. Both flies circled left about 18 times. Mirroring the steering commands reversed the circles.
 
+With matched bilateral stimulation, the right steering neuron fired first on both histories. The left took a lasting lead within 80 ms. Removing 12 connections nearly eliminated the bias in short tests but weakened odour steering.
+
 [See the paths, neural activity and steering tests](docs/autonomy.md)
 
 ## What one fly can do

@@ -16,12 +16,30 @@ Each path starts at the origin. The panels use the same distance scale. The lowe
 
 Four continuous brain and body runs used the same intact, unscaled model. Two withdrawal seeds sampled the same wiring. Six additional body replays reused the commands. The gait, walking gate, turn decoder and starting drive are engineered. There was no sensory feedback from the body, odour, food or reward. The experiments establish persistence over the observed interval. Spontaneous starts, varied exploration, appropriate pauses and responsiveness to new cues remain open.
 
+## Where the left turn starts
+
+![DNa02 onset, bias under circuit interventions and odour discrimination](phase2-steering.png)
+
+The six types are DNg75, CB0564, DNae005, DNa11, DNa06 and LAL051. Only their direct connections to DNa02 were disabled in the combined diagnostic. The lower plots show why a smaller resting bias alone is insufficient.
+
+| Test | Result |
+|---|---|
+| [A06 · Matched pulses](phase2-a06.md) | Matched BPN output still led to left-biased steering. No individual passed the strict onset criterion. |
+| [A07 · First spike](phase2-a07.md) | Right DNa02 fired first in both runs. The isolated replay recovered all 2,726 spikes. |
+| [A08 · Reversal](phase2-a08.md) | Cumulative left spikes stayed ahead from 78.3 and 55.0 ms. Six input types together explained most of the later bias in replay. |
+| [A09 · Recurrent test](phase2-a09.md) | Removing 12 direct inputs left a one-spike post-drive gap in both short simulations. |
+| [A10 · Odour](phase2-a10.md) | The same removal weakened odour steering below the preservation criterion on one history. |
+| [A11 · Walking pathway](phase2-a11.md) | Disabling four DNge054 inputs at odour onset increased forward firing. Only one trial repeatedly met the walking start threshold often enough. |
+| [A12 · Continuous gate](phase2-a12.md) | When already walking, the same four-edge intervention sustained correctly directed commands in all four challenges. |
+
+These brain-only experiments reused two histories across conditions. No lesion has been adopted. The source of the upstream firing asymmetry remains open. The next priority is to separate sustained walking from restarting during odour exposure while preserving sensory steering.
+
 ## Reproduce the checks
 
 From the repository root with NumPy, pandas and pytest installed, audit the saved measurements without simulating a fly.
 
 ```sh
-python -m pytest -q experiments/06_autonomy/arena_checks.py
+PYTHONPATH=src python -m pytest -q experiments/06_autonomy/*_checks.py
 ```
 
 The phase2 CSV files record 50 ms windows after an initial pose at time zero. Corresponding NPZ files hold full-minute counts indexed by sorted neuron ID, motor and BPN indices, timestep and seed. The A03 archive stores time, filtered turn, x, y, z, yaw and upright alignment in that order. A04 uses a positive sign for model excitation and a negative sign for inhibition.
@@ -46,4 +64,31 @@ done
 .venv/bin/python "$p/steering_inputs.py" --collect
 .venv/bin/python "$p/input_balance.py"
 MPLBACKEND=Agg .venv/bin/python "$p/arena_figure.py"
+```
+
+## Regenerate A06–A12
+
+Use the A04 input table and local brain environment described above. Run from the repository root. A06 saves the full spike records locally in results. The public archives contain the selected events needed for scoring, with 0.1 ms ticks. For A07 and A08, omit the collect option to use the published inputs. Voltage contributions are in mV relative to rest. A09–A11 archives include command neuron events, with sensory events and target IDs for odour trials. An A12 first off bin of −1 means the command never stopped in that interval.
+
+```sh
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1
+p=experiments/06_autonomy
+py=.venv/bin/python
+mkdir -p results
+for seed in 620601 620602; do
+  "$py" "$p/matched.py" "$seed"
+done
+"$py" "$p/matched_report.py"
+"$py" "$p/arrival.py" --collect
+"$py" "$p/reversal.py" --collect
+for seed in 620601 620602; do
+  "$py" "$p/recurrent.py" "$seed"
+  "$py" "$p/recurrent.py" "$seed" --odour
+  "$py" "$p/recurrent.py" "$seed" --odour --gate
+done
+"$py" "$p/recurrent_report.py"
+"$py" "$p/odour.py"
+"$py" "$p/walk_gate.py"
+"$py" "$p/command_replay.py"
+MPLBACKEND=Agg "$py" "$p/steering_figure.py"
 ```
