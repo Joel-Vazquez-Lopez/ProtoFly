@@ -1,0 +1,7 @@
+# 49zzho · Frozen reward detection on fresh contact seeds
+
+## Plan before seed generation
+
+Repeat the 16 49zzff fork approaches with unchanged weights, geometry, receptor protocol and memory. Require exact original full LB3c spike replay first. Use fresh contact seeds 519101–108 for co and 519201–208 for cs, checking against published seed columns before committing. Within each history restore the same contact state and use one new seed across full, half rate, alternating receptor subsets A and B on each panel, and omission. Save effective counts and timings of the three sources plus the original detector and receptor checks. Verify commanded rates, active receptor responses and matched input totals as in 49zzff. Stop on baseline mismatch. Two low-priority workers, separate cohorts.
+
+Primary rule is weighted arrival sum strictly above 60 before one second (19-tick delay). Keep the 49zzhn three perfect reduced rules as fixed comparators and the late bilateral CB0573 two-spike rule as reference. No refitting. Require ≥7/8 LB3c hits with ≥3/4 per initial reward for each arm and cohort, zero false alarms across all LB3d and omission trials. Report every error, ties, crossing latencies, and 500 ms outcomes separately. Fresh contact noise on reused approaches is not independent behavioral validation. If a failure occurs, distinguish reduced reward responses from control overlap without changing the rule. A pass warrants independent approaches.
