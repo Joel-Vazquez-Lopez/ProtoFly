@@ -22,6 +22,12 @@ A program counts spikes from three cells to update memory. A calibrated reader c
 
 ### Can the fly follow an unpredictable change in reward?
 
+**The fly reached the new odour on the next walk after 16 of 16 hidden switches** in [eight fresh 20-walk histories](docs/49zzhx-fast.md). It returned after all 16 one-visit omissions. The simulation makes negative taste distinguishable from silence. An engineered update uses that difference to discard old evidence after negative taste and let memory decay during an omission.
+
+The fly chose correctly on 137/160 walks overall. A [simple strategy](docs/49zzhy-benchmark.md) that switches only after negative taste scored 139/160 from the same opening choices. This limits what the two-odour result establishes about learning.
+
+#### Earlier reversal tests
+
 **In eight fresh histories the fly returned to the familiar odour 7 of 8 times after one empty patch.** Each history then split in two. Sugar moved in one branch and stayed in the other. In [13 of 16 late comparisons](docs/49zzw-balanced.md) both branches reached their own reward. One history missed both late comparisons, so the test failed its consistency requirement.
 
 ![Contact outcomes before and after the hidden switch](docs/49zzw-contacts.png)

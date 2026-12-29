@@ -70,3 +70,60 @@ def test_opposite_physical_taste():
     compare("hq-walks hq-choices hq-paired hq-gates",[d,q,a,g])
     assert g.passed.all() and a.both.all() and a.received.sum()==3
     assert q[["learned","zero","reversed"]].sum().tolist()==[16,9,0]
+
+
+def test_long_trio_histories():
+    d,a,g = import_module("49zzhr_score").audit(**replay("hr-replay"))
+    compare("hr-walks hr-events hr-gates",[d,a,g])
+    assert g.passed.all() and d.correct.sum()==156
+    assert a.groupby("kind").late.sum().to_dict()=={"omit":16,"switch":15}
+    assert (d.trio==d.received).all() and (d.event=="omit").sum()==16
+
+
+def test_post_switch_omission():
+    d,p,g = import_module("49zzhs_score").audit(**replay("hs-replay"))
+    compare("hs-walks hs-paired hs-gates",[d,p,g])
+    assert not g.passed.any() and g.losses.item()==8 and g.p.item()==2/256
+    assert p.groupby("offset").omission.sum().tolist()==[8,0,8,7]
+
+
+def test_omission_memory_controls():
+    d,s = import_module("49zzht_memory").audit(**replay("ht-replay"))
+    compare("ht-decisions ht-summary",[d,s])
+    assert s.hits.tolist()==[8,0,8,8] and not s.ties.any()
+
+
+def test_taste_presence():
+    d,s,g = import_module("49zzhu_presence").audit()
+    compare("hu-contacts hu-groups hu-gates",[d,s,g])
+    assert g.passed.all() and g.stimulated.item()==256 and g.three_way.item()==144
+
+
+def test_neutral_update():
+    d,p,g = import_module("49zzhv_score").audit(**replay("hv-replay"))
+    compare("hv-walks hv-events hv-gates",[d,p,g])
+    assert g.passed.all() and g.improved.all() and g.p.item()==2/256
+    assert p.returned.sum()==15 and not p.old.any() and p.late.all()
+    assert d.taste_ok.all() and d.correct.sum()==117
+
+
+def test_speed_controls():
+    d,g = import_module("49zzhw_speed").audit(**replay("hw-replay"))
+    compare("hw-choices hw-gates",[d,g])
+    assert len(d)==51 and d.new.all() and g.passed.all()
+    assert g.gain.item()==14 and g.p.item()==2/256
+
+
+def test_fast_switch_walks():
+    d,p,g = import_module("49zzhx_score").audit(**replay("hx-replay"))
+    compare("hx-walks hx-events hx-gates",[d,p,g])
+    assert g.passed.all() and g.improved.all() and g.p.item()==2/256
+    assert p.throughout.all() and not p.old.any() and p.joint.all()
+    assert d.taste_ok.all() and d.correct.sum()==137
+
+
+def test_two_choice_reference():
+    z,s,r = import_module("49zzhy_benchmark").audit()
+    compare("hy-transitions hy-summary hy-errors",[z,s,r])
+    assert s.reference_ok.sum()==136 and s.actual_ok.sum()==134
+    assert z.different.sum()==2 and (r.without_ten>0).all()

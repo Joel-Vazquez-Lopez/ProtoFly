@@ -1,0 +1,17 @@
+history,initial,episode,number,sugar,lag,prior,at,plus1,plus2,plus3,plus4,omit,returned,old,old_margin,margin,joint,throughout,gain
+0,0,7,1,1,2,True,False,True,True,True,True,True,True,False,-0.02616087474468609,0.07417391099902666,True,True,1
+0,0,14,2,0,1,True,False,True,True,True,True,True,True,False,-0.044699318523536175,0.06368693747814233,True,True,1
+1,1,6,1,0,1,True,False,True,True,True,True,True,True,False,-0.08665268021548028,0.04826864357439367,True,True,1
+1,1,16,2,1,2,True,False,True,True,True,True,True,True,False,-0.10153434869706929,0.07376278801812924,True,True,1
+2,0,5,1,1,1,True,False,True,True,True,True,True,True,False,-0.036095956351980846,0.06441434594032566,True,True,1
+2,0,13,2,0,2,True,False,True,True,True,True,True,True,False,-0.05079385361439184,0.03683540485044495,True,True,1
+3,1,8,1,0,1,True,False,True,True,True,True,True,True,False,-0.06439406327519237,0.10902478134904187,True,True,1
+3,1,14,2,1,2,True,False,True,True,True,True,True,True,False,-0.03855254363814749,0.09506577164062548,True,True,1
+4,0,6,1,1,2,True,False,True,True,True,True,True,True,False,-0.058827091390200204,0.07177154736971733,True,True,1
+4,0,15,2,0,1,True,False,True,True,True,True,True,True,False,-0.025546233723120704,0.06944998048114154,True,True,1
+5,1,7,1,0,2,True,False,True,True,True,True,True,True,False,-0.11092278489468566,0.03624765759965648,True,True,1
+5,1,13,2,1,1,True,False,True,True,True,True,True,True,False,-0.03864073690851272,0.07431413742126342,True,True,1
+6,0,8,1,1,1,True,False,True,True,True,True,True,True,False,-0.07596579752051653,0.0473296260854003,True,True,1
+6,0,16,2,0,2,True,False,True,True,True,True,True,True,False,-0.08549302664750531,0.05959226521225072,True,True,1
+7,1,5,1,0,2,True,False,True,True,True,True,True,True,False,-0.02636797541178182,0.08776278467439759,True,True,1
+7,1,15,2,1,1,True,False,True,True,True,True,True,True,False,-0.08297865020014589,0.06016781572643083,True,True,1

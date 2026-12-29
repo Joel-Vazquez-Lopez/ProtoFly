@@ -154,6 +154,10 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzhk · Partial inhibition](49zzhk-inhibition.md), [49zzhl · Alignment](49zzhl-overlap.md) | No constant inhibitory fraction gave selective first crossings. Even ideal alignment with the amplified CB0631 signal reached only 2/48. |
 | [49zzhm · Arrival counts](49zzhm-integral.md), [49zzhn · Subsets](49zzhn-removals.md), [49zzho · Fresh seeds](49zzho-fresh.md) | Three unscaled inputs classified 64/64 rewards and rejected all 80 controls on fresh contact seeds. Four rewards were missed at 500 ms. |
 | [49zzhp · Independent walks](49zzhp-walks.md), [49zzhq · Opposite taste](49zzhq-opposite.md) | With programmed feedback, the fly reached the rewarded odour on the second walk in 16/16 histories under both assignments. The opposite taste reversed every update. |
+| [49zzhr · Long histories](49zzhr-long.md), [49zzhs · Close omissions](49zzhs-collision.md) | Across 192 walks, all 16 switches recovered by +2 and 15/16 isolated omissions were followed by a return. Omitting reward on the first successful post-switch visit reduced immediate returns to 0/8. |
+| [49zzht · Memory](49zzht-memory.md), [49zzhu · Presence](49zzhu-presence.md), [49zzhv · Neutral update](49zzhv-neutral.md) | Distinguishing silent taste receptors from explicit negative taste let memory decay without adding negative evidence. On fresh histories 15/16 returned, versus 0/16 matched old decisions. |
+| [49zzhw · Carry](49zzhw-speed.md), [49zzhx · Rapid switches](49zzhx-fast.md) | Discarding older carry on explicit negative taste gave 16/16 correct first follow-ups and 16/16 returns after close omissions on eight new histories. |
+| [49zzhy · Simple reference](49zzhy-benchmark.md) | A two-choice stay or switch rule matched both scores and made two fewer errors overall. Native reinforcement and ambiguity remain open. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 

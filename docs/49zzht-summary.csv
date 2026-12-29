@@ -1,0 +1,5 @@
+mode,dm1,dm4,hits,ties,passed
+reward,4,4,8,0,True
+omission,0,0,0,0,False
+hold,4,4,8,0,True
+decay,4,4,8,0,True
