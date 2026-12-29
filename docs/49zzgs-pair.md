@@ -1,0 +1,9 @@
+# 49zzgs · Are the two right MBON07 targets enough for the next choice?
+
+## Plan before schedule generation
+
+Use 16 empty-memory histories with 49zzgq balancing, stream 518000 and 32 distinct neural seeds starting at 518101. Check disjointness against published seed columns and commit the schedule before simulation. After a single physical approach and taste contact, compare four episode-two sniff decisions with identical starting trace, seed, order and layout. Allow plasticity at the 12-target baseline (10,788 pairs), the two right MBON07 targets alone (1,355), the other ten (9,433), or nowhere (0). Keep the calibrated reader, two-spike feedback and scaled baseline. Verify every mask, weight, first path, update and score. Replay the original four 49zzgq controls before new trials. Use two low-priority workers on separate histories.
+
+Require every first approach to reach its choice, minimum upright ≥0.8, perfect taste classification and ≥14/16 correct baseline decisions with ≥7/8 per initial reward. For one-step sufficiency require the pair alone to reach ≥14/16, ≥7/8 per initial reward, no more than two fewer correct than baseline and at least four more than no plasticity. Report exact two-sided paired sign-swap p versus no plasticity and require p ≤0.05 for statistical support. Report each group's rewarded-minus-alternative margin, ties and outcomes after rewarded versus unrewarded contacts. For prospective confirmation of 49zzgr require the ten-target control to reduce the baseline margin in ≥12/16 including ≥5/8 per initial reward, positive mean loss and two-sided sign-swap p ≤0.05. Report the two primary p values separately and apply Holm adjustment for joint claims.
+
+If the pair passes behavioral criteria, test it through live reversal histories. If it misses, decompose the changed margins into pair, other MBON and KC contributions. The 16 second decisions do not include a second walk or test native reinforcement.
