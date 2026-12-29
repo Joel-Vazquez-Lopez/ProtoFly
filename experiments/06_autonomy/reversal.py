@@ -8,7 +8,7 @@ from matched import TYPES
 BASE = "docs/phase2-a08-"
 
 
-def collect(targets):
+def collect(targets,base=BASE):
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
     cd = pd.read_csv("data/raw/flywire/connections_princeton.csv.gz")
@@ -21,13 +21,13 @@ def collect(targets):
                     sep="\t",usecols=["root_id","cell_type"]).set_index("root_id")
     e = e.join(a,on="pre_root_id",validate="m:1")
     e["cell_type"] = e.cell_type.fillna("untyped")
-    e.to_csv(BASE+"inputs.csv",index=False)
+    e.to_csv(base+"inputs.csv",index=False)
     for seed in SEEDS:
         with np.load(f"results/a06-{seed}.npz") as f:
             i,t = f["i"],f["t"]
             np.testing.assert_array_equal(f["roots"],roots)
         keep = np.isin(i,e.pre_index)
-        np.savez_compressed(BASE+str(seed)+".npz",i=i[keep],t=t[keep])
+        np.savez_compressed(base+str(seed)+".npz",i=i[keep],t=t[keep])
 
 
 def trace(seed,targets,e,cb,f):

@@ -32,6 +32,8 @@ The six types are DNg75, CB0564, DNae005, DNa11, DNa06 and LAL051. Only their di
 | [A11 · Walking pathway](phase2-a11.md) | Disabling four DNge054 inputs at odour onset increased forward firing. Only one trial repeatedly met the walking start threshold often enough. |
 | [A12 · Continuous gate](phase2-a12.md) | When already walking, the same four-edge intervention sustained correctly directed commands in all four challenges. |
 
+[A13](phase2-a13.md) traced DNg75 upstream and [A14](phase2-a14.md) verified that all 15 stimulated pairs fired in sync on each seed. The first contributing pair projected 22 vs 0 and 25 vs 23 signed contacts to left vs right DNg75. This explains the earliest input difference on this branch. In fixed-input replay the same source type had no effect on the post-drive spike gap.
+
 These brain-only experiments reused two histories across conditions. No lesion has been adopted. The source of the upstream firing asymmetry remains open. The next priority is to separate sustained walking from restarting during odour exposure while preserving sensory steering.
 
 ## Reproduce the checks
@@ -66,9 +68,9 @@ done
 MPLBACKEND=Agg .venv/bin/python "$p/arena_figure.py"
 ```
 
-## Regenerate A06–A12
+## Regenerate A06–A14
 
-Use the A04 input table and local brain environment described above. Run from the repository root. A06 saves the full spike records locally in results. The public archives contain the selected events needed for scoring, with 0.1 ms ticks. For A07 and A08, omit the collect option to use the published inputs. Voltage contributions are in mV relative to rest. A09–A11 archives include command neuron events, with sensory events and target IDs for odour trials. An A12 first off bin of −1 means the command never stopped in that interval.
+Use the A04 input table and local brain environment described above. Run from the repository root. A06 saves the full spike records locally in results. The public archives contain the selected events needed for scoring, with 0.1 ms ticks. For A07, A08 and A13, omit the collect option to use the published inputs. Voltage contributions are in mV relative to rest. A09–A11 archives include command neuron events, with sensory events and target IDs for odour trials. An A12 first off bin of −1 means the command never stopped in that interval.
 
 ```sh
 export PYTHONPATH=src OPENBLAS_NUM_THREADS=1
@@ -90,5 +92,7 @@ done
 "$py" "$p/odour.py"
 "$py" "$p/walk_gate.py"
 "$py" "$p/command_replay.py"
+"$py" "$p/upstream.py" --collect
+"$py" "$p/projection.py"
 MPLBACKEND=Agg "$py" "$p/steering_figure.py"
 ```

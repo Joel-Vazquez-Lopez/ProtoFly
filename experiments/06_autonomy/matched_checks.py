@@ -62,3 +62,18 @@ def test_command_persistence():
     import command_replay
     compare(command_replay.audit(),"a12-summary")
     assert command_replay.replay([3,4,1,2,1,1,3]).tolist()==[False,True,True,True,True,False,False]
+
+
+def test_upstream_replay():
+    import upstream
+    for k,d in zip(["summary","details","effects","rank"],upstream.audit()):
+        compare(d,"a13-"+k)
+
+
+def test_paired_projections():
+    import projection
+    d = projection.audit()
+    compare(d,"a14-summary")
+    assert len(d)==30 and d.exact.all()
+    first = d[d.contributes]
+    assert set(first.seed)==set(matched.SEEDS) and (first.w_l!=first.w_r).all()
