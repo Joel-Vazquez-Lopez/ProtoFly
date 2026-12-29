@@ -1,0 +1,9 @@
+mode,group,hits,dm1,dm4,ties,changed
+original,baseline,16,8,8,0,0
+original,pair,15,7,8,0,0
+original,ten,14,7,7,0,0
+original,none,9,3,6,0,0
+mbon,baseline,13,6,7,0,3
+mbon,pair,13,5,8,0,2
+mbon,ten,13,6,7,0,1
+mbon,none,11,3,8,0,4

@@ -52,14 +52,18 @@ def expanded(two=False,independent=False):
     return d
 
 
-def restriction_tag(independent,complement,freeze_leader,freeze_peer):
+def restriction_tag(independent,complement,freeze_leader,freeze_peer,pair_live=False):
+    if pair_live:
+        assert independent and not (complement or freeze_leader or freeze_peer)
+        return "49zzgt"
     if independent:
         return {(False,False):"49zzgj",(True,False):"49zzgk",
                 (False,True):"49zzgm",(True,True):"49zzgo"}[freeze_leader,freeze_peer]
     return "49zzgh" if complement else "49zzgg"
 
 
-def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False):
+def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False,pair_live=False):
+    assert not pair_live or (independent and restricted)
     assert not freeze_peer or independent
     assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
@@ -67,7 +71,7 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer)
+        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer,pair_live)
         gg = import_module("49zzgg_live")
     d = expanded(two,independent)
     rules = import_module("49zw_omissions")
@@ -77,7 +81,7 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         if dest.exists():
             if restricted:
                 with np.load(dest) as prior_data:
-                    gg.verify(h,prior_data,complement,independent,freeze_leader,freeze_peer)
+                    gg.verify(h,prior_data,complement,independent,freeze_leader,freeze_peer,pair_live)
             continue
         w = np.zeros(5068)
         records,paths,obs,diag,traces,final = [],[],[],[],[],[]
@@ -109,8 +113,8 @@ def simulate(block,edges,trial,outcome,two=False,restricted=False,complement=Fal
         tmp = dest.with_suffix(".partial.npz")
         data = dict(records=records,paths=paths,obs=obs,diag=diag,traces=traces,final=final)
         if restricted:
-            data["mask"] = gg.selected(complement,freeze_leader,freeze_peer)
-            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement,independent,freeze_leader,freeze_peer)
+            data["mask"] = gg.selected(complement,freeze_leader,freeze_peer,pair_live)
+            gg.verify(h,{key:np.asarray(value) for key,value in data.items()},complement,independent,freeze_leader,freeze_peer,pair_live)
         np.savez_compressed(tmp,**data)
         tmp.replace(dest)
 
@@ -183,7 +187,8 @@ def audit(d,p,a,two=False,independent=False):
     return triples,gates,matched
 
 
-def report(two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False):
+def report(two=False,restricted=False,complement=False,independent=False,freeze_leader=False,freeze_peer=False,pair_live=False):
+    assert not pair_live or (independent and restricted)
     assert not freeze_peer or independent
     assert not freeze_leader or independent
     assert not independent or (restricted and not complement)
@@ -191,12 +196,12 @@ def report(two=False,restricted=False,complement=False,independent=False,freeze_
     tag = "49zzcs" if two else "49zzco"
     if restricted:
         assert two
-        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer)
+        tag = restriction_tag(independent,complement,freeze_leader,freeze_peer,pair_live)
     data = {k:[] for k in ["obs","diag","traces","final","records","paths"]}
     for h in range(8):
         with np.load(f"results/exp{tag}_{h}.npz") as r:
             if restricted:
-                import_module("49zzgg_live").verify(h,r,complement,independent,freeze_leader,freeze_peer)
+                import_module("49zzgg_live").verify(h,r,complement,independent,freeze_leader,freeze_peer,pair_live)
             for k in data:
                 data[k].append(r[k])
     a = {k:np.concatenate(v) for k,v in data.items()}

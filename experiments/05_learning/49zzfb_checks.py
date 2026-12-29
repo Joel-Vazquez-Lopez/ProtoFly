@@ -317,3 +317,47 @@ def test_fresh_margins():
     compare("gr-summary gr-terms",[s,z])
     assert s.passed.tolist()==[False,False,True,False,False]
     assert (z.restored>0).all()
+
+
+def test_pair_only_first_choice():
+    gs = import_module("49zzgs_pair")
+    d,s,g = gs.audit(**replay("gs-replay"))
+    compare("gs-trials gs-summary gs-gates",[d,s,g])
+    assert s.hits.tolist()==[16,15,14,9] and g.joint.tolist()==[False,True]
+    assert gs.sign_p(np.ones(16))==2/65536
+
+
+def test_pair_live():
+    z,t,h,s = import_module("49zzgt_reversals").audit()
+    compare("gt-comparison gt-triples gt-histories gt-gates",[z,t,h,s])
+    assert len(z)==156 and len(h)==8
+    assert h.pair.sum()==t[t.offset>=2].joint.sum()
+    assert h.pair.sum()==15 and h.ten.sum()==5
+    assert s.superior.all() and not s.stable.any() and not s.behavior.any()
+
+
+def test_pair_losses():
+    r,s = import_module("49zzgu_losses").audit()
+    compare("gu-events gu-summary",[r,s])
+    assert not s.priority.any() and r.trace_changes.min()>0
+
+
+def test_mbon_only_replay():
+    f,s,c = import_module("49zzgv_reader").audit()
+    compare("gv-first gv-summary gv-changes",[f,s,c])
+    assert s.triples.tolist()==[16,15,5,11,6,4]
+    assert s.passed.tolist()==[True,False,False,False,False,False]
+
+
+def test_pair_pam_inputs():
+    d,s = import_module("49zzgw_pam").audit()
+    compare("gw-partners gw-summary",[d,s])
+    assert s.shared.sum()==53 and not s.firing.any()
+    assert d.loc[d.leader,"input_total"].tolist()==[106,106]
+
+
+def test_common_pam_arrivals():
+    s,g = import_module("49zzgx_arrivals").audit()
+    compare("gx-inputs gx-threshold",[s,g])
+    assert (s.maximum>0).sum()==3 and not g.hits.any()
+    assert not s[["increase","decrease"]].any().any()

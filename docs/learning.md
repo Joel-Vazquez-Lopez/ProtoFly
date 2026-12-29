@@ -142,6 +142,9 @@ activates PAM dopamine neurons, and dopamine changes KC -> MBON synapses.
 | [49zzgm · Other right MBON07](49zzgm-peer.md), [49zzgn · Reader controls](49zzgn-coefficients.md) | The second freeze retained 14/16 late triples versus 8/16 for the first. The paired comparison missed significance (p = 0.15625). Equal reader coefficients left a four-triple gap in fixed replay. |
 | [49zzgo · Joint freeze](49zzgo-joint.md), [49zzgp · First decision](49zzgp-early.md) | Freezing both right MBON07 inputs reduced late triples to 5/16. Neither comparison against a single freeze met its statistical criterion. |
 | [49zzgq · Fresh first contacts](49zzgq-onestep.md), [49zzgr · Decision margins](49zzgr-margins.md) | The early DM1 pattern failed replication. Both freezes together reduced the rewarded odour's score advantage in 15/16 histories in an exploratory analysis. |
+| [49zzgs · First update](49zzgs-pair.md), [49zzgt · Live reversals](49zzgt-reversals.md) | The right MBON07 pair alone scored 15/16 fresh second choices and 15/16 late triples on reused histories. Last stable choices missed the criterion at 6/8. |
+| [49zzgu · First losses](49zzgu-losses.md), [49zzgv · Reader](49zzgv-reader.md) | No group explained enough losses. Removing direct KC totals reduced late triples to 11/16 for 12 targets and 6/16 for the pair in fixed replay. |
+| [49zzgw · Direct PAM partners](49zzgw-pam.md), [49zzgx · Right PAM11](49zzgx-arrivals.md) | All 17 direct PAM partners were silent. Only right LHAD1b5 supplied positive arrivals to the strongest common partner. No peak threshold rejected every control while detecting any LB3c contact. |
 
 ## Balanced histories and downstream tracing · 49zzw–ae
 

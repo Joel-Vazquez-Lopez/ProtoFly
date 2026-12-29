@@ -11,18 +11,19 @@ co = live.co
 TAGS = ["gj","gk","gm","go"]
 
 
-def schedule(freeze=False):
-    rng = np.random.default_rng(517000)
+def schedule(freeze=False,pair_only=False):
+    start = 518000 if pair_only else 517000
+    rng = np.random.default_rng(start)
     rows = []
     for initial in range(2):
         for ep in range(2):
             for j,c in enumerate(rng.permutation(np.tile(np.arange(4),2))):
                 h = 2*j+initial
-                rows.append([h,initial,ep+1,517101+2*h+ep,c//2,c%2])
+                rows.append([h,initial,ep+1,start+101+2*h+ep,c//2,c%2])
     d = pd.DataFrame(rows,columns="history initial episode seed layout first".split()).sort_values(
         ["history","episode"],ignore_index=True)
     assert d.seed.nunique()==32 and d.groupby(["initial","episode","layout","first"]).size().eq(2).all()
-    path = Path("docs/49zzgq-schedule.csv")
+    path = Path("docs/49zzgs-schedule.csv" if pair_only else "docs/49zzgq-schedule.csv")
     if freeze:
         for p in Path("docs").glob("49*-*.csv"):
             if "seed" in pd.read_csv(p,nrows=0).columns:
@@ -33,8 +34,8 @@ def schedule(freeze=False):
     return d
 
 
-def simulate(block,edges,roots,restriction,trial,outcome):
-    d = schedule()
+def simulate(block,edges,roots,restriction,trial,outcome,pair_only=False):
+    d = schedule(pair_only=pair_only)
     rules = import_module("49zw_omissions")
     edges.use_reference = True
     masks = [live.Restriction(edges,roots,False,j in [1,3],j in [2,3]).keep for j in range(4)]
@@ -58,8 +59,16 @@ def simulate(block,edges,roots,restriction,trial,outcome):
                 np.testing.assert_array_equal(obs,f["obs"][1])
                 np.testing.assert_array_equal(diag,f["diag"][1])
         print("Four matched controls passed",flush=True)
+    tag = "gs" if pair_only else "gq"
+    if pair_only:
+        pair = masks[0]&~masks[3]
+        post = roots[np.asarray(edges.syn.j[edges.edges])]
+        np.testing.assert_array_equal(pair,np.isin(post,[live.LEADER,live.PEER]))
+        masks = [masks[0],pair,masks[3],np.zeros_like(pair)]
+        assert [int(m.sum()) for m in masks]==[10788,1355,9433,0]
+        print("Pair test masks verified",flush=True)
     for h in range(block,16,2):
-        dest = Path(f"results/exp49zzgq_{h}.npz")
+        dest = Path(f"results/exp49zz{tag}_{h}.npz")
         r,s = d[d.history==h].itertuples()
         if dest.exists():
             with np.load(dest) as f:
@@ -84,11 +93,12 @@ if __name__=="__main__" and sys.argv[1:]==["--freeze"]:
     print(schedule(True).shape)
 
 
-def collect():
+def collect(pair_only=False):
+    tag = "gs" if pair_only else "gq"
     data = {}
     paths = []
     for h in range(16):
-        with np.load(f"results/exp49zzgq_{h}.npz") as f:
+        with np.load(f"results/exp49zz{tag}_{h}.npz") as f:
             for k in f.files:
                 if k!="path":
                     data.setdefault(k,[]).append(f[k])
@@ -96,9 +106,8 @@ def collect():
     return dict(**{k:np.stack(v) for k,v in data.items()},paths=np.concatenate(paths),lengths=np.array(list(map(len,paths))))
 
 
-def audit(seeds,obs,diag,scores,w,feedback,paths,lengths):
-    from scipy.stats import fisher_exact
-    d = schedule()
+def decisions(seeds,obs,diag,scores,w,feedback,paths,lengths,pair_only=False):
+    d = schedule(pair_only=pair_only)
     np.testing.assert_array_equal(d.seed.to_numpy().reshape(16,2),seeds)
     assert len(lengths)==16 and sum(lengths)==len(paths)
     z = d[d.episode==1].reset_index(drop=True).copy()
@@ -127,9 +136,16 @@ def audit(seeds,obs,diag,scores,w,feedback,paths,lengths):
         v = y[j]-y[1-j]
         np.testing.assert_array_equal(w[h],(1 if row.detected else -1)*(v/max(1.,np.linalg.norm(v))))
     z["next_layout"],z["next_first"] = q.layout,q["first"]
-    for j,key in enumerate(TAGS,1):
+    labels = ["baseline","pair","ten","none"] if pair_only else TAGS
+    for j,key in enumerate(labels,1):
         z[key+"_margin"] = (scores[:,j,1]-scores[:,j,0])*np.where(q["first"]==q.initial,-1,1)
         z[key] = (q["first"]^scores[:,j].argmax(1))==q.initial
+    return z
+
+
+def audit(**data):
+    from scipy.stats import fisher_exact
+    z = decisions(**data)
     z["unique_loss"] = z.gj&z.gk&z.gm&~z.go
     grouped = z.groupby("initial")[TAGS+["unique_loss"]].sum()
     c = grouped.unique_loss.to_numpy()
