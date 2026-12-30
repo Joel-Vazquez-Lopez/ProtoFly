@@ -107,3 +107,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A54](phase2-a54.md) used bilateral receptor spikes to clear stale steering without a cue clock. The sensory rule passed all 11 panel criteria, including 16/16 correct reversals and 14/16 complete body passes. The motor-only alternative failed four criteria. The rule remains experimental pending independent histories with varying cue timing.
 
 [A55](phase2-a55.md) tested A54 on 16 independent histories with 40 irregular reversals. The sensory rule detected every strong transition and improved correct body reversals from 30 to 35. Only 9/16 histories passed all physical checks against a target of 12. Two missed turns had no walking command throughout the cue.
+
+[A56](phase2-a56.md) allowed sustained forward activity to start walking. Complete physical passes rose from 9 to 13 of 16 on the A55 histories. Both zero-walking misses responded to forced walking in isolated diagnostic replays. The candidate still recorded one small correct turn with walking off. Independent validation remains open.

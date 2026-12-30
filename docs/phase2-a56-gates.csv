@@ -1,0 +1,12 @@
+criterion,observed,required,passed
+full,13.0,12.0,True
+reversals,37.0,35.0,True
+left,0.9545454545454546,0.8,True
+right,0.8888888888888888,0.8,True
+mean,0.9166666666666666,0.85,True
+initial,16.0,15.0,True
+upright,16.0,16.0,True
+pause,15.0,15.0,True
+recovery,16.0,15.0,True
+timely,15.0,15.0,True
+speed_ratio,1.1711864034281234,0.9,True

@@ -2,7 +2,11 @@
 
 **Can digital fruit flies invent signals together?** ProtoFly starts with the wiring of a fruit fly brain. The long-term test is whether five flies can learn to coordinate without a shared vocabulary, predefined signals or a language-specific objective.
 
-[Research question](docs/research_question.md) · [Roadmap](docs/roadmap.md) · [Experiment log](docs/learning.md) · [Run locally](#run-locally)
+[Research question](docs/research_question.md) · [Roadmap](docs/roadmap.md) · [Cooperation design](docs/cooperation.md) · [Experiment log](docs/learning.md) · [Run locally](#run-locally)
+
+## Why would the flies communicate?
+
+In the [planned two-fly experiment](docs/cooperation.md), one fly can smell which door leads to food. Only its partner can open a door. Both get food for a correct choice. We will test whether choices depend on information from the partner by blocking interaction and replaying unrelated behaviour. No signal is assigned a meaning in advance.
 
 ## What happens without food or odour?
 
@@ -23,6 +27,8 @@ In [A54 body replays](docs/phase2-a54.md), the simulated fly turned the correct 
 Fourteen replays passed every physical check. One missed the initial right turn and one fell short of the final walking target. The eight neural histories were each replayed in both orders with fixed stimulus timing. The controller received no schedule.
 
 [A55 tested unpredictable changes](docs/phase2-a55.md) in 16 fresh histories. The rule detected every strong switch. The body turned correctly on **35 of 40 reversals**, up from 30 with the original filter. Nine histories passed all physical checks, below the target of 12. These replays used recorded neural activity, so movement could not change what the fly smelled.
+
+[A56](docs/phase2-a56.md) let two consecutive windows of moderate forward activity start walking. On the same histories, complete physical passes rose from 9 to 13 of 16 and correct reversals from 35 to 37 of 40. The rule is hand-set and awaits fresh validation.
 
 ## What one fly can do
 

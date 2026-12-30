@@ -1,0 +1,17 @@
+seed,air_hz,strong_hz,extra_windows,initial,reversal_rate,speed,upright,advance,pause,recovery,stopped,delay,timely,previous,passed
+655001,118,45.14285714285714,9,True,1.0,9.155387220333813,True,True,True,True,True,4,True,False,True
+655002,115,50.71428571428571,0,True,1.0,13.441459946330692,True,True,True,True,True,7,True,True,True
+655003,103,49.743589743589745,10,True,1.0,7.547170189491048,True,True,True,True,True,4,True,False,True
+655004,122,63.2258064516129,1,True,0.5,11.8142965505906,True,True,False,True,False,1,False,False,False
+655005,115,47.199999999999996,0,True,1.0,14.249665346952051,True,True,True,True,True,4,True,True,True
+655006,130,43.0,19,True,0.6666666666666666,10.21248752173498,True,True,True,True,True,9,True,False,False
+655007,90,45.925925925925924,10,True,0.5,13.53049608917909,True,True,True,True,True,7,True,True,False
+655008,119,71.72413793103448,9,True,1.0,14.247234626518527,True,True,True,True,True,4,True,True,True
+655009,135,30.967741935483872,11,True,1.0,10.692855724215471,True,True,True,True,True,4,True,True,True
+655010,126,38.125,2,True,1.0,7.050524137706011,True,True,True,True,True,3,True,True,True
+655011,136,43.63636363636363,3,True,1.0,11.690809733106272,True,True,True,True,True,3,True,False,True
+655012,109,37.5,6,True,1.0,9.243818911134465,True,True,True,True,True,4,True,False,True
+655013,96,45.80645161290323,7,True,1.0,10.702505416976706,True,True,True,True,True,4,True,True,True
+655014,114,42.4390243902439,5,True,1.0,12.353056591201478,True,True,True,True,True,9,True,True,True
+655015,153,25.0,10,True,1.0,8.051846514680452,True,True,True,True,True,8,True,False,True
+655016,117,65.78947368421052,5,True,1.0,13.46684618059784,True,True,True,True,True,5,True,True,True
