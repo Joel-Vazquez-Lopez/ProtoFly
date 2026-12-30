@@ -5,11 +5,13 @@ from matched import groups, SEEDS as ORDERS
 from replication import audit, SEEDS
 
 
-def recount(seed,gain):
+def recount(seed,gain,population=None,sequence="a39"):
     g = groups(ORDERS[(seed-1)%2])
-    with np.load(f"docs/phase2-a39-{seed}-{gain}.npz") as f:
+    tag = sequence if population is None else f"a46-{population}-{sequence}"
+    scope = {None:3395,"ALLN":429,"ALPN":685}[population]
+    with np.load(f"docs/phase2-{tag}-{seed}-{gain}.npz") as f:
         t,r = f["t"],f["root"]
-        assert f["gain"]==gain and f["scope"]==3395 and np.all(np.diff(t)>=0)
+        assert f["gain"]==gain and f["scope"]==scope and np.all(np.diff(t)>=0)
         assert not f["applied"][80:].any()
     def train(root):
         return np.histogram(t[r==root],bins=np.arange(141)*500)[0]
@@ -24,11 +26,15 @@ def recount(seed,gain):
     when = next((k-79 for k in range(80,140) if walking[k]),-1)
     y = np.clip(.4*(l-h),-1,1)
     left,right,weak_r,weak_l = [sum(y[k:k+10]) for k in (30,40,60,70)]
-    if seed%2==0:
+    if (seed%2==0) != (sequence=="a42"):
         left,right,weak_l,weak_r = right,left,weak_r,weak_l
-    return dict(air=sum(walking[10:30]),before=sum(walking[70:80]),first_bin=when,
+    result = dict(air=sum(walking[10:30]),before=sum(walking[70:80]),first_bin=when,
                 post1=sum(walking[80:100]),post2=sum(walking[100:120]),post3=sum(walking[120:]),
                 left=left,right=right,weak_l=weak_l,weak_r=weak_r,final_forward=sum((a+b)[120:]))
+    if population:
+        result["forward"] = result.pop("final_forward")
+        result["cue_walking"] = sum(walking[30:50])
+    return result
 
 
 def test_replication():
@@ -102,3 +108,23 @@ def test_local_adaptation():
             slots.setdefault((row.seed,idx),[]).append(c)
     assert len(slots)==16 and all(len(x)==2 for x in slots.values())
     assert gates.set_index("criterion").loc["weak_slots","observed"]==sum(map(all,slots.values()))
+
+
+def test_populations():
+    from populations import audit as scopes
+    d,gates = scopes()
+    for name,frame in [("summary",d),("gates",gates)]:
+        pd.testing.assert_frame_equal(frame,pd.read_csv(f"docs/phase2-a46-{name}.csv"),check_dtype=False,
+                                      check_exact=False,atol=1e-8,rtol=1e-10)
+    assert len(d)==32 and not d.duplicated(["population","sequence","seed"]).any()
+    for pop,part in d.groupby("population"):
+        weak = {}
+        for row in part.itertuples():
+            v = recount(row.seed,.25,pop,row.sequence)
+            for k,x in v.items():
+                np.testing.assert_allclose(getattr(row,k),x,atol=1e-9)
+            left_first = (row.seed%2==1)==(row.sequence=="a39")
+            correct = [round(v["weak_l"],8)>0,round(v["weak_r"],8)<0]
+            weak[row.seed,row.sequence] = correct[::-1] if left_first else correct
+        total = sum(a and b for seed in SEEDS for a,b in zip(weak[seed,"a39"],weak[seed,"a42"]))
+        assert total==gates[(gates.population==pop)&(gates.criterion=="weak_slots")].observed.item()

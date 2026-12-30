@@ -1,0 +1,13 @@
+criterion,observed,required,passed,population
+timely,1.0,16.0,False,ALLN
+both_orders,0.0,6.0,False,ALLN
+strict_left,0.0,3.0,False,ALLN
+strict_right,0.0,3.0,False,ALLN
+weak_slots,9.0,8.0,True,ALLN
+contrast_retained,0.9551020408163264,0.75,True,ALLN
+timely,13.0,16.0,False,ALPN
+both_orders,0.0,6.0,False,ALPN
+strict_left,0.0,3.0,False,ALPN
+strict_right,0.0,3.0,False,ALPN
+weak_slots,6.0,8.0,False,ALPN
+contrast_retained,1.1571428571428573,0.75,True,ALPN
