@@ -13,20 +13,22 @@ BASE = "docs/phase2-a46-"
 
 
 def path(scope,tag,seed):
+    if scope=="mixed":
+        return Path(f"docs/phase2-a47-{tag}-{seed}-0.25.npz")
     return Path(f"{BASE}{scope}-{tag}-{seed}-0.25.npz")
 
 
-def run(seed):
+def run(seed,scopes=SCOPES):
     assert seed in SEEDS
-    for scope in SCOPES:
+    for scope in scopes:
         for tag in ["a39","a42"]:
             if not path(scope,tag,seed).exists():
                 simulate(seed,[.25],tag,central_class=scope)
 
 
-def audit():
+def audit(scopes=SCOPES):
     full,gates,selected = [],[],{}
-    for scope in SCOPES:
+    for scope in scopes:
         d,m = evaluate(scope)
         for i,row in d.iterrows():
             seed = row.seed
@@ -39,7 +41,8 @@ def audit():
                 d.loc[i,"cue_walking"] = walk(count)[30:50].sum()
         full.append(d.assign(population=scope))
         gates.append(m.assign(population=scope))
-    assert not set(selected["ALLN"]).intersection(selected["ALPN"])
+    if len(scopes)==2:
+        assert not set(selected["ALLN"]).intersection(selected["ALPN"])
     return pd.concat(full,ignore_index=True),pd.concat(gates,ignore_index=True)
 
 

@@ -12,6 +12,8 @@ BASE = "docs/phase2-a45-"
 
 def audit(population=None):
     stem = "a45" if population is None else "a46-"+population
+    if population=="mixed":
+        stem = "a47"
     reference = pd.read_csv("docs/phase2-a39-summary.csv").set_index(["seed","gain"])
     cross = pd.read_csv("docs/phase2-a42-summary.csv").set_index("seed")
     rows = []
@@ -26,8 +28,13 @@ def audit(population=None):
                     assert f["steering_gain"]==.05 and f["scope"]==3395
                     np.testing.assert_array_equal(f["steering_targets"],[r for k in TYPES for r in g[k][0][0]])
                 else:
-                    assert f["population"]==population and f["scope"]=={"ALLN":429,"ALPN":685}[population]
+                    assert f["population"]==population and f["scope"]=={"ALLN":429,"ALPN":685,"mixed":1114}[population]
                     assert len(np.unique(f["selected"]))==f["scope"]
+                    if population=="mixed":
+                        assert f["projection_gain"]==.20
+                        for cls,subset in zip(["ALLN","ALPN"],[slice(429),slice(429,None)]):
+                            with np.load(f"docs/phase2-a46-{cls}-{tag}-{seed}-0.25.npz") as ref:
+                                np.testing.assert_array_equal(f["selected"][subset],ref["selected"])
                 t,r = f["t"],f["root"]
                 tick,_ = generate(seed,int(f["n"]),int(f["nl"]),reverse=rev)
                 np.testing.assert_array_equal(np.bincount(tick//500,minlength=140),f["applied"])

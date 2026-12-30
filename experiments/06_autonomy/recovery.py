@@ -60,8 +60,9 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 assert not set(scope).intersection(index[r] for r in orns)
             if central_class:
                 assert tag in ("a39","a42") and not steering_gain and not trace44
-                scope = [index[r] for r in ann[ann.cell_class==central_class].root_id if r in index]
-                assert len(scope)==len(set(scope))=={"ALLN":429,"ALPN":685}[central_class]
+                classes = ["ALLN","ALPN"] if central_class=="mixed" else [central_class]
+                scope = [index[r] for cls in classes for r in ann[ann.cell_class==cls].root_id if r in index]
+                assert len(scope)==len(set(scope))=={"ALLN":429,"ALPN":685,"mixed":1114}[central_class]
                 assert not set(scope).intersection(index[r] for r in orns)
             upstream = pd.read_csv("docs/phase2-a35-inputs.csv")
             extras = upstream.pre_root_id.unique()
@@ -71,6 +72,13 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
             assert not np.any(n.g_[:]) and not np.any(n.a_[:]) and np.allclose(n.v_[:],-.052)
             n.d_a[scope] = gain*b.mV
             assert np.count_nonzero(n.d_a_[:])==(len(scope) if gain else 0)
+            if central_class=="mixed":
+                assert gain==.25
+                n.d_a[scope[429:]] = .20*b.mV
+                np.testing.assert_allclose(n.d_a_[:][scope],np.repeat([.00025,.00020],[429,685]),rtol=1e-12,atol=0)
+                for cls,subset in zip(classes,[scope[:429],scope[429:]]):
+                    with np.load(f"docs/phase2-a46-{cls}-{tag}-{seed}-{gain}.npz") as f:
+                        np.testing.assert_array_equal(roots[subset],f["selected"])
             if steering_gain:
                 from matched import TYPES
                 assert tag in ("a39","a42") and not trace44
@@ -107,6 +115,9 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                     np.testing.assert_array_equal(extra["applied"],ref["applied"])
                 extra.update(selected=roots[scope],population=central_class)
                 record = f"docs/phase2-a46-{central_class}-{tag}-{seed}-{gain}.npz"
+                if central_class=="mixed":
+                    extra["projection_gain"] = .20
+                    record = f"docs/phase2-a47-{tag}-{seed}-{gain}.npz"
             if trace44:
                 from signal_trace import save_trace
                 with np.load(record) as ref:
