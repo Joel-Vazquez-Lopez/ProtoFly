@@ -1,0 +1,6 @@
+test,gap_share,count,threshold,passed
+residual,0.7819905213270142,16,12,True
+outside,0.0,0,12,False
+inputs,0.21800947867298578,12,12,False
+reproduced,,11,8,True
+rescued,,9,8,True

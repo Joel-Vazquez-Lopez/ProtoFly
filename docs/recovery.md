@@ -95,3 +95,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A48](phase2-a48.md) traced suppression to the forward neurons before the walking gate. Omitting direct DNge054 inhibition of DNg100 in fixed-input replay restored forward activity in 13/16 sequences. The indirect route alone restored 0/16. Steering was held fixed. Natural stopping and navigation with changed inhibition remain untested.
 
 [A49](phase2-a49.md) tested short-term depression of the four direct inhibitory connections in the recurrent brain. Correct steering while walking rose from 15 to 75 of 320 strong windows. Only five runs held the full pause, and no run met the forward restoration criterion. Reject this setting and retain the reference.
+
+[A50](phase2-a50.md) attributed 78% of the strong walking deficit between A48 direct omission and A49 to remaining direct inhibition and 22% to changed external inputs in the specified replay order. Limiting depression to the strong cue preserved later stopping, but used known cue timing and still missed the forward target. No default changes.

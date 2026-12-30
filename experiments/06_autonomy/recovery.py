@@ -26,7 +26,7 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
         c_weights = (c.sign*c.syn_count*.000275).to_numpy()
     if depress:
         from depression import replace_direct
-        assert tag in ("a39","a42") and gains==[.25] and not (trace44 or steering_gain or central_class or trace48)
+        assert tag in ("a39","a42") and gains==[.25] and not (trace44 or steering_gain or central_class)
         direct = replace_direct(n,s,c,c_weights)
     del nd,cd,c
     if gains is None and seed==HELD[0]:
@@ -139,7 +139,8 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                         np.testing.assert_array_equal(v,ref[name])
                 edges = pd.read_csv("docs/phase2-a33-inputs.csv")
                 capture = np.isin(r,np.r_[edges.pre_root_id.unique(),ids[:10]])
-                np.savez_compressed(f"docs/phase2-a48-{tag}-{seed}.npz",root=r[capture],t=t[capture])
+                prefix = "a50" if depress else "a48"
+                np.savez_compressed(f"docs/phase2-{prefix}-{tag}-{seed}.npz",root=r[capture],t=t[capture])
             elif trace44:
                 from signal_trace import save_trace
                 with np.load(record) as ref:

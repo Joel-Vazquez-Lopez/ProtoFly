@@ -1,0 +1,17 @@
+sequence,seed,residual,outside,inputs,gap,failed,reproduced,rescued
+a39,639001,13,0,1,14,True,True,False
+a39,639002,8,0,7,15,False,False,False
+a39,639003,14,0,4,18,True,True,True
+a39,639004,13,0,5,18,True,True,True
+a39,639005,16,0,-13,3,False,False,False
+a39,639006,12,0,3,15,False,False,False
+a39,639007,3,0,4,7,True,True,True
+a39,639008,11,0,-1,10,True,True,True
+a42,639001,8,0,8,16,True,True,False
+a42,639002,10,0,0,10,True,True,True
+a42,639003,16,0,-3,13,False,False,False
+a42,639004,4,0,11,15,True,True,True
+a42,639005,4,0,11,15,True,True,True
+a42,639006,13,0,7,20,True,True,True
+a42,639007,11,0,1,12,False,False,False
+a42,639008,9,0,1,10,True,True,True
