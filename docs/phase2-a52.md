@@ -1,0 +1,9 @@
+# A52 · Do low-count walking commands move the body?
+
+## Plan before analysis or simulation
+
+Use all 16 A51 seven-second spike histories (eight seeds, both orders). Recount 50 ms DNg100 totals, raw DNa02 targets and walking. Verify exact A51 walking, joint steering and pause counts. Split strong-cue walking into ≥4 spikes (start-capable), 2–3 spikes (maintenance only) and <2 (one low window tolerated). Call persistence a substantial contributor if ≥25% of active strong windows have <4 spikes and ≥12/16 histories contain such windows. Compare with pre-cue air. This tests the decoder, not the cellular cause of reduced firing.
+
+Replay all 16 streams through the existing trained NeuroMechFly gait from the same reset and warmup. Compare the original gate against a diagnostic memoryless ≥4-spike gate on each stream (32 runs, two low-priority workers maximum). Keep raw steering, 100 ms filter, binary gait drive, body parameters and sequence timing unchanged. No neural or sensory feedback from body position. Verify 140 command windows, time, turn and finite poses. Use planar thorax increments at 50 ms, projected onto midpoint heading for signed forward progress. Report path length, displacement and signed progress. Test strong-cue yaw separately in each 0.5 s half, positive for left-high, negative for right-high, with no lag correction.
+
+For each original run require minimum sampled upright component ≥0.8, strong forward progress ≥1 mm and ≥50% of positive pre-cue progress, both strong yaw signs correct, path during the last 0.5 s before withdrawal ≤20% of half the pre-cue one-second path, and final second forward progress ≥50% of pre-cue. Require ≥6/8 full passes in each sequence. Report individual failures. Call gate memory mechanically helpful only if strong forward progress exceeds memoryless in ≥12/16 pairs and the median paired gain is ≥0.5 mm. Keep thresholds fixed. No controller change, target, reward or approach claim.
