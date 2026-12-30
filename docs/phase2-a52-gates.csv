@@ -1,0 +1,7 @@
+criterion,observed,required,passed
+held_fraction,0.6067415730337079,0.25,True
+held_runs,16.0,12.0,True
+physical_a39,6.0,6.0,True
+physical_a42,5.0,6.0,False
+gain_runs,16.0,12.0,True
+median_gain_mm,6.980844082238979,0.5,True

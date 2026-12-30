@@ -99,3 +99,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A50](phase2-a50.md) attributed 78% of the strong walking deficit between A48 direct omission and A49 to remaining direct inhibition and 22% to changed external inputs in the specified replay order. Limiting depression to the strong cue preserved later stopping, but used known cue timing and still missed the forward target. No default changes.
 
 [A51](phase2-a51.md) used the previous 50 ms of bilateral receptor activity to regulate the four connections. All 16 runs stopped and restarted on time. Walking with correct direction reached 222/320 strong windows. Only one run restored both walking duration and forward spike count. The hand-set rule failed three gates and remains experimental.
+
+[A52](phase2-a52.md) replayed A51 through the trained body. Keeping walking active below the start threshold added a median 6.98 mm of strong-cue forward progress versus the memoryless control. The original gate passed all physical criteria in 11/16 runs. Four right turns missed. Sensory input was independent of body motion.
