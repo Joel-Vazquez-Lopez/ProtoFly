@@ -16,6 +16,12 @@ An optional motor correction reduced net circling by **84–86%** in two empty-a
 
 [Walking after odour withdrawal](docs/recovery.md) · In eight additional paired tests, walking commands returned within 750 ms with sensory adaptation and stayed off in every untreated control. Six adapted histories passed the joint walking and steering checks. The left-first group fell short of its replication target.
 
+### Can the fly change direction without a cue clock?
+
+In [A54 body replays](docs/phase2-a54.md), the simulated fly turned the correct way after **16 of 16 odour reversals**, up from 13 of 16. A hand-set rule clears the previous steering command when antenna activity reveals a strong new dominant side. The motor neurons determine which way to turn.
+
+Fourteen replays passed every physical check. One missed the initial right turn and one fell short of the final walking target. The eight neural histories were each replayed in both orders with fixed stimulus timing. The controller received no schedule. Testing irregular changes and letting movement affect what the fly smells remain open.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

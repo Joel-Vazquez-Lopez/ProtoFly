@@ -103,3 +103,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A52](phase2-a52.md) replayed A51 through the trained body. Keeping walking active below the start threshold added a median 6.98 mm of strong-cue forward progress versus the memoryless control. The original gate passed all physical criteria in 11/16 runs. Four right turns missed. Sensory input was independent of body motion.
 
 [A53](phase2-a53.md) traced three right-turn misses to leftward filter state carried into the cue. A diagnostic reset rescued three while preserving all 12 previously correct right turns. The fourth had a leftward raw steering command during walking. Neutral steering produced rightward drift in all four. No controller change.
+
+[A54](phase2-a54.md) used bilateral receptor spikes to clear stale steering without a cue clock. The sensory rule passed all 11 panel criteria, including 16/16 correct reversals and 14/16 complete body passes. The motor-only alternative failed four criteria. The rule remains experimental pending independent histories with varying cue timing.

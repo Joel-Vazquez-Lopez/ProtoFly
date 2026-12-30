@@ -31,13 +31,14 @@ def simulate(name,trace=None,modes=MODES,reset_step=None,bypass_step=None):
         rows = []
         for r in d.itertuples():
             if r.step:
-                if r.step==reset_step:
+                if r.step==reset_step or getattr(r,"clear_turn",False):
                     turn = 0.
+                tau = getattr(r,"turn_tau",.1)
                 for _ in range(steps):
                     if bypass_step is not None and r.step>=bypass_step:
                         turn = factor*r.target
                     else:
-                        turn += (factor*r.target-turn)*dt/.1
+                        turn += (factor*r.target-turn)*dt/tau
                     if not r.walking and gait.tau==0:
                         angles,feet = gait.neutral,np.ones(6)
                     else:
