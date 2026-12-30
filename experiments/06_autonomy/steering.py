@@ -12,7 +12,7 @@ MODES = {"original":1,"mirror":-1,"straight":0}
 POSE = ["x","y","z","yaw","up"]
 
 
-def simulate(name,trace=None,modes=MODES):
+def simulate(name,trace=None,modes=MODES,reset_step=None,bypass_step=None):
     from flygym.anatomy import BodySegment
     from flygym.compose import ActuatorType
     from protofly.agents.nmf_gait import build_sim, Gait, _yaw
@@ -31,8 +31,13 @@ def simulate(name,trace=None,modes=MODES):
         rows = []
         for r in d.itertuples():
             if r.step:
+                if r.step==reset_step:
+                    turn = 0.
                 for _ in range(steps):
-                    turn += (factor*r.target-turn)*dt/.1
+                    if bypass_step is not None and r.step>=bypass_step:
+                        turn = factor*r.target
+                    else:
+                        turn += (factor*r.target-turn)*dt/.1
                     if not r.walking and gait.tau==0:
                         angles,feet = gait.neutral,np.ones(6)
                     else:
