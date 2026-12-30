@@ -18,12 +18,13 @@ def schedule(seed):
             (50,60,"gap",0),(60,70,"weak",-first),(70,80,"weak",first),(80,100,"return",0)]
 
 
-def generate(seed,n,nl):
+def generate(seed,n,nl,reverse=False):
     rng = np.random.default_rng(seed)
     t,i = np.where(rng.random((5000,15))<.005)
     trials = []
     for start,end,kind,sign in schedule(seed):
         if sign:
+            sign = -sign if reverse else sign
             mean,delta = (60,40) if kind=="strong" else (50,10)
             hz = mean+sign*delta*np.where(np.arange(n)<nl,1,-1)
             tt,ii = np.where(rng.random(((end-start)*500,n))<hz/10000)

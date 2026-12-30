@@ -58,3 +58,30 @@ def test_diagnostics():
     for name,d in zip(["failures","cues","windows"],diagnostics()):
         pd.testing.assert_frame_equal(d,pd.read_csv(f"docs/phase2-a40-{name}.csv"),check_dtype=False,
                                       check_exact=False,atol=1e-8,rtol=1e-10)
+
+
+def test_central():
+    from central_report import audit as central_audit
+    d,_ = central_audit()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/phase2-a41-summary.csv"),check_dtype=False,
+                                  check_exact=False,atol=1e-8,rtol=1e-10)
+
+
+def test_crossover():
+    from crossover_report import audit as crossover_audit
+    d,_,_ = crossover_audit()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/phase2-a42-summary.csv"),check_dtype=False,
+                                  check_exact=False,atol=1e-8,rtol=1e-10)
+
+
+def test_paired_signal():
+    from paired_signal import audit as paired
+    pd.testing.assert_frame_equal(paired(),pd.read_csv("docs/phase2-a43-summary.csv"),check_dtype=False,
+                                  check_exact=False,atol=1e-8,rtol=1e-10)
+
+
+def test_lateral_trace():
+    from signal_report import audit as lateral
+    for name,d in zip(["rates","paired"],lateral()):
+        pd.testing.assert_frame_equal(d,pd.read_csv(f"docs/phase2-a44-{name}.csv"),check_dtype=False,
+                                      check_exact=False,atol=1e-8,rtol=1e-10)

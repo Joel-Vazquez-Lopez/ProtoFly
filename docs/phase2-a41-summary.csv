@@ -1,0 +1,9 @@
+seed,air,before,first_bin,post1,post2,post3,restart,gain,left,right,ge,be,cb,steering,events_equal,pooled_equal,weak_l,weak_r,ratio,improvement,antenna_mismatch,delta_walk,delta_contrast,strict,weak_correct,resumed
+639001,19,0,15,6,16,15,False,0.25,8.8,-5.6,0,23,13,True,True,True,2.0,-5.6000000000000005,1.4693877551020407,15.0,0.0,0.0,0.0,False,True,True
+639002,20,0,3,18,18,20,True,0.25,6.2,-5.2,0,30,4,True,True,True,6.4,2.2,0.8769230769230769,20.0,0.0,0.0,0.0,True,False,True
+639003,18,0,1,19,18,20,True,0.25,1.4000000000000001,-5.800000000000001,0,19,10,True,True,True,2.4,-2.2,0.43902439024390255,20.0,0.0,0.0,0.0,False,True,True
+639004,20,0,9,11,19,17,True,0.25,6.2,-5.6,0,26,12,True,True,True,3.0,-6.0,,17.0,0.0,0.0,0.0,True,True,True
+639005,20,0,5,12,20,19,True,0.25,9.0,-6.800000000000001,0,26,11,True,True,True,5.3999999999999995,0.6,1.6458333333333335,19.0,0.0,0.0,0.0,True,False,True
+639006,19,0,4,17,20,17,True,0.25,6.6,-6.199999999999999,0,29,6,True,True,True,9.0,-6.0,1.3333333333333333,17.0,0.0,0.0,0.0,True,True,True
+639007,20,0,5,16,18,20,True,0.25,9.4,-5.8,0,26,10,True,True,True,6.0,2.0,1.0857142857142856,20.0,0.0,0.0,0.0,True,False,True
+639008,20,0,15,6,15,20,True,0.25,8.0,-7.3999999999999995,0,27,11,True,True,True,4.0,-1.3999999999999997,2.2647058823529407,20.0,0.0,0.0,-1.7763568394002505e-15,True,True,True

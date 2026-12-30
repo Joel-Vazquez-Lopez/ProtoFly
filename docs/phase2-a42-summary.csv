@@ -1,0 +1,9 @@
+seed,air,before,first_bin,post1,post2,post3,restart,left,right,weak_l,weak_r,original_contrast,reversed_contrast,left_first_minus_right_first,original_final,original_ok,reversed_ok,weak_ok,both
+639001,19,0,4,15,19,16,True,5.8,-2.6,2.4,3.0,14.4,8.4,6.0,15,False,True,False,False
+639002,20,0,7,12,20,20,True,9.6,-5.2,7.2,7.8,11.4,14.8,3.4000000000000004,20,True,True,False,True
+639003,18,0,17,4,20,19,True,7.6,-6.2,-5.4,-4.2,7.200000000000001,13.8,-6.6,20,True,True,False,True
+639004,20,0,4,15,17,20,True,8.4,-5.0,8.0,1.2,11.8,13.4,1.5999999999999996,17,True,True,False,True
+639005,20,0,3,8,17,18,True,-2.0,-4.8,1.6,-0.8,15.8,2.8,13.0,19,True,False,True,False
+639006,19,0,3,15,20,13,False,8.0,-8.4,1.8,3.4,12.799999999999999,16.4,3.5999999999999996,17,True,False,False,False
+639007,20,0,3,12,19,20,True,7.0,-3.0,8.4,1.6,15.2,10.0,5.199999999999999,20,True,True,False,True
+639008,20,0,7,14,19,18,True,8.8,-3.6,7.6,3.8,15.4,12.4,-3.0,20,True,True,False,True

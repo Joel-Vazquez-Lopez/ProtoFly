@@ -14,7 +14,7 @@ An optional motor correction reduced net circling by **84–86%** in two empty-a
 
 [See the paths, neural activity and steering tests](docs/autonomy.md)
 
-[Walking after odour withdrawal](docs/recovery.md) · With sensory adaptation, two fresh histories restarted within 250 ms. Body replays confirmed movement. Walking duration and steering still failed separate checks.
+[Walking after odour withdrawal](docs/recovery.md) · In eight additional paired tests, walking commands returned within 750 ms with sensory adaptation and stayed off in every untreated control. Six adapted histories passed the joint walking and steering checks. The left-first group fell short of its replication target.
 
 ## What one fly can do
 

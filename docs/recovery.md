@@ -6,6 +6,14 @@
 
 The experiment used a 500 ms walking stimulus at startup, strong and weak odour pulses in opposite orders, then three seconds of air. The candidate adds continuous spike-frequency adaptation to the model’s 3,395 olfactory, antennal lobe projection and local neurons. Each spike adds 0.25 mV to a subtractive drive that decays with a one-second time constant. These are experimental parameters. No connections were removed, no state was reset at odour offset and no stored spike train or new drive initiated the restart. The default model is unchanged.
 
+## Eight additional paired histories
+
+[The A39 replication](phase2-a39.md) found that **all eight adapted histories restarted within 750 ms** after confirmed stopping. None of the eight untreated controls restarted. All strong left and right cues had the correct sign in the adapted histories. Six histories met the joint criteria. This missed the prespecified requirement of three or more successes in each order, with two left-first and four right-first.
+
+![Walking and strong odour steering on all eight paired histories](phase2-replication.png)
+
+[The A40 timing analysis](phase2-a40.md) found two separate failures. One walking bout fell one window short of the persistence threshold. In a different history a left cue elicited a correct initial response but the sign reversed within the cue. Only 11 of 160 strong-cue windows had an active walking command. These are neural measurements. The physical runs above used different histories.
+
 ## Why walking stopped
 
 ![Unmodified sensory and motor time courses](phase2-recovery.png)
@@ -45,3 +53,35 @@ MPLBACKEND=Agg "$py" "$p/restart_figure.py"
 ```
 
 Spike ticks are 0.1 ms. The first restart bin counts 50 ms windows from offset, with −1 for no restart. Body archive columns match A03. Candidate output is scored independently of the unmodified references.
+
+## Replication and diagnostic controls
+
+The A39 reference uses 0.25 mV adaptation in 3,395 sensory cells. [A41](phase2-a41.md) restricted adaptation to the 1,114 central ALPN and ALLN cells. Recorded events were identical to the A39 adapted histories. [A42](phase2-a42.md) held the initial history fixed and swapped the high side throughout each cue sequence. All eight restarted again, but only five histories met both timing and strong-direction requirements under both sequences. [A43](phase2-a43.md) separated common steering bias from loss of directional ordering. Of 16 paired weak-cue comparisons, six produced both correct signs, seven had a directional difference masked by an offset and three reversed the expected ordering.
+
+These are reused histories, not extra independent samples. Control and adapted trajectories share input pulses. The weak-odour comparisons are exploratory. Each trial follows its own preceding cue sequence.
+
+### Regenerate A39–A44
+
+Use the repository root and the same environments and upstream records described above. The A39 runner skips seeds with both files present. The signal trace checks the previous histories before writing its own smaller archives. The recorded analyses can also run without new simulations using the last test command.
+
+```sh
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1
+p=experiments/06_autonomy
+py=.venv/bin/python
+for seed in 639001 639002 639003 639004 639005 639006 639007 639008; do
+  "$py" "$p/replication.py" "$seed"
+  "$py" "$p/central.py" "$seed"
+  "$py" "$p/crossover.py" "$seed"
+done
+"$py" "$p/replication.py" score
+"$py" "$p/diagnose.py"
+MPLBACKEND=Agg "$py" "$p/replication_figure.py"
+"$py" "$p/central_report.py"
+"$py" "$p/crossover_report.py"
+"$py" "$p/paired_signal.py"
+for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
+"$py" "$p/signal_report.py"
+"$py" -m pytest -q "$p/replication_checks.py"
+```
+
+[A44](phase2-a44.md) repeated the three reversed comparisons with additional recordings. Left-high versus right-high ordering remained positive in the antennal and projection neuron populations. In two cases the six steering sources already showed reversed ordering. In the third case the ordering changed sign when the motor command was clipped. No individual omission restored both signs on these paired trials. This locates several failure points without showing a unique cause.

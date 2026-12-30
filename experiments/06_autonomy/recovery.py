@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34"):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -22,7 +22,7 @@ def simulate(seed,gains=None,tag="a34"):
     mask = c.post_root_id.isin(GE+BE)&(c.sign!=0)
     edges = c[mask].copy()
     edges["weight_v"] = s.w_[np.flatnonzero(mask)]
-    if tag in ("a37","a39"):
+    if tag in ("a37","a39","a41","a42"):
         c_weights = (c.sign*c.syn_count*.000275).to_numpy()
     del nd,cd,c
     if gains is None and seed==HELD[0]:
@@ -30,16 +30,16 @@ def simulate(seed,gains=None,tag="a34"):
         ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_type"]).set_index("root_id")
         edges["source"] = edges.pre_root_id.map(ann.cell_type).fillna("untyped")
         edges.to_csv(BASE+"inputs.csv",index=False)
-    order = SEEDS[(seed-639001)%2] if tag=="a39" else SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
+    order = SEEDS[(seed-639001)%2] if tag in ("a39","a41","a42") else SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
     orns,nl = population(roots)
-    tick,stream = generate(seed,len(orns),nl)
+    tick,stream = generate(seed,len(orns),nl,reverse=tag=="a42")
     assert tick.max()<40000
     stim = b.SpikeGeneratorGroup(15+len(orns),stream,tick*.1*b.ms,sorted=True)
     links = b.Synapses(stim,n,on_pre="v_post += 68.75*mV")
     targets = np.r_[pairs(order).ravel(),orns]
     links.connect(i=np.r_[np.repeat(np.arange(15),2),15+np.arange(len(orns))],j=np.searchsorted(roots,targets))
     np.testing.assert_array_equal(roots[links.j[:]],targets)
-    if tag in ("a37","a39"):
+    if tag in ("a37","a39","a41","a42"):
         np.testing.assert_allclose(s.w_[:],c_weights,rtol=0,atol=1e-14)
         del c_weights
     spikes,pulses = b.SpikeMonitor(n),b.SpikeMonitor(stim)
@@ -48,12 +48,16 @@ def simulate(seed,gains=None,tag="a34"):
         from adapt_screen import CB
         extras = np.array([],dtype=np.int64)
         scope = [index[r] for r in CB+GE]
-        if tag in ("a36","a37","a39"):
+        if tag in ("a36","a37","a39","a41","a42"):
             path = "../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
             ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_class"])
             scope = [index[r] for r in ann[ann.cell_class.isin(["olfactory","ALPN","ALLN"])].root_id if r in index]
             assert ann.cell_class.isin(["olfactory","ALPN","ALLN"]).sum()==3396
             assert len(set(scope))==len(scope)==3395
+            if tag=="a41":
+                scope = [index[r] for r in ann[ann.cell_class.isin(["ALPN","ALLN"])].root_id if r in index]
+                assert len(scope)==len(set(scope))==1114
+                assert not set(scope).intersection(index[r] for r in orns)
             upstream = pd.read_csv("docs/phase2-a35-inputs.csv")
             extras = upstream.pre_root_id.unique()
         net.store()
@@ -62,6 +66,14 @@ def simulate(seed,gains=None,tag="a34"):
             assert not np.any(n.g_[:]) and not np.any(n.a_[:]) and np.allclose(n.v_[:],-.052)
             n.d_a[scope] = gain*b.mV
             assert np.count_nonzero(n.d_a_[:])==(len(scope) if gain else 0)
+            if steering_gain:
+                from matched import TYPES
+                assert tag in ("a39","a42") and not trace44
+                g = groups(order)
+                extra_indices = [index[r] for k in TYPES for r in g[k][0][0]]
+                assert len(set(extra_indices))==12 and not set(extra_indices).intersection(scope)
+                n.d_a[extra_indices] = steering_gain*b.mV
+                assert np.count_nonzero(n.d_a_[:])==3407
             net.run(7*b.second,namespace={})
             np.testing.assert_array_equal(pulses.i[:],stream)
             np.testing.assert_array_equal(np.rint(pulses.t[:]/b.defaultclock.dt),tick)
@@ -75,10 +87,25 @@ def simulate(seed,gains=None,tag="a34"):
             ids = np.r_[g["DNa02"][0][0],g["DNg100"][0][0],GE,BE,CB,extras]
             keep = np.isin(r,ids)
             extra = {}
-            if tag in ("a37","a39"):
+            if tag in ("a37","a39","a41","a42"):
                 extra = dict(pooled=np.bincount(t[np.isin(r,orns)]//500,minlength=140),n=len(orns),nl=nl,
                              applied=np.bincount(tick//500,minlength=140),scope=len(scope))
-            np.savez_compressed(f"docs/phase2-{tag}-{seed}-{gain}.npz",root=r[keep],t=t[keep],gain=gain,**extra)
+            record = f"docs/phase2-{tag}-{seed}-{gain}.npz"
+            if steering_gain:
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(extra["applied"],ref["applied"])
+                extra.update(steering_gain=steering_gain,steering_targets=roots[extra_indices])
+                record = f"docs/phase2-a45-{tag}-{seed}-{gain}.npz"
+            if trace44:
+                from signal_trace import save_trace
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(r[keep],ref["root"])
+                    np.testing.assert_array_equal(t[keep],ref["t"])
+                    for name,v in extra.items():
+                        np.testing.assert_array_equal(v,ref[name])
+                save_trace(seed,tag,roots,r,t,orns,nl,g)
+            else:
+                np.savez_compressed(record,root=r[keep],t=t[keep],gain=gain,**extra)
             print(seed,gain,len(t),flush=True)
         return
     net.run(7*b.second,namespace={})
