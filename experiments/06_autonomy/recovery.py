@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -118,7 +118,17 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 if central_class=="mixed":
                     extra["projection_gain"] = .20
                     record = f"docs/phase2-a47-{tag}-{seed}-{gain}.npz"
-            if trace44:
+            if trace48:
+                assert tag in ("a39","a42") and not (trace44 or steering_gain or central_class)
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(r[keep],ref["root"])
+                    np.testing.assert_array_equal(t[keep],ref["t"])
+                    for name,v in extra.items():
+                        np.testing.assert_array_equal(v,ref[name])
+                edges = pd.read_csv("docs/phase2-a33-inputs.csv")
+                capture = np.isin(r,np.r_[edges.pre_root_id.unique(),ids[:10]])
+                np.savez_compressed(f"docs/phase2-a48-{tag}-{seed}.npz",root=r[capture],t=t[capture])
+            elif trace44:
                 from signal_trace import save_trace
                 with np.load(record) as ref:
                     np.testing.assert_array_equal(r[keep],ref["root"])
