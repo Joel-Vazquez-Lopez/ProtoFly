@@ -1,0 +1,60 @@
+"""Recompute the A39 decision from event times without the primary scoring helpers."""
+import numpy as np
+import pandas as pd
+from matched import groups, SEEDS as ORDERS
+from replication import audit, SEEDS
+
+
+def recount(seed,gain):
+    g = groups(ORDERS[(seed-1)%2])
+    with np.load(f"docs/phase2-a39-{seed}-{gain}.npz") as f:
+        t,r = f["t"],f["root"]
+        assert f["gain"]==gain and f["scope"]==3395 and np.all(np.diff(t)>=0)
+        assert not f["applied"][80:].any()
+    def train(root):
+        return np.histogram(t[r==root],bins=np.arange(141)*500)[0]
+    a,b = map(train,g["DNg100"][0][0])
+    l,h = map(train,g["DNa02"][0][0])
+    walking = np.zeros(140,dtype=bool)
+    for k,n in enumerate(a+b):
+        if n>=4:
+            walking[k] = True
+        elif k and walking[k-1]:
+            walking[k] = n>=2 or a[k-1]+b[k-1]>=2
+    when = next((k-79 for k in range(80,140) if walking[k]),-1)
+    y = np.clip(.4*(l-h),-1,1)
+    left,right,weak_r,weak_l = [sum(y[k:k+10]) for k in (30,40,60,70)]
+    if seed%2==0:
+        left,right,weak_l,weak_r = right,left,weak_r,weak_l
+    return dict(air=sum(walking[10:30]),before=sum(walking[70:80]),first_bin=when,
+                post1=sum(walking[80:100]),post2=sum(walking[100:120]),post3=sum(walking[120:]),
+                left=left,right=right,weak_l=weak_l,weak_r=weak_r,final_forward=sum((a+b)[120:]))
+
+
+def test_replication():
+    d,result = audit()
+    pd.testing.assert_frame_equal(d,pd.read_csv("docs/phase2-a39-summary.csv"),check_dtype=False,
+                                  check_exact=False,atol=1e-8,rtol=1e-10)
+    passes = [0,0]
+    for seed in SEEDS:
+        for gain in [0,.25]:
+            v = recount(seed,gain)
+            row = d[(d.seed==seed)&(d.gain==gain)].iloc[0]
+            for k,x in v.items():
+                np.testing.assert_allclose(row[k],x,atol=1e-9)
+            if not gain:
+                ref = v
+        control = ref["left"]-ref["right"]
+        ok = (v["air"]>=12 and v["before"]==0 and 1<=v["first_bin"]<=20 and v["post3"]>=16
+              and v["post3"]>=ref["post3"]+10 and v["left"]>0>v["right"]
+              and (control<=0 or v["left"]-v["right"]>=.75*control))
+        assert ok==row.strict
+        passes[seed%2] += int(ok)
+    assert result==(sum(passes)>=6 and min(passes)>=3)
+
+
+def test_diagnostics():
+    from diagnose import diagnostics
+    for name,d in zip(["failures","cues","windows"],diagnostics()):
+        pd.testing.assert_frame_equal(d,pd.read_csv(f"docs/phase2-a40-{name}.csv"),check_dtype=False,
+                                      check_exact=False,atol=1e-8,rtol=1e-10)
