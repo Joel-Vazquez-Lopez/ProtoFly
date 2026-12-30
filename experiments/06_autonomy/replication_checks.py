@@ -8,7 +8,9 @@ from replication import audit, SEEDS
 def recount(seed,gain,population=None,sequence="a39"):
     g = groups(ORDERS[(seed-1)%2])
     tag = sequence if population is None else f"a46-{population}-{sequence}"
-    scope = {None:3395,"ALLN":429,"ALPN":685}[population]
+    if population=="mixed":
+        tag = f"a47-{sequence}"
+    scope = {None:3395,"ALLN":429,"ALPN":685,"mixed":1114}[population]
     with np.load(f"docs/phase2-{tag}-{seed}-{gain}.npz") as f:
         t,r = f["t"],f["root"]
         assert f["gain"]==gain and f["scope"]==scope and np.all(np.diff(t)>=0)
@@ -111,12 +113,20 @@ def test_local_adaptation():
 
 
 def test_populations():
+    check_scopes("a46",["ALLN","ALPN"])
+
+
+def test_mixed():
+    check_scopes("a47",["mixed"])
+
+
+def check_scopes(tag,names):
     from populations import audit as scopes
-    d,gates = scopes()
+    d,gates = scopes(names)
     for name,frame in [("summary",d),("gates",gates)]:
-        pd.testing.assert_frame_equal(frame,pd.read_csv(f"docs/phase2-a46-{name}.csv"),check_dtype=False,
+        pd.testing.assert_frame_equal(frame,pd.read_csv(f"docs/phase2-{tag}-{name}.csv"),check_dtype=False,
                                       check_exact=False,atol=1e-8,rtol=1e-10)
-    assert len(d)==32 and not d.duplicated(["population","sequence","seed"]).any()
+    assert len(d)==16*len(names) and not d.duplicated(["population","sequence","seed"]).any()
     for pop,part in d.groupby("population"):
         weak = {}
         for row in part.itertuples():

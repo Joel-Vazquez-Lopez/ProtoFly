@@ -1,0 +1,7 @@
+criterion,observed,required,passed,population
+timely,15.0,16.0,False,mixed
+both_orders,6.0,6.0,True,mixed
+strict_left,3.0,3.0,True,mixed
+strict_right,3.0,3.0,True,mixed
+weak_slots,6.0,8.0,False,mixed
+contrast_retained,1.2061224489795916,0.75,True,mixed

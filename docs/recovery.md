@@ -89,3 +89,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A45](phase2-a45.md) added mild adaptation to the twelve steering sources. All 16 sequences restarted, but only five of sixteen paired weak comparisons were correct. The candidate failed. A39 remains the reference. For A45 run local_adapt.py once for each A39 seed, followed by local_report.py under the same environment.
 
 [A46](phase2-a46.md) separated the two central populations. Projection adaptation alone often gave early restarts but never sustained the required final walking. Local adaptation alone gave better weak direction but only one timely restart. Neither passes. [A47](phase2-a47.md) tests the two together at different gains.
+
+[A47 results](phase2-a47.md) reached 3/4 strict passes in each original order and preserved both strong steering signs on every run. One restart was late and paired weak direction stayed at 6/16. The candidate failed. Only 27/320 strong-cue windows showed walking. The next diagnostic is to trace the loss of walking during the strong cue. No default changes.
