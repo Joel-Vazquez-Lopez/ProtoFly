@@ -1,0 +1,13 @@
+# A55 · Unpredictable odour changes in independent histories
+
+## Plan before schedule generation, simulation or analysis
+
+Freeze the A51 recurrent brain, A52 original steering and A54 sensory controller. Use 16 fresh seven-second simulations from rest, seeds 655001–655016 inclusive. No neural history is reused between trials. Pair both body controllers on each recording. Split each seed into independent NumPy SeedSequence child streams for schedule, initial drive and receptor stimulation. Alternate the two existing BPN pairings. At most two low-priority workers. Keep every seed and publish every schedule. No tuning or default changes.
+
+Draw uniformly in 50 ms windows. Start strong odour at window 20–27, with random first side, then three or four consecutive strong epochs, each independently 8–12 windows long. Reverse dominant side at each boundary. Independently choose high/low Hz from (90,30), (100,20), (110,10) each epoch. After 3–6 windows of air present two 10-window weak epochs (60,40 Hz) in random order. Leave the remaining time unstimulated. Initial walking stimulus unchanged. Verify exact pulse streams, receptor sides, causal A51 weights, 140 windows, finite poses and independently reconstructed steering. Neither controller receives schedule information. Compare raw body yaw within each strong epoch with no lag correction. Count the initial choice separately from subsequent reversals. Report per-side and per-history results, ≥0.05 rad margins, missed or extra triggers and paired changes. The independent unit is the history.
+
+### Pass criteria
+
+Require all of the following for the sensory candidate. At least 85% correct reversals averaged equally across histories, ≥80% pooled in each direction, ≥12/16 histories with every reversal correct, ≥14/16 correct initial turns, and a mean paired reversal gain of at least five percentage points over the original filter. Require ≥15/16 histories with triggers exactly at every strong onset or switch and nowhere else. Require all upright (minimum sampled up ≥0.8), ≥15/16 physical pauses and ≥15/16 final recoveries. Require ≥12/16 full physical passes and median strong forward speed ≥90% of the original median.
+
+For a full pass require upright, all strong turn signs, positive forward speed in the one second before strong onset, strong mean forward speed ≥1 mm/s and ≥50% of that baseline, final 500 ms before weak offset path ≤10% of baseline one-second path, and final second forward speed ≥50% of baseline. Use A52 midpoint heading throughout. Separately report confirmed neural stops and timely restarts using A49 criteria aligned to weak offset. No body-to-brain feedback or autonomous approach claim.
