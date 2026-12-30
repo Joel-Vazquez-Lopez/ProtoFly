@@ -1,6 +1,6 @@
 # Roadmap and status
 
-Last updated 29 December 2026.
+Last updated 30 December 2026.
 
 | # | Step | Status |
 |---|---|---|
@@ -13,7 +13,7 @@ Last updated 29 December 2026.
 
 ## Spontaneous behaviour
 
-[Autonomy tests A01–A14](autonomy.md) show persistent activity after brief stimulation and a strong left steering bias. The intact model stays silent from rest. The imbalance persists with matched input. Removing six steering inputs per side also weakens odour discrimination. [A15–A31](balance.md) reduced circling with an optional decoder. Next trace persistent DNge054 inhibition and missing DNbe003 excitation after odour ends. The intact fly still fails to restart reliably. Keep the learned-choice benchmark separate until spontaneous starts, pauses and steering are characterized.
+[Autonomy tests A01–A14](autonomy.md) show persistent activity after brief stimulation and a strong left steering bias. The intact model stays silent from rest. The imbalance persists with matched input. Removing six steering inputs per side also weakens odour discrimination. [A15–A31](balance.md) reduced circling with an optional decoder. [A32–A38](recovery.md) traced persistent inhibition and demonstrated restarts with a candidate sensory adaptation rule. Validate reliability across more independent histories and test steering during recovery. Keep the learned-choice benchmark separate until spontaneous starts, pauses and steering are characterized.
 
 ## Where step 3 stands
 

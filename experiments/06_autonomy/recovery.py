@@ -7,6 +7,7 @@ from forward_trace import GE
 from command_replay import replay as walk
 
 BE = [720575940628627867,720575940617917396]
+FRESH37 = [637001,637002]
 CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
@@ -21,13 +22,15 @@ def simulate(seed,gains=None,tag="a34"):
     mask = c.post_root_id.isin(GE+BE)&(c.sign!=0)
     edges = c[mask].copy()
     edges["weight_v"] = s.w_[np.flatnonzero(mask)]
+    if tag=="a37":
+        c_weights = (c.sign*c.syn_count*.000275).to_numpy()
     del nd,cd,c
     if gains is None and seed==HELD[0]:
         path = "../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
         ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_type"]).set_index("root_id")
         edges["source"] = edges.pre_root_id.map(ann.cell_type).fillna("untyped")
         edges.to_csv(BASE+"inputs.csv",index=False)
-    order = SEEDS[HELD.index(seed)]
+    order = SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
     orns,nl = population(roots)
     tick,stream = generate(seed,len(orns),nl)
     assert tick.max()<40000
@@ -36,13 +39,16 @@ def simulate(seed,gains=None,tag="a34"):
     targets = np.r_[pairs(order).ravel(),orns]
     links.connect(i=np.r_[np.repeat(np.arange(15),2),15+np.arange(len(orns))],j=np.searchsorted(roots,targets))
     np.testing.assert_array_equal(roots[links.j[:]],targets)
+    if tag=="a37":
+        np.testing.assert_allclose(s.w_[:],c_weights,rtol=0,atol=1e-14)
+        del c_weights
     spikes,pulses = b.SpikeMonitor(n),b.SpikeMonitor(stim)
     net = b.Network(n,s,stim,links,spikes,pulses)
     if gains is not None:
         from adapt_screen import CB
         extras = np.array([],dtype=np.int64)
         scope = [index[r] for r in CB+GE]
-        if tag=="a36":
+        if tag in ("a36","a37"):
             path = "../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
             ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_class"])
             scope = [index[r] for r in ann[ann.cell_class.isin(["olfactory","ALPN","ALLN"])].root_id if r in index]
@@ -53,6 +59,7 @@ def simulate(seed,gains=None,tag="a34"):
         net.store()
         for gain in gains:
             net.restore()
+            assert not np.any(n.g_[:]) and not np.any(n.a_[:]) and np.allclose(n.v_[:],-.052)
             n.d_a[scope] = gain*b.mV
             assert np.count_nonzero(n.d_a_[:])==(len(scope) if gain else 0)
             net.run(7*b.second,namespace={})
@@ -60,14 +67,18 @@ def simulate(seed,gains=None,tag="a34"):
             np.testing.assert_array_equal(np.rint(pulses.t[:]/b.defaultclock.dt),tick)
             r = roots[spikes.i[:]]
             t = np.rint(spikes.t[:]/b.defaultclock.dt).astype(int)
-            if not gain:
+            if not gain and tag=="a34":
                 with np.load(f"results/a32-{seed}.npz") as f:
                     np.testing.assert_array_equal(f["i"],spikes.i[:])
                     np.testing.assert_array_equal(f["t"],t)
             g = groups(order)
             ids = np.r_[g["DNa02"][0][0],g["DNg100"][0][0],GE,BE,CB,extras]
             keep = np.isin(r,ids)
-            np.savez_compressed(f"docs/phase2-{tag}-{seed}-{gain}.npz",root=r[keep],t=t[keep],gain=gain)
+            extra = {}
+            if tag=="a37":
+                extra = dict(pooled=np.bincount(t[np.isin(r,orns)]//500,minlength=140),n=len(orns),nl=nl,
+                             applied=np.bincount(tick//500,minlength=140),scope=len(scope))
+            np.savez_compressed(f"docs/phase2-{tag}-{seed}-{gain}.npz",root=r[keep],t=t[keep],gain=gain,**extra)
             print(seed,gain,len(t),flush=True)
         return
     net.run(7*b.second,namespace={})
@@ -87,7 +98,9 @@ def simulate(seed,gains=None,tag="a34"):
 
 
 if __name__=="__main__":
-    if "--olf" in sys.argv:
+    if "--fresh" in sys.argv:
+        simulate(int(sys.argv[1]),[0,.25],"a37")
+    elif "--olf" in sys.argv:
         simulate(int(sys.argv[1]),[.25,.5],"a36")
     else:
         simulate(int(sys.argv[1]),[0,.25,.5] if "--adapt" in sys.argv else None)
