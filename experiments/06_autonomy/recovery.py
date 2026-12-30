@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False,irregular=False):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -36,8 +36,14 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
         edges.to_csv(BASE+"inputs.csv",index=False)
     order = SEEDS[(seed-639001)%2] if tag in ("a39","a41","a42") else SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
     orns,nl = population(roots)
-    tick,stream = generate(seed,len(orns),nl,reverse=tag=="a42")
-    assert tick.max()<40000
+    if irregular:
+        from irregular import generate as fresh_events, schedule
+        assert bilateral and tag=="a39"
+        tick,stream = fresh_events(seed,len(orns),nl)
+        assert tick.max()<schedule(seed)[-1][1]*500<=50500
+    else:
+        tick,stream = generate(seed,len(orns),nl,reverse=tag=="a42")
+        assert tick.max()<40000
     stim = b.SpikeGeneratorGroup(15+len(orns),stream,tick*.1*b.ms,sorted=True)
     links = b.Synapses(stim,n,on_pre="v_post += 68.75*mV")
     targets = np.r_[pairs(order).ravel(),orns]
@@ -137,13 +143,17 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 record = f"docs/phase2-a49-{tag}-{seed}-{gain}.npz"
             if bilateral:
                 extra.update(gate_record(r,t))
-                with np.load(record) as ref:
-                    np.testing.assert_array_equal(extra["applied"],ref["applied"])
-                    changed = np.flatnonzero((extra["weights"]!=extra["initial"]).any(axis=1))
-                    prefix = 500*changed[0] if len(changed) else 70000
-                    for key,v in [("root",r[keep]),("t",t[keep])]:
-                        np.testing.assert_array_equal(v[t[keep]<prefix],ref[key][ref["t"]<prefix])
-                record = f"docs/phase2-a51-{tag}-{seed}-{gain}.npz"
+                if irregular:
+                    extra.update(schedule=np.array(schedule(seed)),pairing=order)
+                    record = f"docs/phase2-a55-{seed}.npz"
+                else:
+                    with np.load(record) as ref:
+                        np.testing.assert_array_equal(extra["applied"],ref["applied"])
+                        changed = np.flatnonzero((extra["weights"]!=extra["initial"]).any(axis=1))
+                        prefix = 500*changed[0] if len(changed) else 70000
+                        for key,v in [("root",r[keep]),("t",t[keep])]:
+                            np.testing.assert_array_equal(v[t[keep]<prefix],ref[key][ref["t"]<prefix])
+                    record = f"docs/phase2-a51-{tag}-{seed}-{gain}.npz"
             if trace48:
                 assert tag in ("a39","a42") and not (trace44 or steering_gain or central_class)
                 with np.load(record) as ref:

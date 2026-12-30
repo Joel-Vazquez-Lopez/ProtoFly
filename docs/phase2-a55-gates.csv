@@ -1,0 +1,13 @@
+criterion,observed,required,passed
+mean_reversal,0.8854166666666666,0.85,True
+left,0.9090909090909091,0.8,True
+right,0.8333333333333334,0.8,True
+all_reversals,12.0,12.0,True
+initial,15.0,14.0,True
+paired_gain,0.11458333333333334,0.05,True
+exact_events,16.0,15.0,True
+upright,16.0,16.0,True
+pause,15.0,15.0,True
+recovery,15.0,15.0,True
+full,9.0,12.0,False
+speed_ratio,1.055844942399846,0.9,True

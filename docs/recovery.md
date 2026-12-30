@@ -105,3 +105,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A53](phase2-a53.md) traced three right-turn misses to leftward filter state carried into the cue. A diagnostic reset rescued three while preserving all 12 previously correct right turns. The fourth had a leftward raw steering command during walking. Neutral steering produced rightward drift in all four. No controller change.
 
 [A54](phase2-a54.md) used bilateral receptor spikes to clear stale steering without a cue clock. The sensory rule passed all 11 panel criteria, including 16/16 correct reversals and 14/16 complete body passes. The motor-only alternative failed four criteria. The rule remains experimental pending independent histories with varying cue timing.
+
+[A55](phase2-a55.md) tested A54 on 16 independent histories with 40 irregular reversals. The sensory rule detected every strong transition and improved correct body reversals from 30 to 35. Only 9/16 histories passed all physical checks against a target of 12. Two missed turns had no walking command throughout the cue.

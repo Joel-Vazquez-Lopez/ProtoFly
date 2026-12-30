@@ -20,7 +20,9 @@ An optional motor correction reduced net circling by **84–86%** in two empty-a
 
 In [A54 body replays](docs/phase2-a54.md), the simulated fly turned the correct way after **16 of 16 odour reversals**, up from 13 of 16. A hand-set rule clears the previous steering command when antenna activity reveals a strong new dominant side. The motor neurons determine which way to turn.
 
-Fourteen replays passed every physical check. One missed the initial right turn and one fell short of the final walking target. The eight neural histories were each replayed in both orders with fixed stimulus timing. The controller received no schedule. Testing irregular changes and letting movement affect what the fly smells remain open.
+Fourteen replays passed every physical check. One missed the initial right turn and one fell short of the final walking target. The eight neural histories were each replayed in both orders with fixed stimulus timing. The controller received no schedule.
+
+[A55 tested unpredictable changes](docs/phase2-a55.md) in 16 fresh histories. The rule detected every strong switch. The body turned correctly on **35 of 40 reversals**, up from 30 with the original filter. Nine histories passed all physical checks, below the target of 12. These replays used recorded neural activity, so movement could not change what the fly smelled.
 
 ## What one fly can do
 
