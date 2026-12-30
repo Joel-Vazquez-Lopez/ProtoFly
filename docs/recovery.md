@@ -85,3 +85,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 ```
 
 [A44](phase2-a44.md) repeated the three reversed comparisons with additional recordings. Left-high versus right-high ordering remained positive in the antennal and projection neuron populations. In two cases the six steering sources already showed reversed ordering. In the third case the ordering changed sign when the motor command was clipped. No individual omission restored both signs on these paired trials. This locates several failure points without showing a unique cause.
+
+[A45](phase2-a45.md) added mild adaptation to the twelve steering sources. All 16 sequences restarted, but only five of sixteen paired weak comparisons were correct. The candidate failed. A39 remains the reference. For A45 run local_adapt.py once for each A39 seed, followed by local_report.py under the same environment.

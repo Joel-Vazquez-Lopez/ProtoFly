@@ -85,3 +85,20 @@ def test_lateral_trace():
     for name,d in zip(["rates","paired"],lateral()):
         pd.testing.assert_frame_equal(d,pd.read_csv(f"docs/phase2-a44-{name}.csv"),check_dtype=False,
                                       check_exact=False,atol=1e-8,rtol=1e-10)
+
+
+def test_local_adaptation():
+    from local_report import audit as local_audit
+    d,gates = local_audit()
+    assert pd.api.types.is_numeric_dtype(d["ge"])
+    for name,frame in [("summary",d),("gates",gates)]:
+        pd.testing.assert_frame_equal(frame,pd.read_csv(f"docs/phase2-a45-{name}.csv"),check_dtype=False,
+                                      check_exact=False,atol=1e-8,rtol=1e-10)
+    # Verify the paired weak slots independently of the table's left/right indexing.
+    slots = {}
+    for row in d.itertuples():
+        left_first = (row.seed%2==1)==(row.sequence=="a39")
+        for idx,c in enumerate([row.weak_r<0,row.weak_l>0] if left_first else [row.weak_l>0,row.weak_r<0]):
+            slots.setdefault((row.seed,idx),[]).append(c)
+    assert len(slots)==16 and all(len(x)==2 for x in slots.values())
+    assert gates.set_index("criterion").loc["weak_slots","observed"]==sum(map(all,slots.values()))

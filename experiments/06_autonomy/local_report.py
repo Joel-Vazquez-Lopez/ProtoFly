@@ -10,19 +10,24 @@ from replication import SEEDS
 BASE = "docs/phase2-a45-"
 
 
-def audit():
+def audit(population=None):
+    stem = "a45" if population is None else "a46-"+population
     reference = pd.read_csv("docs/phase2-a39-summary.csv").set_index(["seed","gain"])
     cross = pd.read_csv("docs/phase2-a42-summary.csv").set_index("seed")
     rows = []
     for tag in ["a39","a42"]:
         rev = tag=="a42"
-        d = pd.concat([score("a45-"+tag,(.25,),SEEDS[j:j+2]) for j in range(0,8,2)],ignore_index=True)
+        d = pd.concat([score(stem+"-"+tag,(.25,),SEEDS[j:j+2]) for j in range(0,8,2)],ignore_index=True)
         for i,row in d.iterrows():
             seed = row.seed
             g = groups(ORDERS[i%2])
-            with np.load(f"{BASE}{tag}-{seed}-0.25.npz") as f:
-                assert f["steering_gain"]==.05 and f["scope"]==3395
-                np.testing.assert_array_equal(f["steering_targets"],[r for k in TYPES for r in g[k][0][0]])
+            with np.load(f"docs/phase2-{stem}-{tag}-{seed}-0.25.npz") as f:
+                if population is None:
+                    assert f["steering_gain"]==.05 and f["scope"]==3395
+                    np.testing.assert_array_equal(f["steering_targets"],[r for k in TYPES for r in g[k][0][0]])
+                else:
+                    assert f["population"]==population and f["scope"]=={"ALLN":429,"ALPN":685}[population]
+                    assert len(np.unique(f["selected"]))==f["scope"]
                 t,r = f["t"],f["root"]
                 tick,_ = generate(seed,int(f["n"]),int(f["nl"]),reverse=rev)
                 np.testing.assert_array_equal(np.bincount(tick//500,minlength=140),f["applied"])
@@ -35,10 +40,10 @@ def audit():
             ratio = ((left-right)/(control.left-control.right)
                      if not rev and control.left>control.right else np.nan)
             ok = row.restart and left>0>right
-            strict = (ok and row.post3-control.post3>=10 and not ratio<.75) if not rev else None
+            strict = (ok and row.post3-control.post3>=10 and not ratio<.75) if not rev else np.nan
             before = cross.loc[seed,"reversed_contrast" if rev else "original_contrast"]
             rows.append([seed,tag,row.air,row.before,row.first_bin,row.post1,row.post2,row.post3,
-                         row.ge,row.be,left,right,wl,wr,left-right,before,ratio,
+                         row["ge"],row.be,left,right,wl,wr,left-right,before,ratio,
                          row.air>=12 and row.before==0 and 1<=row.first_bin<=20,ok,strict])
     a = pd.DataFrame(rows,columns=("seed sequence air before first_bin post1 post2 post3 ge be left right "
                                    "weak_l weak_r contrast baseline_contrast ratio resumed ok strict").split())

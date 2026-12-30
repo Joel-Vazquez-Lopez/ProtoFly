@@ -1,0 +1,7 @@
+criterion,observed,required,passed
+timely,16.0,16.0,True
+both_orders,6.0,6.0,True
+strict_left,2.0,3.0,False
+strict_right,3.0,3.0,True
+weak_slots,5.0,8.0,False
+contrast_retained,1.05,0.75,True

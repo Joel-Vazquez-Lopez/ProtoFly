@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -58,6 +58,11 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0):
                 scope = [index[r] for r in ann[ann.cell_class.isin(["ALPN","ALLN"])].root_id if r in index]
                 assert len(scope)==len(set(scope))==1114
                 assert not set(scope).intersection(index[r] for r in orns)
+            if central_class:
+                assert tag in ("a39","a42") and not steering_gain and not trace44
+                scope = [index[r] for r in ann[ann.cell_class==central_class].root_id if r in index]
+                assert len(scope)==len(set(scope))=={"ALLN":429,"ALPN":685}[central_class]
+                assert not set(scope).intersection(index[r] for r in orns)
             upstream = pd.read_csv("docs/phase2-a35-inputs.csv")
             extras = upstream.pre_root_id.unique()
         net.store()
@@ -75,6 +80,7 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0):
                 n.d_a[extra_indices] = steering_gain*b.mV
                 assert np.count_nonzero(n.d_a_[:])==3407
             net.run(7*b.second,namespace={})
+            assert np.isclose(net.t/b.second,7)
             np.testing.assert_array_equal(pulses.i[:],stream)
             np.testing.assert_array_equal(np.rint(pulses.t[:]/b.defaultclock.dt),tick)
             r = roots[spikes.i[:]]
@@ -96,6 +102,11 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0):
                     np.testing.assert_array_equal(extra["applied"],ref["applied"])
                 extra.update(steering_gain=steering_gain,steering_targets=roots[extra_indices])
                 record = f"docs/phase2-a45-{tag}-{seed}-{gain}.npz"
+            if central_class:
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(extra["applied"],ref["applied"])
+                extra.update(selected=roots[scope],population=central_class)
+                record = f"docs/phase2-a46-{central_class}-{tag}-{seed}-{gain}.npz"
             if trace44:
                 from signal_trace import save_trace
                 with np.load(record) as ref:
