@@ -31,16 +31,16 @@ def verify(f,edges):
     return actual/total if total else np.nan
 
 
-def audit():
-    d,gates = previous("depression")
+def audit(population="depression",base=BASE,verify_record=verify):
+    d,gates = previous(population)
     edges = pd.read_csv("docs/phase2-a28-inputs.csv").set_index(["pre_root_id","post_root_id"])
     paths = pd.read_csv("docs/phase2-a48-paths.csv")
     ref = paths[paths.path=="intact"].set_index(["sequence","seed"])
     rows = []
     for row in d.itertuples():
         g = groups(ORDERS[(row.seed-1)%2])
-        with np.load(f"{BASE}{row.sequence}-{row.seed}-0.25.npz") as f:
-            fraction = verify(f,edges)
+        with np.load(f"{base}{row.sequence}-{row.seed}-0.25.npz") as f:
+            fraction = verify_record(f,edges)
             t,r = f["t"],f["root"]
         x = bins(t,r,F)
         active = walk(x)

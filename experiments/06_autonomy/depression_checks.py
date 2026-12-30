@@ -5,15 +5,19 @@ from depression_report import audit, BASE, F, groups, ORDERS
 
 
 def test_depression():
-    d,gates = audit()
+    check_commands(audit(),BASE)
+
+
+def check_commands(result,base):
+    d,gates = result
     for name,frame in [("summary",d),("gates",gates)]:
-        pd.testing.assert_frame_equal(frame,pd.read_csv(BASE+name+".csv"),check_dtype=False,
+        pd.testing.assert_frame_equal(frame,pd.read_csv(base+name+".csv"),check_dtype=False,
                                       check_exact=False,atol=1e-8,rtol=1e-10)
     assert len(d)==16 and d.groupby("seed").sequence.nunique().eq(2).all()
     assert len(gates)==9 and gates.passed.eq(gates.observed>=gates.required).all()
     weak = {}
     for row in d.itertuples():
-        with np.load(f"{BASE}{row.sequence}-{row.seed}-0.25.npz") as f:
+        with np.load(f"{base}{row.sequence}-{row.seed}-0.25.npz") as f:
             t,r = f["t"],f["root"]
         def count(ids):
             return np.histogram(t[np.isin(r,ids)],np.arange(141)*500)[0]

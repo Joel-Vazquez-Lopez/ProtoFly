@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -50,6 +50,11 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
     net = b.Network(n,s,stim,links,spikes,pulses)
     if depress:
         net.add(direct)
+    if bilateral:
+        from bilateral_gate import install
+        assert tag in ("a39","a42") and gains==[.25] and not (trace44 or steering_gain or central_class or trace48 or depress)
+        update,gate_record = install(s,spikes,roots,orns,nl)
+        net.add(update)
     if gains is not None:
         from adapt_screen import CB
         extras = np.array([],dtype=np.int64)
@@ -130,6 +135,15 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 extra.update(pre=roots[direct.i[:]],post=roots[direct.j[:]],initial=direct.w_[:],
                              delivered=direct.delivered[:],available=direct.x[:])
                 record = f"docs/phase2-a49-{tag}-{seed}-{gain}.npz"
+            if bilateral:
+                extra.update(gate_record(r,t))
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(extra["applied"],ref["applied"])
+                    changed = np.flatnonzero((extra["weights"]!=extra["initial"]).any(axis=1))
+                    prefix = 500*changed[0] if len(changed) else 70000
+                    for key,v in [("root",r[keep]),("t",t[keep])]:
+                        np.testing.assert_array_equal(v[t[keep]<prefix],ref[key][ref["t"]<prefix])
+                record = f"docs/phase2-a51-{tag}-{seed}-{gain}.npz"
             if trace48:
                 assert tag in ("a39","a42") and not (trace44 or steering_gain or central_class)
                 with np.load(record) as ref:

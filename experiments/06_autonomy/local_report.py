@@ -16,6 +16,8 @@ def audit(population=None):
         stem = "a47"
     if population=="depression":
         stem = "a49"
+    if population=="bilateral":
+        stem = "a51"
     reference = pd.read_csv("docs/phase2-a39-summary.csv").set_index(["seed","gain"])
     cross = pd.read_csv("docs/phase2-a42-summary.csv").set_index("seed")
     rows = []
@@ -26,7 +28,9 @@ def audit(population=None):
             seed = row.seed
             g = groups(ORDERS[i%2])
             with np.load(f"docs/phase2-{stem}-{tag}-{seed}-0.25.npz") as f:
-                if population=="depression":
+                if population=="bilateral":
+                    assert f["scope"]==3395 and f["weights"].shape==(140,4)
+                elif population=="depression":
                     assert f["scope"]==3395 and len(f["delivered"])==4
                 elif population is None:
                     assert f["steering_gain"]==.05 and f["scope"]==3395
