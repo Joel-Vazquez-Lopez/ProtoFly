@@ -109,3 +109,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A55](phase2-a55.md) tested A54 on 16 independent histories with 40 irregular reversals. The sensory rule detected every strong transition and improved correct body reversals from 30 to 35. Only 9/16 histories passed all physical checks against a target of 12. Two missed turns had no walking command throughout the cue.
 
 [A56](phase2-a56.md) allowed sustained forward activity to start walking. Complete physical passes rose from 9 to 13 of 16 on the A55 histories. Both zero-walking misses responded to forced walking in isolated diagnostic replays. The candidate still recorded one small correct turn with walking off. Independent validation remains open.
+
+[A57](phase2-a57.md) failed independent validation on longer, noisy histories. The sustained-drive rule increased median speed but produced 104/135 correct reversals versus 110/135 with the earlier walking rule. No A56 history passed every criterion. One body overturned. No default changes.

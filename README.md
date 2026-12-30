@@ -28,7 +28,9 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A55 tested unpredictable changes](docs/phase2-a55.md) in 16 fresh histories. The rule detected every strong switch. The body turned correctly on **35 of 40 reversals**, up from 30 with the original filter. Nine histories passed all physical checks, below the target of 12. These replays used recorded neural activity, so movement could not change what the fly smelled.
 
-[A56](docs/phase2-a56.md) let two consecutive windows of moderate forward activity start walking. On the same histories, complete physical passes rose from 9 to 13 of 16 and correct reversals from 35 to 37 of 40. The rule is hand-set and awaits fresh validation.
+[A56](docs/phase2-a56.md) let two consecutive windows of moderate forward activity start walking. On the same histories, complete physical passes rose from 9 to 13 of 16 and correct reversals from 35 to 37 of 40. The rule is hand-set.
+
+**[A57 independent validation](docs/phase2-a57.md) failed.** Across 16 fresh 12-second histories with noisy, irregular odour changes, the A56 rule increased median speed by 15% but completed 104 of 135 reversals correctly versus 110 with the earlier walking rule. One simulated body overturned. No A56 history passed every physical check.
 
 ## What one fly can do
 

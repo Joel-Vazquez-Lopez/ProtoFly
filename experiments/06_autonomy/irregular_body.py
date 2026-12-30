@@ -15,15 +15,15 @@ def path(seed,rule):
     return Path(f"results/phase2_a55-{seed}_paired_{rule}.csv")
 
 
-def signals(seed):
-    with np.load(f"{BASE}{seed}.npz") as f:
+def signals(seed,base=BASE,windows=140):
+    with np.load(f"{base}{seed}.npz") as f:
         t,r = f["t"],f["root"]
         def counts(cell):
-            return np.bincount(t[r==cell]//500,minlength=140)
+            return np.bincount(t[r==cell]//500,minlength=windows)
         x = sum(counts(FWD["DNg100"][s]) for s in ("left","right"))
         l,h = [counts(TURN["DNa02"][s]) for s in ("left","right")]
-        left = np.bincount(f["left_ticks"]//500,minlength=140)/int(f["nl"])
-        right = np.bincount(f["right_ticks"]//500,minlength=140)/(int(f["n"])-int(f["nl"]))
+        left = np.bincount(f["left_ticks"]//500,minlength=windows)/int(f["nl"])
+        right = np.bincount(f["right_ticks"]//500,minlength=windows)/(int(f["n"])-int(f["nl"]))
     return x,np.clip(.4*(l-h),-1,1),left,right
 
 

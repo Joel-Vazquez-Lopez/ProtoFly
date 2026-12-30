@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False,irregular=False):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False,irregular=False,noisy=False):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -36,11 +36,17 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
         edges.to_csv(BASE+"inputs.csv",index=False)
     order = SEEDS[(seed-639001)%2] if tag in ("a39","a41","a42") else SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
     orns,nl = population(roots)
+    windows = 140
+    assert not noisy or irregular
     if irregular:
-        from irregular import generate as fresh_events, schedule
+        if noisy:
+            from noisy import generate as fresh_events, schedule, rates, WINDOWS, BASE as noisy_base
+            windows = WINDOWS
+        else:
+            from irregular import generate as fresh_events, schedule
         assert bilateral and tag=="a39"
         tick,stream = fresh_events(seed,len(orns),nl)
-        assert tick.max()<schedule(seed)[-1][1]*500<=50500
+        assert tick.max()<schedule(seed)[-1][1]*500<=(windows-20)*500
     else:
         tick,stream = generate(seed,len(orns),nl,reverse=tag=="a42")
         assert tick.max()<40000
@@ -59,7 +65,7 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
     if bilateral:
         from bilateral_gate import install
         assert tag in ("a39","a42") and gains==[.25] and not (trace44 or steering_gain or central_class or trace48 or depress)
-        update,gate_record = install(s,spikes,roots,orns,nl)
+        update,gate_record = install(s,spikes,roots,orns,nl,windows)
         net.add(update)
     if gains is not None:
         from adapt_screen import CB
@@ -104,8 +110,8 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 assert len(set(extra_indices))==12 and not set(extra_indices).intersection(scope)
                 n.d_a[extra_indices] = steering_gain*b.mV
                 assert np.count_nonzero(n.d_a_[:])==3407
-            net.run(7*b.second,namespace={})
-            assert np.isclose(net.t/b.second,7)
+            net.run(windows*50*b.ms,namespace={})
+            assert np.isclose(net.t/b.second,windows*.05)
             np.testing.assert_array_equal(pulses.i[:],stream)
             np.testing.assert_array_equal(np.rint(pulses.t[:]/b.defaultclock.dt),tick)
             r = roots[spikes.i[:]]
@@ -119,8 +125,8 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
             keep = np.isin(r,ids)
             extra = {}
             if tag in ("a37","a39","a41","a42"):
-                extra = dict(pooled=np.bincount(t[np.isin(r,orns)]//500,minlength=140),n=len(orns),nl=nl,
-                             applied=np.bincount(tick//500,minlength=140),scope=len(scope))
+                extra = dict(pooled=np.bincount(t[np.isin(r,orns)]//500,minlength=windows),n=len(orns),nl=nl,
+                             applied=np.bincount(tick//500,minlength=windows),scope=len(scope))
             record = f"docs/phase2-{tag}-{seed}-{gain}.npz"
             if steering_gain:
                 with np.load(record) as ref:
@@ -145,7 +151,11 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 extra.update(gate_record(r,t))
                 if irregular:
                     extra.update(schedule=np.array(schedule(seed)),pairing=order)
-                    record = f"docs/phase2-a55-{seed}.npz"
+                    if noisy:
+                        extra.update(hz=rates(seed))
+                        record = f"{noisy_base}{seed}.npz"
+                    else:
+                        record = f"docs/phase2-a55-{seed}.npz"
                 else:
                     with np.load(record) as ref:
                         np.testing.assert_array_equal(extra["applied"],ref["applied"])

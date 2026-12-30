@@ -1,0 +1,12 @@
+criterion,observed,required,passed
+pooled,0.7703703703703704,0.875,False
+left,0.7611940298507462,0.8,False
+right,0.7794117647058824,0.8,False
+mean,0.7682291666666666,0.85,False
+initial,15.0,15.0,True
+upright,15.0,16.0,False
+pause,12.0,15.0,False
+recovery,15.0,15.0,True
+timely,10.0,15.0,False
+full,0.0,12.0,False
+speed_ratio,1.1515038302604406,0.9,True

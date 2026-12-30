@@ -7,7 +7,7 @@ from adapt_screen import F
 from replication import SEEDS
 
 
-def install(s,spikes,roots,orns,nl):
+def install(s,spikes,roots,orns,nl,windows=140):
     import brian2 as b
     pre = np.searchsorted(roots,GE)
     post = np.searchsorted(roots,F)
@@ -31,7 +31,7 @@ def install(s,spikes,roots,orns,nl):
         history.append(np.array(s.w_[idx]))
 
     def record(r,t):
-        assert len(history)==140
+        assert len(history)==windows
         return dict(weights=np.array(history),initial=initial,pre=roots[s.i[idx]],post=roots[s.j[idx]],
                     left_ticks=t[np.isin(r,orns[:nl])],right_ticks=t[np.isin(r,orns[nl:])])
     return update,record
