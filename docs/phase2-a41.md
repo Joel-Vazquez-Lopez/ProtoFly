@@ -9,3 +9,9 @@ Apply A39 strict criteria unchanged. Require ≥6/8 strict passes and ≥3/4 in 
 ## Supplemental check before full scoring
 
 The first two A41 whole-network spike totals equalled the corresponding A39 totals. Compare pooled antenna windows and the selected recorded spike roots and ticks on all eight paired histories. Require exact array equality to call the recorded traces identical. Total counts alone are insufficient. Do not infer identity in unrecorded cells or natural receptor behaviour.
+
+## Results
+
+No improvement. Every selected recorded spike event and every pooled antennal count matched the adapted A39 history on all eight seeds. Pooled counts also matched the untreated controls in all 1,120 windows. Restricting adaptation to the 1,114 central neurons reproduced the A39 effect and its two failures. This establishes that additional peripheral adaptation was unnecessary for those traces under this pulse protocol. It does not show that peripheral responses would be identical at other stimulus strengths.
+
+[Exact comparisons](phase2-a41-summary.csv)
