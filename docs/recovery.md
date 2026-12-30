@@ -93,3 +93,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A47 results](phase2-a47.md) reached 3/4 strict passes in each original order and preserved both strong steering signs on every run. One restart was late and paired weak direction stayed at 6/16. The candidate failed. Only 27/320 strong-cue windows showed walking. The next diagnostic is to trace the loss of walking during the strong cue. No default changes.
 
 [A48](phase2-a48.md) traced suppression to the forward neurons before the walking gate. Omitting direct DNge054 inhibition of DNg100 in fixed-input replay restored forward activity in 13/16 sequences. The indirect route alone restored 0/16. Steering was held fixed. Natural stopping and navigation with changed inhibition remain untested.
+
+[A49](phase2-a49.md) tested short-term depression of the four direct inhibitory connections in the recurrent brain. Correct steering while walking rose from 15 to 75 of 320 strong windows. Only five runs held the full pause, and no run met the forward restoration criterion. Reject this setting and retain the reference.

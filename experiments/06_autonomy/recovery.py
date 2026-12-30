@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -24,6 +24,10 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
     edges["weight_v"] = s.w_[np.flatnonzero(mask)]
     if tag in ("a37","a39","a41","a42"):
         c_weights = (c.sign*c.syn_count*.000275).to_numpy()
+    if depress:
+        from depression import replace_direct
+        assert tag in ("a39","a42") and gains==[.25] and not (trace44 or steering_gain or central_class or trace48)
+        direct = replace_direct(n,s,c,c_weights)
     del nd,cd,c
     if gains is None and seed==HELD[0]:
         path = "../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
@@ -44,6 +48,8 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
         del c_weights
     spikes,pulses = b.SpikeMonitor(n),b.SpikeMonitor(stim)
     net = b.Network(n,s,stim,links,spikes,pulses)
+    if depress:
+        net.add(direct)
     if gains is not None:
         from adapt_screen import CB
         extras = np.array([],dtype=np.int64)
@@ -118,6 +124,12 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
                 if central_class=="mixed":
                     extra["projection_gain"] = .20
                     record = f"docs/phase2-a47-{tag}-{seed}-{gain}.npz"
+            if depress:
+                with np.load(record) as ref:
+                    np.testing.assert_array_equal(extra["applied"],ref["applied"])
+                extra.update(pre=roots[direct.i[:]],post=roots[direct.j[:]],initial=direct.w_[:],
+                             delivered=direct.delivered[:],available=direct.x[:])
+                record = f"docs/phase2-a49-{tag}-{seed}-{gain}.npz"
             if trace48:
                 assert tag in ("a39","a42") and not (trace44 or steering_gain or central_class)
                 with np.load(record) as ref:
