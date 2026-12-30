@@ -13,7 +13,7 @@ BASE = "docs/phase2-a22-"
 
 
 def schedule(seed):
-    first = 1 if seed in (FRESH[0],HELD[0],637001) else -1
+    first = 1 if seed in (FRESH[0],HELD[0],637001,639001,639003,639005,639007) else -1
     return [(0,30,"air",0),(30,40,"strong",first),(40,50,"strong",-first),
             (50,60,"gap",0),(60,70,"weak",-first),(70,80,"weak",first),(80,100,"return",0)]
 

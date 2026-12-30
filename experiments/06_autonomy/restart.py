@@ -13,9 +13,9 @@ import steering
 GAINS = (0,.25)
 
 
-def trace(seed,gain):
-    g = groups(SEEDS[FRESH37.index(seed)])
-    with np.load(f"docs/phase2-a37-{seed}-{gain}.npz") as f:
+def trace(seed,gain,tag="a37",seeds=FRESH37):
+    g = groups(SEEDS[seeds.index(seed)])
+    with np.load(f"docs/phase2-{tag}-{seed}-{gain}.npz") as f:
         r,t = f["root"],f["t"]
         q = f["pooled"]/int(f["n"])
         assert int(f["scope"])==3395 and len(q)==140
@@ -38,15 +38,15 @@ def trace(seed,gain):
                              turn=turn,forward=np.r_[0,forward],raw=np.r_[0,raw],sensory=np.r_[0,q]))
 
 
-def neural():
-    d = score("a37",GAINS,FRESH37)
+def neural(tag="a37",seeds=FRESH37):
+    d = score(tag,GAINS,seeds)
     for i,row in d.iterrows():
-        a = trace(row.seed,row.gain if row.gain else 0)
+        a = trace(row.seed,row.gain if row.gain else 0,tag,seeds)
         ref = d[(d.seed==row.seed)&(d.gain==0)].iloc[0]
         contrast = ref.left-ref.right
         ratio = (row.left-row.right)/contrast if contrast>0 else np.nan
         weak = a.raw.iloc[61:81].to_numpy().reshape(2,10).sum(1)
-        if row.seed==FRESH37[0]:
+        if row.seed==seeds[0]:
             weak = weak[::-1]
         d.loc[i,["weak_l","weak_r","final_forward","contrast_ratio","improvement"]] = [
             *weak,a.forward.iloc[121:].sum(),ratio,row.post3-ref.post3]

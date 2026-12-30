@@ -22,7 +22,7 @@ def simulate(seed,gains=None,tag="a34"):
     mask = c.post_root_id.isin(GE+BE)&(c.sign!=0)
     edges = c[mask].copy()
     edges["weight_v"] = s.w_[np.flatnonzero(mask)]
-    if tag=="a37":
+    if tag in ("a37","a39"):
         c_weights = (c.sign*c.syn_count*.000275).to_numpy()
     del nd,cd,c
     if gains is None and seed==HELD[0]:
@@ -30,7 +30,7 @@ def simulate(seed,gains=None,tag="a34"):
         ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_type"]).set_index("root_id")
         edges["source"] = edges.pre_root_id.map(ann.cell_type).fillna("untyped")
         edges.to_csv(BASE+"inputs.csv",index=False)
-    order = SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
+    order = SEEDS[(seed-639001)%2] if tag=="a39" else SEEDS[(FRESH37 if tag=="a37" else HELD).index(seed)]
     orns,nl = population(roots)
     tick,stream = generate(seed,len(orns),nl)
     assert tick.max()<40000
@@ -39,7 +39,7 @@ def simulate(seed,gains=None,tag="a34"):
     targets = np.r_[pairs(order).ravel(),orns]
     links.connect(i=np.r_[np.repeat(np.arange(15),2),15+np.arange(len(orns))],j=np.searchsorted(roots,targets))
     np.testing.assert_array_equal(roots[links.j[:]],targets)
-    if tag=="a37":
+    if tag in ("a37","a39"):
         np.testing.assert_allclose(s.w_[:],c_weights,rtol=0,atol=1e-14)
         del c_weights
     spikes,pulses = b.SpikeMonitor(n),b.SpikeMonitor(stim)
@@ -48,7 +48,7 @@ def simulate(seed,gains=None,tag="a34"):
         from adapt_screen import CB
         extras = np.array([],dtype=np.int64)
         scope = [index[r] for r in CB+GE]
-        if tag in ("a36","a37"):
+        if tag in ("a36","a37","a39"):
             path = "../flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
             ann = pd.read_csv(path,sep="\t",usecols=["root_id","cell_class"])
             scope = [index[r] for r in ann[ann.cell_class.isin(["olfactory","ALPN","ALLN"])].root_id if r in index]
@@ -75,7 +75,7 @@ def simulate(seed,gains=None,tag="a34"):
             ids = np.r_[g["DNa02"][0][0],g["DNg100"][0][0],GE,BE,CB,extras]
             keep = np.isin(r,ids)
             extra = {}
-            if tag=="a37":
+            if tag in ("a37","a39"):
                 extra = dict(pooled=np.bincount(t[np.isin(r,orns)]//500,minlength=140),n=len(orns),nl=nl,
                              applied=np.bincount(tick//500,minlength=140),scope=len(scope))
             np.savez_compressed(f"docs/phase2-{tag}-{seed}-{gain}.npz",root=r[keep],t=t[keep],gain=gain,**extra)
