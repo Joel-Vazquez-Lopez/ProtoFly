@@ -127,3 +127,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A64](phase2-a64.md) held corrections through all 1,710 confirmed supports. Median matched foot shift reached 0.0728 mm, but two targeted legs remained airborne during the original fall. Load control kept 15/16 upright and achieved 102/135 reversals versus 112/135 for the original.
 
 [A65](phase2-a65.md) measured 0.852 and 1.240 mm of clearance at the corrective decision in 657014. Selective extension triggered only twice before loss. Broad extension raised matched support by 11.1 percentage points but cost six correct reversals. All three conditions kept 15/16 upright.
+
+[A66](phase2-a66.md) measured 0.364 mm of thorax rise and 0.840 mm of right front leg motion relative to the thorax in the first 30 ms. Half lift caused an additional fall. Smoother re-entry delayed the first balance loss in 657014 from 1614 to 2611 ms but reduced correct reversals to 107/135.

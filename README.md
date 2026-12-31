@@ -48,6 +48,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A65 tested downward leg extension](docs/phase2-a65.md). Extending on every eligible swing increased support within 40 ms from 68.5% to 79.6% on matched steps. Correct reversals fell from 112 to 106 of 135 and the fly still overturned in the original failure case.
 
+[A66 traced the first swing after a pause](docs/phase2-a66.md). Thorax rise and leg motion both lifted the feet. Easing into the restart got the fly through the original failure window, but it overturned later and correct reversals fell from 112 to 107 of 135.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
