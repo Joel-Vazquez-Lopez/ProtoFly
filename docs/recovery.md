@@ -125,3 +125,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A63](phase2-a63.md) measured first ground returns from 5 to 58 ms across leg medians. Prediction error fell by 49.7%, but 71.7% of matched forecast landings occurred at or after scheduled stance. Both interventions kept 15/16 upright. Forecast scored 104/135 reversals versus 112/135 with present lean.
 
 [A64](phase2-a64.md) held corrections through all 1,710 confirmed supports. Median matched foot shift reached 0.0728 mm, but two targeted legs remained airborne during the original fall. Load control kept 15/16 upright and achieved 102/135 reversals versus 112/135 for the original.
+
+[A65](phase2-a65.md) measured 0.852 and 1.240 mm of clearance at the corrective decision in 657014. Selective extension triggered only twice before loss. Broad extension raised matched support by 11.1 percentage points but cost six correct reversals. All three conditions kept 15/16 upright.
