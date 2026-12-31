@@ -62,7 +62,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
     w, x, y, z = rotation()
     up.append(1-2*(x*x+y*y))
     sample()
-    def window(r, shift=False, blend=None):
+    def window(r, shift=False, blend=None, pulse=None):
         nonlocal ms, walking, turn, applied, prev, last, feet
         first_jump = 0.
         schedule = []
@@ -129,6 +129,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                     angles[ix] += gain*offset
                     if j%10==9:
                         gains[ms+1, leg] = gain
+                if pulse is not None:
+                    angles = angles + pulse[j]
                 jump = max(jump, np.max(np.abs(angles-last)))
                 if j==0:
                     first_jump = jump
@@ -185,6 +187,21 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 return restored
 
             return initial, offsets, restore
+
+        if probe.exp==98:
+            probe.setup(foot,gait,weight)
+            i = 0
+            while i < max(probe.ends.values()):
+                if i not in probe.ends:
+                    window(rows[i])
+                    i += 1
+                    continue
+                end = probe.ends[i]
+                _,_,restore = checkpoint(i,end)
+                probe.branch(i,end,rows,window,restore,poses,up,control,sensor)
+                i = end
+            probe.finish(poses,up,control)
+            return
 
         if probe.exp in (93,95):
             thorax = int(sim._internal_bodyids_by_fly[fly.name][th])

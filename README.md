@@ -54,6 +54,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A95 exchanged initial turning rates](docs/phase2-a95.md) at the same checkpoints. All 336 interventions stayed upright. None of the 60 large gaps shrank by half in both directions. [Right-front joint angles](docs/phase2-a96.md) tracked larger differences in steering, but the [follow-up comparison](docs/phase2-a97.md) fell short after matching walking state and the other legs.
 
+[A98 directly adjusted each front leg](docs/phase2-a98.md) in both directions from identical starting states. All 532 active pulses preserved balance. None corrected a missed turn, and two cost a previously correct turn. [A99](docs/phase2-a99.md) found that larger vertical force changes did not consistently produce larger steering changes.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
