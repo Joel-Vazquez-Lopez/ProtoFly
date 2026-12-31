@@ -1,0 +1,5 @@
+# A78 · Independent error audit
+
+## Plan before viewing holdout performance
+
+After scoring A75, apply the A73 first-nonpositive decomposition to both complete fresh conditions. For each incorrect strong reversal attribute no commanded walking first, then motor target sum, filtered sum, sum during walking or residual body response. Report directions, correct signs with yaw below 0.05 rad, and count of epochs after a loss. Repeat the A76 supportive/opposing/held yaw partition for positive walking-sum errors. The pre-stated replication signal is ≥50% of candidate misses in the residual body category and ≥75% of that category on the left. Also compare original and candidate commanded walking during the last 500 ms of weak stimulation, pre-cue and post-offset windows. Require zero changes in walking during silent receptor input and no reduction in clean pauses for the pause benefit to remain plausible. No new controller or re-use of the panel for tuning. Use only after the primary comparison.
