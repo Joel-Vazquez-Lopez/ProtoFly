@@ -1,0 +1,7 @@
+# A97 · Is the right-front association specific to that leg?
+
+## Plan before analysis
+
+A96 identified right-front joint-angle divergence in the same histories used for this follow-up. Larger right-front differences might simply accompany larger whole-body changes. Use only archived A96 measures and unchanged A95 walking commands. Compare large-gap and smaller-gap targets within the same recording and walking state at onset. Use the RMS of the other five legs' angle differences as the matching variable. Require it to be within a factor of two, using 10⁻⁸ rad as a common floor. Pair without replacement by minimum absolute log ratio, greedily taking the closest available pair first and breaking ties by target epoch then request. Use one observation per recording and target turn selected as in A96. Repeat on all observations as a sensitivity check. Never match a turn to itself.
+
+Report counts of matched and unmatched observations, positive right-front differences, median paired difference, and positive within-recording median differences. For a specificity signal require ≥20 matches across ≥8 recordings, a strictly positive difference in ≥2/3 of matches, ≥75% positive recording medians and a positive pooled median, in both analyses. Count ties as nonpositive. Report the other-leg balance after matching. No relaxation if overlap is insufficient. This post-selection check cannot validate the original screen or prove causality. Do not tune a controller.
