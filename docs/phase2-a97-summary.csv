@@ -1,0 +1,3 @@
+sample,observations,matches,unmatched_large,unmatched_small,histories,positive,positive_histories,median_difference,median_large_other,median_small_other,median_factor,passed
+unique,110,18,20,54,12,13,10,0.00151525841581655,0.0031762342141873883,0.003731524460351396,1.286332409473531,False
+all,168,32,28,76,14,20,11,0.0006107239429425003,0.003221405606245108,0.003731524460351396,1.2252465414996458,False

@@ -186,7 +186,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
 
             return initial, offsets, restore
 
-        if probe.exp==93:
+        if probe.exp in (93,95):
             thorax = int(sim._internal_bodyids_by_fly[fly.name][th])
             probe.setup(foot,thorax)
             for i in range(max(probe.ends.values())):

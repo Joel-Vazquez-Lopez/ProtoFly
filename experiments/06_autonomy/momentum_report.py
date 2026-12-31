@@ -4,7 +4,21 @@ import pandas as pd
 from momentum import BASE, panel, path, SEEDS
 
 
-def measure(data,r,history,ref):
+def translation(data,key,sham,swap,v,w,target):
+    c,s = v[6:8]
+    rotation = np.array([[c,-s],[s,c]])
+    target_xy = rotation@target[8:]
+    np.testing.assert_allclose(w[3:5],target_xy,atol=1e-8,rtol=0)
+    np.testing.assert_allclose(w[8:],target[8:],atol=1e-8,rtol=0)
+    np.testing.assert_allclose(w[[0,1,2,5,6,7]],v[[0,1,2,5,6,7]],atol=1e-8,rtol=0)
+    x = int(swap["xy"])
+    expected = swap["qvel"][0].copy()
+    expected[x:x+2] += target_xy-v[3:5]
+    np.testing.assert_allclose(expected,swap["qvel"][1],atol=1e-8,rtol=0)
+    return dict(velocity_change=np.linalg.norm(w[3:5]-v[3:5]))
+
+
+def measure(data,r,history,ref,validate=translation):
     prefix = f"{r.seed}_{r.request}_{r.start}_"
     key = prefix+history+"_"
     other = "native" if history=="return" else "return"
@@ -16,16 +30,7 @@ def measure(data,r,history,ref):
     np.testing.assert_array_equal(sham["qpos"],swap["qpos"])
     np.testing.assert_array_equal(sham["qvel"][0],sham["qvel"][1])
     np.testing.assert_array_equal(sham["qvel"][0],swap["qvel"][0])
-    c,s = v[6:8]
-    rotation = np.array([[c,-s],[s,c]])
-    target_xy = rotation@target[8:]
-    np.testing.assert_allclose(w[3:5],target_xy,atol=1e-8,rtol=0)
-    np.testing.assert_allclose(w[8:],target[8:],atol=1e-8,rtol=0)
-    np.testing.assert_allclose(w[[0,1,2,5,6,7]],v[[0,1,2,5,6,7]],atol=1e-8,rtol=0)
-    x = int(swap["xy"])
-    expected = swap["qvel"][0].copy()
-    expected[x:x+2] += target_xy-v[3:5]
-    np.testing.assert_allclose(expected,swap["qvel"][1],atol=1e-8,rtol=0)
+    diagnostics = validate(data,key,sham,swap,v,w,target)
     np.testing.assert_array_equal(sham["control"][:,[0,1,3]],swap["control"][:,[0,1,3]])
     np.testing.assert_array_equal(sham["poses"][0],swap["poses"][0])
     np.testing.assert_array_equal(sham["poses"][:,1],swap["poses"][:,1])
@@ -43,7 +48,7 @@ def measure(data,r,history,ref):
     stable = swap["up"].min()>=.8
     return dict(seed=r.seed,request=r.request,epoch=r.epoch,lag=r.lag,side=r.side,history=history,
                 prior_unstable=ref[f"{r.seed}_{r.request}_{history}_up"][:50*i].min()<.8,large=r.large,
-                velocity_change=np.linalg.norm(w[3:5]-v[3:5]),sham=a[-1],donor=donor,swap=b[-1],
+                **diagnostics,sham=a[-1],donor=donor,swap=b[-1],
                 gap=gap,residual=residual,delta50=b[0]-a[0],delta=b[-1]-a[-1],
                 min_sham=sham["up"].min(),min_swap=swap["up"].min(),stable=stable,
                 new_loss=not stable and sham["up"].min()>=.8,closed=stable and residual<=gap/2,
@@ -51,9 +56,9 @@ def measure(data,r,history,ref):
                 different=(original>0)!=(donor>0),correct_change=int(b[-1]>0)-int(a[-1]>0))
 
 
-def audit(data):
+def audit(data,validate=translation):
     with np.load("docs/phase2-a91-forks.npz") as ref:
-        d = pd.DataFrame([measure(data,r,h,ref) for r in panel().itertuples() for h in ["native","return"]])
+        d = pd.DataFrame([measure(data,r,h,ref,validate) for r in panel().itertuples() for h in ["native","return"]])
     p = d.groupby(["seed","request","epoch","lag","side","large"],as_index=False).agg(
         arms=("history","size"),closures=("closed","sum"),strong=("strong","any"),unstable=("new_loss","sum"))
     assert len(p)==168 and (p.arms==2).all() and d.different.sum()==8

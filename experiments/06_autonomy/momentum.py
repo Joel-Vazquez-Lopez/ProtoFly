@@ -128,7 +128,7 @@ class Momentum:
                     np.testing.assert_array_equal(x[:,[0,1,3]],y[:,[0,1,3]])
                 else:
                     np.testing.assert_array_equal(x,y)
-        np.savez_compressed(path(93,self.seed,"momentum"),**self.output)
+        np.savez_compressed(path(self.exp,self.seed,"momentum"),**self.output)
         print(self.seed,len(self.cases),"verified",flush=True)
 
 

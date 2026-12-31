@@ -1,0 +1,6 @@
+test,criterion,observed,threshold,passed
+primary,reciprocal,0.0,30.0,False
+primary,histories,0.0,8.0,False
+secondary,strong,0.02976190476190476,0.2,False
+secondary,histories,5.0,8.0,False
+both,new_losses,0.0,0.0,True
