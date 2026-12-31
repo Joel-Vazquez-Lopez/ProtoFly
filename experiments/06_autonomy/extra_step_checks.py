@@ -24,3 +24,16 @@ def test_screen():
 
 def test_body():
     tables(83,audit(archive(83,["memory"]),["memory"],commands))
+
+
+def test_pairs():
+    from step_report import paired
+    tables(83,dict(paired=paired()))
+
+
+def test_phase():
+    from step_phase import analyze
+    f = analyze()
+    tables(84,f)
+    assert len(f["turns"])==135
+    assert (f["turns"].query('group=="prefix"').change==0).all()

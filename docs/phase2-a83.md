@@ -13,3 +13,11 @@ For a body pass require all ten A72 mechanical gates including 16 upright, ≥11
 Passed. All 50 additions occurred in strong epochs, increasing walking from 1,054 to 1,104 samples (+4.74%). There were no silent changes. Clean pauses stayed at 16/16 and timely sequences at 15/16. Positive walking sums increased from 117 to 119 of 135 with two right gains (657010 epoch 7 and 657016 epoch 6), no losses and no left change. One initial right direction improved (657014). These are filtered commands. Physical outcomes are scored independently.
 
 [Additions](phase2-a83-additions.csv) · [Epoch screen](phase2-a83-screen.csv) · [Command summaries](phase2-a83-commands.csv)
+
+## Physical result
+
+**Failed.** All 16 stayed upright, paused, advanced and recovered, with 15 correct initial turns and 15 timely sequences. Median speed rose from 10.058 to 10.547 mm/s. Reversals dropped from 115 to 108/135 (55/67 left and 53/68 right). Four improved, eleven worsened and 120 tied. Three correct turns were below 0.05 rad. Late turns fell from 41 to 37/48. Only 657016 passed a full history. The mechanical panel missed right and total accuracy. A57 missed right, pooled, mean and full criteria.
+
+Both newly positive reversal command sums and the newly positive initial command were already physically correct with memory alone. The extra steps increased those angles but could not gain those signs. Seven losses and three gains occurred without an extra step in the current reversal. See [A84](phase2-a84.md). The archive uses the mode name memory because the steering rule is identical to A81. Experiment number distinguishes the walking rules.
+
+[Paired turns](phase2-a83-paired.csv) · [Histories](phase2-a83-histories.csv) · [Gates](phase2-a83-gates.csv) · [Epochs](phase2-a83-epochs.csv) · [Restarts](phase2-a83-restarts.csv) · [Body](phase2-a83-memory.npz)
