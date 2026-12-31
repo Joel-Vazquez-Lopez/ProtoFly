@@ -1,0 +1,7 @@
+seed,epoch,side,induced,rescued,both
+657004,4,1,False,True,False
+657006,3,1,False,False,False
+657006,7,1,False,True,False
+657010,10,1,False,True,False
+657014,2,-1,False,False,False
+657014,6,-1,False,True,False

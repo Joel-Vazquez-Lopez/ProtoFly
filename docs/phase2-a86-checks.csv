@@ -1,0 +1,6 @@
+criterion,observed,threshold,passed
+first,0.0027344889272780115,0.01,True
+peak,0.08056463244996759,0.1,True
+falls,0.0,0.0,True
+resolved,28.0,14.0,True
+new,0.0,2.0,True

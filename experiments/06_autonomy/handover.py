@@ -62,7 +62,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
     w, x, y, z = rotation()
     up.append(1-2*(x*x+y*y))
     sample()
-    def window(r, shift=False):
+    def window(r, shift=False, blend=None):
         nonlocal ms, walking, turn, applied, prev, last, feet
         first_jump = 0.
         schedule = []
@@ -113,6 +113,9 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                     sent = decision(j,applied)
                     effective.append([applied,sent])
                 angles, feet = gait.action_step(dt, drive=1., turn=sent)
+                if blend is not None:
+                    native, _ = blend.action(gait.tau, drive=1., turn=sent)
+                    angles = native + smooth((j+1)/500)*(angles-native)
                 if first and j<100:
                     angles = gait.neutral+u*(angles-gait.neutral)
                 if restart and mode=="grip" and 50<=j<150:
@@ -167,7 +170,14 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
             mj.mj_copyData(backup, foot.model, foot.data)
             offsets = gait.offset, gait.leg_offset
             gait.offset, gait.leg_offset = (x+np.pi for x in offsets)
-            jumps = [window(r,True) for r in rows[i:end]]
+            blend = deepcopy(gait) if probe.exp==86 else None
+            if blend is not None:
+                blend.offset, blend.leg_offset = offsets
+            jumps = []
+            for r in rows[i:end]:
+                jumps.append(window(r,True,blend))
+                if r.walking:
+                    blend = None
             probe.record(i, "shift", initial, poses, up, control, sensor, jumps)
             gait.offset, gait.leg_offset = offsets
             mj.mj_copyData(foot.data, foot.model, backup)
@@ -176,10 +186,11 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 del b[n:]
             sensor[ms:ms+50*(end-i)] = 0
             gains[ms+1:ms+50*(end-i)+1] = 0
-            for a,b in zip(initial,state()):
+            restored = state()
+            for a,b in zip(initial,restored):
                 np.testing.assert_array_equal(a,b)
             jumps = [window(r) for r in rows[i:end]]
-            probe.record(i, "native", initial, poses, up, control, sensor, jumps)
+            probe.record(i, "native", restored, poses, up, control, sensor, jumps)
 
         i = 0
         while i < max(probe.ends.values()):
@@ -191,8 +202,21 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 i += 1
         probe.finish(poses, up, control)
         return
-    for r in rows:
-        window(r)
+    if exp==88:
+        from copy import deepcopy
+        native = deepcopy(gait)
+        offsets = gait.offset, gait.leg_offset
+        shifted = False
+        for r in rows:
+            if r.switch:
+                assert r.walking
+                native.offset, native.leg_offset = gait.offset, gait.leg_offset
+                shifted = not shifted
+                gait.offset, gait.leg_offset = tuple(x+np.pi for x in offsets) if shifted else offsets
+            window(r, shifted, native if r.switch else None)
+    else:
+        for r in rows:
+            window(r)
     sense()
     if mode=="original" and exp==68:
         with np.load("docs/phase2-a66-original.npz") as f:

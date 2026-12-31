@@ -53,5 +53,7 @@ def run(seed,exp=85):
 
 
 if __name__=="__main__":
-    for seed in sys.argv[1:]:
-        run(int(seed))
+    args = sys.argv[1:]
+    exp = 86 if args[0]=='--86' else 85
+    for seed in args[int(exp==86):]:
+        run(int(seed),exp)
