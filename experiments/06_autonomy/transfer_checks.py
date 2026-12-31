@@ -74,3 +74,12 @@ def test_guard():
             end = int(changed[0,0]) if len(changed) else 12000
             np.testing.assert_allclose(data[f"{seed}_guard_up"][:end],data[f"{seed}_pause_up"][:end],atol=1e-7,rtol=0)
     tables(73,dict(epochs=analyze()))
+
+
+def test_yaw():
+    from yaw_transfer import analyze
+    f = analyze()
+    tables(76,f)
+    m = f["misses"]
+    assert len(m)==11
+    np.testing.assert_allclose(m.supportive+m.opposing+m.held,m.total,atol=1e-10)
