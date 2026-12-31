@@ -7,3 +7,9 @@ The A73 development audit found some errors where walking did not overlap useful
 First require at least one additional reversal with a positive filtered sum during walking over A81, no decrease on either side or initial count, no lost clean command pauses or timely sequences, no change on silent samples, and no more than 5% extra walking samples during strong input relative to A81. Record every addition and affected turn. If the screen passes and at least five minutes remain when the A81 workers exit, run all 16 histories. Otherwise report only the screen. Do not reuse the independent panel.
 
 For a body pass require all ten A72 mechanical gates including 16 upright, ≥118/135 correct, ≥54 left, ≥59 right, ≥4 full physical passes and at least one more correct reversal than A81. Report gains and losses against A81, small angles, late accuracy, speed, historical criteria and any falls. No change to defaults.
+
+## Command result
+
+Passed. All 50 additions occurred in strong epochs, increasing walking from 1,054 to 1,104 samples (+4.74%). There were no silent changes. Clean pauses stayed at 16/16 and timely sequences at 15/16. Positive walking sums increased from 117 to 119 of 135 with two right gains (657010 epoch 7 and 657016 epoch 6), no losses and no left change. One initial right direction improved (657014). These are filtered commands. Physical outcomes are scored independently.
+
+[Additions](phase2-a83-additions.csv) · [Epoch screen](phase2-a83-screen.csv) · [Command summaries](phase2-a83-commands.csv)
