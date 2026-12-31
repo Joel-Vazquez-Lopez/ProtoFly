@@ -32,23 +32,17 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 **[A57 independent validation](docs/phase2-a57.md) failed.** Across 16 fresh 12-second histories with noisy, irregular odour changes, the A56 rule increased median speed by 15% but completed 104 of 135 reversals correctly versus 110 with the earlier walking rule. One simulated body overturned. No A56 history passed every physical check.
 
-[A58 traced the overturn](docs/phase2-a58.md) to a brief walking burst during a steering change. Removing either 50 ms half kept the body upright in that replay. Late steering accuracy still declined in stable histories.
+### Can the fly restart without falling?
 
-[A59 tested smoother transitions](docs/phase2-a59.md) between walking, stopping and turning. Blending steering improved late reversals from 32 to 37 of 48, but failed to prevent the fall. Adding a speed ramp caused another history to overturn.
+[A58–A66](docs/recovery.md) traced an overturn to the first swing after a pause. The body rose while two feet were lifting. Changing where the feet landed or how far they reached down left a trade-off between balance and steering.
 
-[A60 measured ground contact and thorax motion](docs/phase2-a60.md). Reducing joint excursions in response to these signals kept all 16 replays upright. A matched fixed reduction did equally well on balance and reversals. Both fell short on speed and pauses, and the tests did not establish an advantage for feedback timing.
+[A72](docs/phase2-a72.md) slowed the steering change at selected restarts and used recent antenna activity to suppress brief walking bursts. All **16 of 16** development replays stayed upright and paused, including the fly that previously fell.
 
-[A61 tested individual leg adjustments](docs/phase2-a61.md). The fly that previously fell stayed upright, but another overturned. Both local and uniform adjustments kept 15/16 upright. The local rule missed more right turns.
+**[The independent test failed](docs/phase2-a75.md).** On 16 new histories, clean pauses improved from 12 to 16. Both controllers stayed upright and made the same **105 of 133** reversals correctly. Neither completed a history with every required behaviour. No control fly fell, so protection against new falls remains unconfirmed.
 
-[A62 tested swing-foot placement](docs/phase2-a62.md). A short tilt trend predicted the next 5 ms of motion. Most paired landings shifted toward the lean, but the median shift fell short and the original fly still overturned.
+On the original development histories, [briefly retaining a motor burst](docs/phase2-a82.md) improved sustained turns from 92 to 98 of 135. The estimate remains uncertain. [One extra walking step](docs/phase2-a83.md) then cost seven correct reversals. Neither change has been validated on fresh histories.
 
-[A63 measured when each leg landed](docs/phase2-a63.md). Forecasting posture reduced touchdown error by 49.7% across 6,818 landings. Most paired forecast landings came after the adjustment had faded. Steering worsened and the original fall persisted.
-
-[A64 held foot corrections until sustained ground support](docs/phase2-a64.md). All 1,710 confirmed supports retained the correction. Foot placement improved, but the original fly still overturned and correct reversals fell from 112 to 102 of 135.
-
-[A65 tested downward leg extension](docs/phase2-a65.md). Extending on every eligible swing increased support within 40 ms from 68.5% to 79.6% on matched steps. Correct reversals fell from 112 to 106 of 135 and the fly still overturned in the original failure case.
-
-[A66 traced the first swing after a pause](docs/phase2-a66.md). Thorax rise and leg motion both lifted the feet. Easing into the restart got the fly through the original failure window, but it overturned later and correct reversals fell from 112 to 107 of 135.
+[Read the full A67–A84 report, including matched steering tests and negative results](docs/phase2-a67-a84.md)
 
 ## What one fly can do
 

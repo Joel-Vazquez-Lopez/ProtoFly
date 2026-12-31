@@ -129,3 +129,9 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A65](phase2-a65.md) measured 0.852 and 1.240 mm of clearance at the corrective decision in 657014. Selective extension triggered only twice before loss. Broad extension raised matched support by 11.1 percentage points but cost six correct reversals. All three conditions kept 15/16 upright.
 
 [A66](phase2-a66.md) measured 0.364 mm of thorax rise and 0.840 mm of right front leg motion relative to the thorax in the first 30 ms. Half lift caused an additional fall. Smoother re-entry delayed the first balance loss in 657014 from 1614 to 2611 ms but reduced correct reversals to 107/135.
+
+## Restart stability and steering
+
+[The A67–A84 report](phase2-a67-a84.md) covers restart mechanics, pauses, independent validation and subsequent steering tests. [A72](phase2-a72.md) passed ten mechanical criteria on development recordings. [A77](phase2-a77.md) reproduced the rescue with identical motion up to the affected restart. [A75](phase2-a75.md) then showed 16/16 clean upright pauses on new histories, up from 12/16. Both conditions reached 105/133 reversals, including 49/65 right, with no full passes. [A79](phase2-a79.md) found drift to the right during straight walking and strong dependence on gait phase. [A80](phase2-a80.md) failed to improve steering with recent rotation feedback. The experimental rules remain separate from the defaults.
+
+[A81](phase2-a81.md) kept a compatible motor burst for up to 150 ms. On development recordings this yielded 115/135 reversals and four full passes. [A82](phase2-a82.md) found six more sustained turns with uncertainty spanning zero. [A83](phase2-a83.md) increased walking but lost seven correct reversals, all on the right in aggregate. [A84](phase2-a84.md) associated later sign losses with altered gait phase. A causal comparison remains open.
