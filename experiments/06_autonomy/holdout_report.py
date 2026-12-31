@@ -30,7 +30,7 @@ def audit(data, seeds=SEEDS):
     r = pd.DataFrame(events,columns="seed mode start gait origin turn duration up minimum max_step".split())
     ref = h.query('mode=="original"').speed.median()
     rev = e[e.epoch>0]
-    paired = rev.pivot(index=["seed","epoch"],columns="mode",values="correct").reset_index()
+    paired = rev.pivot(index=["seed","epoch"],columns="mode",values="correct").rename_axis(columns=None).reset_index()
     assert not paired.isna().any().any()
     paired["delta"] = paired[candidate].astype(int)-paired.original.astype(int)
     byseed = paired.groupby("seed").delta.mean().to_numpy()
