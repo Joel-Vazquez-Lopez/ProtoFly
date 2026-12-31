@@ -1,0 +1,9 @@
+# A81 · Can repeated sensory evidence preserve useful motor bursts?
+
+## Plan before analysis
+
+Use only the original A57 development recordings. A73 and A76 found that some strong reversals have missing walking and others lose positive yaw to opposing motor windows. A79 found signed motor responses for every 500 ms pulse after baseline subtraction. Test two causal decoders using completed samples. Neither sends a turn direction calculated from the odour difference to the body.
+
+Use A71 walking and A72 restart mechanics. Require two successive windows of clear sensory contrast (total ≥1, normalized absolute contrast ≥0.4) agreeing in sign. Veto sets a conflicting raw DNa02 target to zero in the second and later such windows. Memory uses the same veto and, during those coherent windows, retains the latest compatible nonzero DNa02 target for up to three subsequent samples at 0.75 decay per sample if no compatible target replaces it. Clear stored targets on weak, absent or changed evidence. Neither creates a direction without prior motor spikes. Run the existing A54 filter with the resulting targets and normal resets. Walking is unchanged. This sensory sign gate is explicitly hand-set, with no schedule access, and is not evidence of learned steering.
+
+Before body testing require at least five more positive walking-filter sums across the 135 strong reversals than A72, neither side below A72, no loss of initial directions and identical commands to A72 in silent windows for raw target and walking. Record veto counts, memory substitutions and all sign flips. Only advance passing arms if enough time remains. Body criteria, if tested, are all ten A72 gates, ≥118/135 correct, no directional count decrease from 54 left and 59 right, and ≥4 full physical histories. Report historical gates and small positive angles. No application to A74, no tuning from that panel and no default changes.
