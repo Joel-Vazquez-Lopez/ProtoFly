@@ -38,6 +38,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A60 measured ground contact and thorax motion](docs/phase2-a60.md). Reducing joint excursions in response to these signals kept all 16 replays upright. A matched fixed reduction did equally well on balance and reversals. Both fell short on speed and pauses, and the tests did not establish an advantage for feedback timing.
 
+[A61 tested individual leg adjustments](docs/phase2-a61.md). The fly that previously fell stayed upright, but another overturned. Both local and uniform adjustments kept 15/16 upright. The local rule missed more right turns.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

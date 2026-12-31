@@ -117,3 +117,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A59](phase2-a59.md) tested blending steering during overlapping stance and adding a 10 ms gait-speed ramp. Blend improved late turns from 32 to 37 of 48, but both candidates overturned earlier in 657014. Ramp introduced another fall. Neither passed.
 
 [A60](phase2-a60.md) recorded per-leg contact during the falls. Scaling joint excursions from contact and thorax motion kept 16/16 histories upright, as did a matched fixed reduction. Both had 111/135 correct reversals. The tests did not establish that feedback timing was beneficial. Neither candidate passed the combined criteria.
+
+[A61](phase2-a61.md) traced contact positions, reaction forces and moments. No warning marker recurred across two falls. Individual leg feedback kept 657014 upright but overturned 657001. Both arms kept 15/16 upright, with 107/135 correct reversals locally and 111/135 under matched uniform scaling.
