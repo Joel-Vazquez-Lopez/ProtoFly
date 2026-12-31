@@ -42,6 +42,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A62 tested swing-foot placement](docs/phase2-a62.md). A short tilt trend predicted the next 5 ms of motion. Most paired landings shifted toward the lean, but the median shift fell short and the original fly still overturned.
 
+[A63 measured when each leg landed](docs/phase2-a63.md). Forecasting posture reduced touchdown error by 49.7% across 6,818 landings. Most paired forecast landings came after the adjustment had faded. Steering worsened and the original fall persisted.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

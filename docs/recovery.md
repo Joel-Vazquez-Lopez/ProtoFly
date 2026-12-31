@@ -121,3 +121,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A61](phase2-a61.md) traced contact positions, reaction forces and moments. No warning marker recurred across two falls. Individual leg feedback kept 657014 upright but overturned 657001. Both arms kept 15/16 upright, with 107/135 correct reversals locally and 111/135 under matched uniform scaling.
 
 [A62](phase2-a62.md) measured 65.4% tipping and 70.5% recovery persistence over 5 ms. The median landing shift was 0.00583 mm. Both swing rules kept 15/16 upright with 110/135 correct reversals. In 657014 recovery gave way to renewed tipping at scheduled stance onset.
+
+[A63](phase2-a63.md) measured first ground returns from 5 to 58 ms across leg medians. Prediction error fell by 49.7%, but 71.7% of matched forecast landings occurred at or after scheduled stance. Both interventions kept 15/16 upright. Forecast scored 104/135 reversals versus 112/135 with present lean.
