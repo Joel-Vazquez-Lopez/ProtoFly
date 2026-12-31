@@ -1,0 +1,11 @@
+# A95 · Does initial turning rate carry steering errors forward?
+
+## Plan before simulation
+
+Use the same 168 A91 pairs, both directions, 16 development recordings, shams and scoring windows as [A93](phase2-a93.md). Match the donor's instantaneous rate of change of the horizontal heading of the thorax forward axis. Differentiate atan2 of that axis using its world angular velocity. Add only a rotation about the world vertical through the recipient thorax centre of mass. Adjust free-root translation to keep that centre's linear velocity fixed. Rotate the angular increment into root coordinates. Do not copy donor pose, tilt, forward speed, leg configuration, joint rates, phase or motor commands. This is a turning-rate test, not a transfer of an entire angular momentum vector or a controller.
+
+Verify complete checkpoint restoration and same-value shams, donor heading-rate agreement and fixed thorax linear velocity and world horizontal angular components within 1e−8, identical positions and internal joint rates, unchanged contact geometry at onset, equal steering and walking, and sham poses and millisecond up against A91 within 1e−7. Use refreshed physics copies for initial velocity measurement. Check the induced velocity at each contacting tarsal point against the vertical rotation crossed with its lever arm, within 1e−8 mm/s. Report how many swaps affect contacting feet, peak point-speed change and contact-free cases. These are instantaneous velocity changes, not integrated slip. Stop interpretation on a failed verification.
+
+## Criteria
+
+Keep A93 thresholds. On the 60 pairs with ≥0.05 rad original difference, require both swaps to close at least half the absolute signed-yaw gap with up ≥0.8 throughout the scored turn in ≥30 pairs across ≥8 recordings. Secondary sensitivity requires ≥20% of all 168 pairs to have at least one stable absolute change ≥0.05 rad, spanning ≥8 recordings. Both tests require zero new balance losses across 336 interventions. Report all one-way effects, sign flips including the four original disagreements, lag, side, prior instability, 50 ms versus endpoint effects and 10,000 paired whole-history bootstrap draws for the reciprocal fraction using A93 indices. Compare with A93 on the same pairs. No trial replacement or controller changes. Use at most two low-priority workers.
