@@ -1,0 +1,6 @@
+criterion,observed,required,passed
+upright,16.0,16.0,True
+speed,0.96845943021926,0.95,True
+turn_gain,0.0,4.0,False
+sustained_gain,8.0,5.0,True
+right,56.0,60.0,False

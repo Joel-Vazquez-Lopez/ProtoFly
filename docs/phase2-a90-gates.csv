@@ -1,0 +1,13 @@
+criterion,observed,required,passed
+upright,16.0,16.0,True
+upright_pause,16.0,15.0,True
+recovery,16.0,15.0,True
+advance,16.0,15.0,True
+initial,15.0,15.0,True
+late,38.0,41.0,False
+full,2.0,4.0,False
+correct,111.0,118.0,False
+left,55.0,55.0,True
+right,56.0,60.0,False
+speed,0.96845943021926,0.9,True
+sustained,96.0,98.0,False
