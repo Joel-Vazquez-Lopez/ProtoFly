@@ -1,0 +1,4 @@
+mode,upright,gain,loss,more_positive,less_negative,tied,sustained_gain,sustained_loss,left_delta,right_delta,improved,worsened,mean,lower,upper,passed
+boost,16,5,10,3,2,0,6,11,2,-7,2,6,-0.035590277777777776,-0.07855034722222222,0.008655753968253967,False
+feedback,16,4,7,4,0,0,4,4,1,-1,3,3,0.0012896825396825403,-0.035342261904761904,0.03745101686507935,False
+memory,16,5,3,2,3,0,9,3,4,2,5,1,0.04330357142857143,-0.0026785714285714277,0.09196428571428572,True
