@@ -1,0 +1,4 @@
+measure,observed,limit,passed
+constraint,4.2695989670165463e-16,0.01,True
+momentum_1,0.003061037113338094,0.1,True
+momentum_50,0.002066610113264162,0.15,True

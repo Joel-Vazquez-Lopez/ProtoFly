@@ -12,7 +12,7 @@ def path(exp, seed, mode):
     return Path(f"results/phase2_a{exp}_{seed}_{mode}.npz")
 
 
-def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
+def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, observer=None):
     from flygym.anatomy import BodySegment
     from flygym.compose import ActuatorType
     from protofly.agents.nmf_gait import build_sim, Gait, _yaw
@@ -27,6 +27,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
     foot = Gauge(sim, fly, gait)
     weight = -foot.model.body_mass.sum()*foot.model.opt.gravity[2]
     assert weight > 0
+    if observer is not None:
+        observer.setup(foot)
     start = sim.time
     turn = applied = 0.
     last = gait.neutral.copy()
@@ -140,6 +142,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
             sim.set_actuator_inputs(fly.name, ActuatorType.POSITION, angles)
             sim.set_leg_adhesion_states(fly.name, feet)
             sim.step()
+            if observer is not None:
+                observer.read(ms*10+j%10)
             if j%10==9:
                 _, x, y, _ = rotation()
                 up.append(1-2*(x*x+y*y))
@@ -278,6 +282,9 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
         for r in rows:
             window(r)
     sense()
+    if observer is not None:
+        observer.finish(poses,control,up[1:])
+        return
     if mode=="original" and exp==68:
         with np.load("docs/phase2-a66-original.npz") as f:
             for k, v in [("poses", poses), ("up", up[1:])]:

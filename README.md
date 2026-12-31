@@ -56,6 +56,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A98 directly adjusted each front leg](docs/phase2-a98.md) in both directions from identical starting states. All 532 active pulses preserved balance. None corrected a missed turn, and two cost a previously correct turn. [A99](docs/phase2-a99.md) found that larger vertical force changes did not consistently produce larger steering changes.
 
+[A100](docs/phase2-a100.md) measured the turning forces from all six legs. [A101](docs/phase2-a101.md) found that walk commands covered a median **80% of successful turns and 35% of misses**. [A102](docs/phase2-a102.md) found different problems on each side. Steering while walking already favoured left on 11 of 12 left misses, but favoured right on only 1 of 8 right misses.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
