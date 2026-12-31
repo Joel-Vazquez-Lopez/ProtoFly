@@ -83,3 +83,10 @@ def test_yaw():
     m = f["misses"]
     assert len(m)==11
     np.testing.assert_allclose(m.supportive+m.opposing+m.held,m.total,atol=1e-10)
+
+
+def test_local():
+    from local_restart import analyze
+    f = analyze()
+    tables(77,f)
+    assert len(f["pairs"])==14 and len(f["trace"])==100

@@ -45,3 +45,12 @@ def test_validation():
             assert abs(turn-cmd.turn.iloc[i+1])<1e-9
             assert cmd.walking.iloc[i+1]==(alive and not held)
             assert bool(data[f"{seed}_original_control"][i,3])==alive
+
+
+def test_error_partition():
+    from holdout_errors import analyze
+    f = analyze()
+    tables(78,f)
+    a = f["errors"]
+    np.testing.assert_allclose(a.supportive+a.opposing+a.held,a.yaw,atol=1e-10)
+    assert a.groupby("mode").size().nunique()==1
