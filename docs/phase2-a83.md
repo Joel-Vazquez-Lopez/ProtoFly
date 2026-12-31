@@ -1,0 +1,9 @@
+# A83 · Can a final walking step use a pending turn?
+
+## Plan before analysis or A81 body scores
+
+The A73 development audit found some errors where walking did not overlap useful turn commands. Use the same A57 recordings and A81 motor memory. Test one extra 50 ms walking sample at a transition from walking to stopped. Require A71 walking in the immediately preceding sample, no current A71 suppression, two consecutive active samples with normalized absolute contrast ≥0.4 and the same dominant antenna, and a nonzero current A81 motor target compatible with that side. Do not feed the added walking sample back into the decision. Keep A81 steering, gait and selective restart interpolation. Never start a bout from rest. No scoring labels, schedule, future movement or odour identity enter the rule.
+
+First require at least one additional reversal with a positive filtered sum during walking over A81, no decrease on either side or initial count, no lost clean command pauses or timely sequences, no change on silent samples, and no more than 5% extra walking samples during strong input relative to A81. Record every addition and affected turn. If the screen passes and at least five minutes remain when the A81 workers exit, run all 16 histories. Otherwise report only the screen. Do not reuse the independent panel.
+
+For a body pass require all ten A72 mechanical gates including 16 upright, ≥118/135 correct, ≥54 left, ≥59 right, ≥4 full physical passes and at least one more correct reversal than A81. Report gains and losses against A81, small angles, late accuracy, speed, historical criteria and any falls. No change to defaults.
