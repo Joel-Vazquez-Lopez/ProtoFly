@@ -36,6 +36,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A59 tested smoother transitions](docs/phase2-a59.md) between walking, stopping and turning. Blending steering improved late reversals from 32 to 37 of 48, but failed to prevent the fall. Adding a speed ramp caused another history to overturn.
 
+[A60 measured ground contact and thorax motion](docs/phase2-a60.md). Reducing joint excursions in response to these signals kept all 16 replays upright. A matched fixed reduction did equally well on balance and reversals. Both fell short on speed and pauses, and the tests did not establish an advantage for feedback timing.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

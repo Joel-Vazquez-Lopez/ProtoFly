@@ -62,19 +62,19 @@ def measure(data,seed,mode):
             c[:,2].max(),pre,speed,final,air,drift,upright,advance,pause,recovery,timely,passed],epochs
 
 
-def audit(data):
+def audit(data,modes=MODES):
     h = pd.read_csv(REF+"histories.csv")
     base = h[h.rule=="a56"].set_index("seed")
     old = h[h.rule=="a55"].speed.median()
     ref = pd.read_csv(REF+"epochs.csv")
     ref = ref[(ref.rule=="a56")&(ref.kind!="weak")].set_index(["seed","epoch"])
-    results = [measure(data,s,m) for s in SEEDS for m in MODES]
+    results = [measure(data,s,m) for s in SEEDS for m in modes]
     d = pd.DataFrame([a for a,_ in results],columns=("seed mode initial mean_reversal early late min_ms min_50ms max_jump "
         "pre_speed speed final_speed air_path drift upright advance pause recovery timely full").split())
     e = pd.DataFrame([r for _,rows in results for r in rows],columns="seed mode epoch start end side signed_yaw correct robust walking".split())
     e["baseline"] = [ref.loc[s,j].correct for s,j in zip(e.seed,e.epoch)]
     gates = []
-    for mode in MODES:
+    for mode in modes:
         s = d[d["mode"]==mode].set_index("seed")
         r = e[(e["mode"]==mode)&(e.epoch>0)]
         assert len(r)==135
