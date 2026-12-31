@@ -35,7 +35,7 @@ def verify(data, seed, mode):
         ms, phase = event[:2].astype(int)
         assert phase==walk[:window].sum()*50
         out, stay = groups(phase)
-        guard = mode=="guard" and abs(event[3]-event[2])>.4 and abs(event[3])>.6
+        guard = mode in ("guard","boost","feedback","memory","veto") and abs(event[3]-event[2])>.4 and abs(event[3])>.6
         duration = 500 if mode=="turn" or guard else 100
         assert event[4]==duration
         u = np.minimum(1.,np.arange(1,501)/duration)

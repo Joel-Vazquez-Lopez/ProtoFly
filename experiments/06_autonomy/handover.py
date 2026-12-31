@@ -12,7 +12,7 @@ def path(exp, seed, mode):
     return Path(f"results/phase2_a{exp}_{seed}_{mode}.npz")
 
 
-def simulate(seed, mode, exp=68, commands=None):
+def simulate(seed, mode, exp=68, commands=None, feedback=None):
     from flygym.anatomy import BodySegment
     from flygym.compose import ActuatorType
     from protofly.agents.nmf_gait import build_sim, Gait, _yaw
@@ -35,6 +35,7 @@ def simulate(seed, mode, exp=68, commands=None):
     gains = np.zeros((12001, 6))
     lean = np.zeros((12001, 2))
     ramps = []
+    effective = []
     restarts = []
     prev = False
     active = {}
@@ -67,11 +68,13 @@ def simulate(seed, mode, exp=68, commands=None):
         origin = applied
         first = gait.tau == 0
         restart = bool(r.walking and not prev and not first)
-        guard = mode=="guard" and abs(turn-origin)>.4 and abs(turn)>.6
+        guard = (mode in ("guard","memory","veto") or feedback is not None) and abs(turn-origin)>.4 and abs(turn)>.6
         duration = 500 if restart and (mode=="turn" or guard) else 100
         out, stay = groups(walking)
         if restart:
             restarts.append([ms, walking, origin, turn, duration])
+        if feedback is not None:
+            decision = feedback(mode,r,turn,poses,control)
         jump = 0.
         for j in range(500):
             if j%10 == 0:
@@ -102,7 +105,11 @@ def simulate(seed, mode, exp=68, commands=None):
             if r.walking:
                 u = smooth(min(1., (j+1)/duration))
                 applied = origin+(turn-origin)*u if j<duration else turn
-                angles, feet = gait.action_step(dt, drive=1., turn=applied)
+                sent = applied
+                if feedback is not None:
+                    sent = decision(j,applied)
+                    effective.append([applied,sent])
+                angles, feet = gait.action_step(dt, drive=1., turn=sent)
                 if first and j<100:
                     angles = gait.neutral+u*(angles-gait.neutral)
                 if restart and mode=="grip" and 50<=j<150:
@@ -138,7 +145,8 @@ def simulate(seed, mode, exp=68, commands=None):
                 np.testing.assert_allclose(v, f[f"{seed}_original_{k}"], atol=1e-7, rtol=0)
     np.savez_compressed(path(exp,seed,mode), poses=poses, up=up[1:], control=control, events=events,
                         lean=lean, sensor=sensor, weight=weight, gains=gains,
-                        ramps=np.asarray(ramps).reshape(-1,500,8), restarts=restarts)
+                        ramps=np.asarray(ramps).reshape(-1,500,8), restarts=restarts,
+                        **({"effective":np.asarray(effective).reshape(-1,500,2)} if feedback is not None else {}))
     print(exp, seed, mode, "complete", flush=True)
 
 
