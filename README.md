@@ -40,6 +40,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A61 tested individual leg adjustments](docs/phase2-a61.md). The fly that previously fell stayed upright, but another overturned. Both local and uniform adjustments kept 15/16 upright. The local rule missed more right turns.
 
+[A62 tested swing-foot placement](docs/phase2-a62.md). A short tilt trend predicted the next 5 ms of motion. Most paired landings shifted toward the lean, but the median shift fell short and the original fly still overturned.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

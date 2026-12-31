@@ -119,3 +119,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A60](phase2-a60.md) recorded per-leg contact during the falls. Scaling joint excursions from contact and thorax motion kept 16/16 histories upright, as did a matched fixed reduction. Both had 111/135 correct reversals. The tests did not establish that feedback timing was beneficial. Neither candidate passed the combined criteria.
 
 [A61](phase2-a61.md) traced contact positions, reaction forces and moments. No warning marker recurred across two falls. Individual leg feedback kept 657014 upright but overturned 657001. Both arms kept 15/16 upright, with 107/135 correct reversals locally and 111/135 under matched uniform scaling.
+
+[A62](phase2-a62.md) measured 65.4% tipping and 70.5% recovery persistence over 5 ms. The median landing shift was 0.00583 mm. Both swing rules kept 15/16 upright with 110/135 correct reversals. In 657014 recovery gave way to renewed tipping at scheduled stance onset.
