@@ -54,3 +54,23 @@ def test_commands():
                 else:
                     held = len(a)>=5 and ratios.mean()<.35
             assert d.walking.iloc[i+1]==(alive and not held)
+
+
+def test_guard():
+    from guard_report import command
+    from pause_guard import MODES as m
+    from reversal_source import analyze
+    data = archive(72,m)
+    tables(72,audit(data,m,command))
+    with np.load("docs/phase2-a66-original.npz") as original:
+        for seed in SEEDS:
+            cmd = command(seed,"pause")
+            delta = np.flatnonzero(cmd.walking!=cmd.baseline)
+            stop = 50*(delta[0]-1) if len(delta) else 12000
+            np.testing.assert_allclose(data[f"{seed}_pause_up"][:stop],original[f"{seed}_original_up"][:stop],
+                                       atol=1e-7,rtol=0)
+            r = data[f"{seed}_guard_restarts"]
+            changed = r[r[:,4]==500]
+            end = int(changed[0,0]) if len(changed) else 12000
+            np.testing.assert_allclose(data[f"{seed}_guard_up"][:end],data[f"{seed}_pause_up"][:end],atol=1e-7,rtol=0)
+    tables(73,dict(epochs=analyze()))

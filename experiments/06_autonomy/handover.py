@@ -132,7 +132,7 @@ def simulate(seed, mode, exp=68, commands=None):
         sample()
         control.append([gait.tau, applied, jump, int(r.walking), 0, 0])
     sense()
-    if mode=="original":
+    if mode=="original" and exp==68:
         with np.load("docs/phase2-a66-original.npz") as f:
             for k, v in [("poses", poses), ("up", up[1:])]:
                 np.testing.assert_allclose(v, f[f"{seed}_original_{k}"], atol=1e-7, rtol=0)
