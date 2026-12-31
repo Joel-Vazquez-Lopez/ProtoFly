@@ -9,7 +9,7 @@ WINDOWS = 240
 
 
 def streams(seed):
-    assert seed in SEEDS
+    assert seed in SEEDS or seed in range(674001,674017)
     return [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(4)]
 
 

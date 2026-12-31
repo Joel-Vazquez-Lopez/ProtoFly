@@ -12,7 +12,7 @@ CELLS = {"DNge054":GE,"DNbe003":BE}
 BASE = "docs/phase2-a32-"
 
 
-def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False,irregular=False,noisy=False):
+def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_class=None,trace48=False,depress=False,bilateral=False,irregular=False,noisy=False,noisy_output=None):
     import brian2 as b
     from protofly.connectome.network import build_flywire_network
     nd = pd.read_csv("data/raw/flywire/neurons.csv.gz")
@@ -41,6 +41,8 @@ def simulate(seed,gains=None,tag="a34",trace44=False,steering_gain=0,central_cla
     if irregular:
         if noisy:
             from noisy import generate as fresh_events, schedule, rates, WINDOWS, BASE as noisy_base
+            if noisy_output is not None:
+                noisy_base = noisy_output
             windows = WINDOWS
         else:
             from irregular import generate as fresh_events, schedule

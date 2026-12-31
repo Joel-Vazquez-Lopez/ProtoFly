@@ -16,12 +16,12 @@ def load():
     return data
 
 
-def measure(data,seed,mode):
+def measure(data,seed,mode,commands=None,plan=None):
     a,up,c = [data[f"{seed}_{mode}_{k}"] for k in ("poses","up","control")]
     assert a.shape==(241,7) and up.shape==(12000,) and c.shape==(240,6)
     assert np.isfinite(up).all() and np.isfinite(c).all()
     np.testing.assert_allclose(up[49::50],a[1:,6],atol=1e-10)
-    d = trace(seed,"a56")
+    d = trace(seed,"a56") if commands is None else commands
     w = d.walking.to_numpy()[1:]
     np.testing.assert_allclose(a[:,1],d.turn,atol=1e-9,rtol=0)
     np.testing.assert_array_equal(w,c[:,3])
@@ -39,7 +39,7 @@ def measure(data,seed,mode):
         assert abs(applied-c[i,1])<1e-9
     assert (c[~w&~(stop&ramp),2]==0).all()
     dy,v,l = motion(a)
-    plan = schedule(seed)
+    plan = schedule(seed) if plan is None else plan
     first,end,offset = plan[0][0],plan[-3][1],plan[-1][1]
     epochs = []
     signs = []
@@ -62,13 +62,13 @@ def measure(data,seed,mode):
             c[:,2].max(),pre,speed,final,air,drift,upright,advance,pause,recovery,timely,passed],epochs
 
 
-def audit(data,modes=MODES):
+def audit(data,modes=MODES,commands=None):
     h = pd.read_csv(REF+"histories.csv")
     base = h[h.rule=="a56"].set_index("seed")
     old = h[h.rule=="a55"].speed.median()
     ref = pd.read_csv(REF+"epochs.csv")
     ref = ref[(ref.rule=="a56")&(ref.kind!="weak")].set_index(["seed","epoch"])
-    results = [measure(data,s,m) for s in SEEDS for m in modes]
+    results = [measure(data,s,m,None if commands is None else commands(s,m)) for s in SEEDS for m in modes]
     d = pd.DataFrame([a for a,_ in results],columns=("seed mode initial mean_reversal early late min_ms min_50ms max_jump "
         "pre_speed speed final_speed air_path drift upright advance pause recovery timely full").split())
     e = pd.DataFrame([r for _,rows in results for r in rows],columns="seed mode epoch start end side signed_yaw correct robust walking".split())
@@ -78,7 +78,8 @@ def audit(data,modes=MODES):
         s = d[d["mode"]==mode].set_index("seed")
         r = e[(e["mode"]==mode)&(e.epoch>0)]
         assert len(r)==135
-        np.testing.assert_array_equal(s.timely,base.timely)
+        if commands is None:
+            np.testing.assert_array_equal(s.timely,base.timely)
         shared = [("left",r[r.side==1].correct.mean(),.80),("right",r[r.side==-1].correct.mean(),.80),
                   ("initial",s.initial.sum(),15),("upright",s.upright.sum(),16),("pause",s.pause.sum(),15),
                   ("recovery",s.recovery.sum(),15)]

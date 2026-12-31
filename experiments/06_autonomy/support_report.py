@@ -26,7 +26,7 @@ def ramp(z):
     return v*v*(3-2*v)
 
 
-def measure(data, seed, mode):
+def measure(data, seed, mode, *, gradual_grip=False):
     k = f"{seed}_{mode}_"
     up = np.r_[data[k+"poses"][0, 6], data[k+"up"]]
     lost = np.flatnonzero(up < .8)
@@ -37,7 +37,10 @@ def measure(data, seed, mode):
     lean, gains, sensor, ev, weight = [data[k+key] for key in ("lean", "gains", "sensor", "events", "weight")]
     assert np.isfinite(sensor).all() and np.isfinite(ev).all()
     assert np.all(sensor[:, :, 0] >= sensor[:, :, 1])
-    assert np.isin(sensor[:, :, 3], [0, 1]).all()
+    if gradual_grip:
+        assert ((sensor[:, :, 3]>=0) & (sensor[:, :, 3]<=1)).all()
+    else:
+        assert np.isin(sensor[:, :, 3], [0, 1]).all()
     np.testing.assert_allclose(up**2+(lean**2).sum(axis=1), 1., atol=1e-9, rtol=0)
     assert (np.abs(ev[:, 6:])<=.08).all() and ev[:, 6:].any(axis=1).all()
     ok = confirmed(sensor, weight)
