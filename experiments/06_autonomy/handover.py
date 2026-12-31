@@ -202,7 +202,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 i += 1
         probe.finish(poses, up, control)
         return
-    if exp==88:
+    if exp in (88,90):
         from copy import deepcopy
         native = deepcopy(gait)
         offsets = gait.offset, gait.leg_offset

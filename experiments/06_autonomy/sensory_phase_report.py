@@ -30,7 +30,7 @@ def switches(seed):
     return expected,side
 
 
-def audit(data):
+def audit(data, trigger=switches):
     h,e,historical = score(data,["memory"],commands)
     h["upright_pause"] = h.upright & h.pause
     h["loss_ms"] = [next(iter(np.flatnonzero(data[f"{s}_memory_up"]<.8)+1),-1) for s in h.seed]
@@ -40,7 +40,7 @@ def audit(data):
     with np.load("docs/phase2-a81-memory.npz") as f:
         for seed in SEEDS:
             k = f"{seed}_memory_"
-            changed,side = switches(seed)
+            changed,side = trigger(seed)
             shifted = np.cumsum(changed)%2
             c = data[k+"control"]
             np.testing.assert_array_equal(c[:,[0,1,3]],f[k+"control"][:,[0,1,3]])

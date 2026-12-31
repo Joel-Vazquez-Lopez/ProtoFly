@@ -1,0 +1,12 @@
+mode,panel,criterion,observed,required,passed
+memory,A57,left,0.8507462686567164,0.8,True
+memory,A57,right,0.7941176470588235,0.8,False
+memory,A57,initial,15.0,15.0,True
+memory,A57,upright,16.0,16.0,True
+memory,A57,pause,16.0,15.0,True
+memory,A57,recovery,16.0,15.0,True
+memory,A57,pooled,0.8222222222222222,0.875,False
+memory,A57,mean,0.8246279761904762,0.85,False
+memory,A57,timely,15.0,15.0,True
+memory,A57,full,3.0,12.0,False
+memory,A57,speed_vs_a55,0.9751443506996939,0.9,True

@@ -1,0 +1,4 @@
+criterion,observed,threshold,passed
+retained,2,2,True
+other_losses,3,1,False
+unstable,0,0,True
