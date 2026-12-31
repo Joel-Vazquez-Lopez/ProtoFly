@@ -1,0 +1,6 @@
+criterion,observed,threshold,passed
+rescued,0,4,False
+induced,2,4,False
+both,0,3,False
+falls,28,0,False
+retained_losses,11,3,False

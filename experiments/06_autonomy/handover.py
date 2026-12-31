@@ -12,7 +12,7 @@ def path(exp, seed, mode):
     return Path(f"results/phase2_a{exp}_{seed}_{mode}.npz")
 
 
-def simulate(seed, mode, exp=68, commands=None, feedback=None):
+def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
     from flygym.anatomy import BodySegment
     from flygym.compose import ActuatorType
     from protofly.agents.nmf_gait import build_sim, Gait, _yaw
@@ -62,7 +62,10 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None):
     w, x, y, z = rotation()
     up.append(1-2*(x*x+y*y))
     sample()
-    for r in d.iloc[1:].itertuples():
+    def window(r, shift=False):
+        nonlocal ms, walking, turn, applied, prev, last, feet
+        first_jump = 0.
+        schedule = []
         if r.clear_turn:
             turn = 0.
         origin = applied
@@ -87,7 +90,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None):
                     mag = np.linalg.norm(lean[ms])
                     if mag>=.15:
                         direction = np.array(body(lean[ms]/mag, -yaw))
-                        for leg in ([1, 3, 5] if walking%100==20 else [0, 2, 4]):
+                        for leg in ([1, 3, 5] if (walking%100==20) != shift else [0, 2, 4]):
                             if ground[leg]:
                                 continue
                             assert leg not in active
@@ -124,6 +127,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None):
                     if j%10==9:
                         gains[ms+1, leg] = gain
                 jump = max(jump, np.max(np.abs(angles-last)))
+                if j==0:
+                    first_jump = jump
             else:
                 angles, feet = last, np.ones(6)
             last = angles
@@ -138,6 +143,56 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None):
         prev = r.walking
         sample()
         control.append([gait.tau, applied, jump, int(r.walking), 0, 0])
+        return first_jump
+
+    rows = list(d.iloc[1:].itertuples())
+    if probe is not None:
+        from copy import deepcopy
+        mj = foot.mj
+        backup = mj.MjData(foot.model)
+
+        def state():
+            kind = mj.mjtState.mjSTATE_INTEGRATION
+            x = np.empty(mj.mj_stateSize(foot.model, kind))
+            mj.mj_getState(foot.model, foot.data, x, kind)
+            contacts = np.array([[c.geom1,c.geom2,c.dist,*c.pos,*c.frame] for c in foot.data.contact])
+            return x, contacts, np.r_[ms, walking, turn, applied, prev, gait.tau, last, feet]
+
+        def fork(i,end):
+            nonlocal ms, walking, turn, applied, prev, last, feet, active
+            buffers = [poses, up, control, events, ramps, restarts]
+            sizes = list(map(len,buffers))
+            snapshot = deepcopy((ms, walking, turn, applied, prev, last, feet, active, gait.tau))
+            initial = state()
+            mj.mj_copyData(backup, foot.model, foot.data)
+            offsets = gait.offset, gait.leg_offset
+            gait.offset, gait.leg_offset = (x+np.pi for x in offsets)
+            jumps = [window(r,True) for r in rows[i:end]]
+            probe.record(i, "shift", initial, poses, up, control, sensor, jumps)
+            gait.offset, gait.leg_offset = offsets
+            mj.mj_copyData(foot.data, foot.model, backup)
+            ms, walking, turn, applied, prev, last, feet, active, gait.tau = snapshot
+            for b,n in zip(buffers,sizes):
+                del b[n:]
+            sensor[ms:ms+50*(end-i)] = 0
+            gains[ms+1:ms+50*(end-i)+1] = 0
+            for a,b in zip(initial,state()):
+                np.testing.assert_array_equal(a,b)
+            jumps = [window(r) for r in rows[i:end]]
+            probe.record(i, "native", initial, poses, up, control, sensor, jumps)
+
+        i = 0
+        while i < max(probe.ends.values()):
+            if i in probe.ends:
+                fork(i,probe.ends[i])
+                i = probe.ends[i]
+            else:
+                window(rows[i])
+                i += 1
+        probe.finish(poses, up, control)
+        return
+    for r in rows:
+        window(r)
     sense()
     if mode=="original" and exp==68:
         with np.load("docs/phase2-a66-original.npz") as f:
