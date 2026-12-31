@@ -50,6 +50,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A91 tested what lasts after a switch](docs/phase2-a91.md). When the original gait schedule returned, the amount of rotation still changed by at least 0.05 rad in 60 of 168 later comparisons. Direction changed in only four, compared with 31 when the shifted schedule persisted. [A92](docs/phase2-a92.md) traced one brief balance dip. Neither intervention improved steering.
 
+[A93 swapped horizontal velocity](docs/phase2-a93.md) at the start of later turns. Only one of 336 swaps changed rotation by at least 0.05 rad. None of 60 large steering differences shrank by half in both directions. [A94](docs/phase2-a94.md) found larger effects during walking, but the imposed velocity changes were also much larger.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

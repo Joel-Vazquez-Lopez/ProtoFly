@@ -161,7 +161,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
             contacts = np.array([[c.geom1,c.geom2,c.dist,*c.pos,*c.frame] for c in foot.data.contact])
             return x, contacts, np.r_[ms, walking, turn, applied, prev, gait.tau, last, feet]
 
-        def checkpoint(i,end):
+        def checkpoint(i,end,backup=backup):
             nonlocal ms, walking, turn, applied, prev, last, feet, active
             buffers = [poses, up, control, events, ramps, restarts]
             sizes = list(map(len,buffers))
@@ -185,6 +185,19 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 return restored
 
             return initial, offsets, restore
+
+        if probe.exp==93:
+            thorax = int(sim._internal_bodyids_by_fly[fly.name][th])
+            probe.setup(foot,thorax)
+            for i in range(max(probe.ends.values())):
+                if i in probe.ends:
+                    end = probe.ends[i]
+                    _,offsets,restore = checkpoint(i,end)
+                    probe.branch(i,rows,offsets,gait,window,checkpoint,restore,poses,up,control)
+                    restore()
+                window(rows[i])
+            probe.finish()
+            return
 
         if probe.exp==91:
             thorax = int(sim._internal_bodyids_by_fly[fly.name][th])

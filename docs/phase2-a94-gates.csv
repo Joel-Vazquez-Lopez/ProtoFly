@@ -1,0 +1,7 @@
+criterion,observed,threshold,passed
+minimum_pairs,46.0,20.0,True
+twice,0.006786656834651625,1.123078963161106e-09,True
+gap,0.006786656273112143,0.01,False
+recordings,15.0,8.0,True
+agree,14.0,11.25,True
+normalized,-1.0,1.0,False
