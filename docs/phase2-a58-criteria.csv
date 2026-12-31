@@ -1,0 +1,13 @@
+panel,test,error_increase,contribution,passed
+all,no_walk,8,0,False
+all,target,8,-3,False
+all,walking_target,8,7,True
+all,filter,8,0,False
+all,body,8,4,True
+all,fresh_body,8,4,True
+stable,no_walk,6,0,False
+stable,target,6,-3,False
+stable,walking_target,6,4,True
+stable,filter,6,0,False
+stable,body,6,5,True
+stable,fresh_body,6,1,False

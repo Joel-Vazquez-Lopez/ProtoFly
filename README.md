@@ -32,6 +32,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 **[A57 independent validation](docs/phase2-a57.md) failed.** Across 16 fresh 12-second histories with noisy, irregular odour changes, the A56 rule increased median speed by 15% but completed 104 of 135 reversals correctly versus 110 with the earlier walking rule. One simulated body overturned. No A56 history passed every physical check.
 
+[A58 traced the overturn](docs/phase2-a58.md) to a brief walking burst during a steering change. Removing either 50 ms half kept the body upright in that replay. Late steering accuracy still declined in stable histories.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
