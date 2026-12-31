@@ -161,7 +161,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
             contacts = np.array([[c.geom1,c.geom2,c.dist,*c.pos,*c.frame] for c in foot.data.contact])
             return x, contacts, np.r_[ms, walking, turn, applied, prev, gait.tau, last, feet]
 
-        def fork(i,end):
+        def checkpoint(i,end):
             nonlocal ms, walking, turn, applied, prev, last, feet, active
             buffers = [poses, up, control, events, ramps, restarts]
             sizes = list(map(len,buffers))
@@ -169,6 +169,45 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
             initial = state()
             mj.mj_copyData(backup, foot.model, foot.data)
             offsets = gait.offset, gait.leg_offset
+
+            def restore():
+                nonlocal ms, walking, turn, applied, prev, last, feet, active
+                gait.offset, gait.leg_offset = offsets
+                mj.mj_copyData(foot.data, foot.model, backup)
+                ms, walking, turn, applied, prev, last, feet, active, gait.tau = deepcopy(snapshot)
+                for b,n in zip(buffers,sizes):
+                    del b[n:]
+                sensor[ms:ms+50*(end-i)] = 0
+                gains[ms+1:ms+50*(end-i)+1] = 0
+                restored = state()
+                for a,b in zip(initial,restored):
+                    np.testing.assert_array_equal(a,b)
+                return restored
+
+            return initial, offsets, restore
+
+        if probe.exp==91:
+            thorax = int(sim._internal_bodyids_by_fly[fly.name][th])
+            def velocity():
+                v = np.empty(6)
+                mj.mj_objectVelocity(foot.model, foot.data, mj.mjtObj.mjOBJ_BODY, thorax, v, 0)
+                return v
+
+            native_velocity = []
+            for i in range(max(probe.ends.values())):
+                if i in probe.ends:
+                    end = probe.ends[i]
+                    initial, offsets, restore = checkpoint(i,end)
+                    probe.branch(i, rows, offsets, gait, window, velocity, restore,
+                                 poses, up, control, sensor)
+                    probe.initial[i] = restore()
+                native_velocity.append(velocity())
+                window(rows[i])
+            probe.complete(poses, up, control, sensor, native_velocity)
+            return
+
+        def fork(i,end):
+            initial, offsets, restore = checkpoint(i,end)
             gait.offset, gait.leg_offset = (x+np.pi for x in offsets)
             blend = deepcopy(gait) if probe.exp==86 else None
             if blend is not None:
@@ -179,16 +218,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None):
                 if r.walking:
                     blend = None
             probe.record(i, "shift", initial, poses, up, control, sensor, jumps)
-            gait.offset, gait.leg_offset = offsets
-            mj.mj_copyData(foot.data, foot.model, backup)
-            ms, walking, turn, applied, prev, last, feet, active, gait.tau = snapshot
-            for b,n in zip(buffers,sizes):
-                del b[n:]
-            sensor[ms:ms+50*(end-i)] = 0
-            gains[ms+1:ms+50*(end-i)+1] = 0
-            restored = state()
-            for a,b in zip(initial,restored):
-                np.testing.assert_array_equal(a,b)
+            restored = restore()
             jumps = [window(r) for r in rows[i:end]]
             probe.record(i, "native", restored, poses, up, control, sensor, jumps)
 

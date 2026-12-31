@@ -1,0 +1,13 @@
+criterion,observed,required,passed
+eligible_histories,16.0,10.0,True
+large_fraction,0.35714285714285715,0.2,True
+affected_histories,16.0,6.0,True
+stable,0.0,1.0,False
+keep_stable,0.0,1.0,False
+keep_net_0,-1.0,3.0,False
+keep_net_1,-8.0,0.0,False
+keep_net_2,-4.0,0.0,False
+return_stable,0.0,1.0,False
+return_net_0,-3.0,3.0,False
+return_net_1,-1.0,0.0,False
+return_net_2,-2.0,0.0,False
