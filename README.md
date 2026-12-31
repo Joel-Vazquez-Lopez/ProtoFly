@@ -44,6 +44,8 @@ Fourteen replays passed every physical check. One missed the initial right turn 
 
 [A63 measured when each leg landed](docs/phase2-a63.md). Forecasting posture reduced touchdown error by 49.7% across 6,818 landings. Most paired forecast landings came after the adjustment had faded. Steering worsened and the original fall persisted.
 
+[A64 held foot corrections until sustained ground support](docs/phase2-a64.md). All 1,710 confirmed supports retained the correction. Foot placement improved, but the original fly still overturned and correct reversals fell from 112 to 102 of 135.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

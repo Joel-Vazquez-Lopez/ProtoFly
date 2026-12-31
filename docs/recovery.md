@@ -123,3 +123,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A62](phase2-a62.md) measured 65.4% tipping and 70.5% recovery persistence over 5 ms. The median landing shift was 0.00583 mm. Both swing rules kept 15/16 upright with 110/135 correct reversals. In 657014 recovery gave way to renewed tipping at scheduled stance onset.
 
 [A63](phase2-a63.md) measured first ground returns from 5 to 58 ms across leg medians. Prediction error fell by 49.7%, but 71.7% of matched forecast landings occurred at or after scheduled stance. Both interventions kept 15/16 upright. Forecast scored 104/135 reversals versus 112/135 with present lean.
+
+[A64](phase2-a64.md) held corrections through all 1,710 confirmed supports. Median matched foot shift reached 0.0728 mm, but two targeted legs remained airborne during the original fall. Load control kept 15/16 upright and achieved 102/135 reversals versus 112/135 for the original.
