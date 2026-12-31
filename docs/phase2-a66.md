@@ -1,0 +1,15 @@
+# A66 · What lifts the feet at restart?
+
+## Plan and pass criteria before analysis or simulation
+
+Use all 16 A57 recordings (657001–657016) with A56 walking, A54 steering, A59 Blend and the A65 original horizontal correction. Reproduce the original for 12 s within 1e−7 for poses, millisecond up and foot gaps. No vertical correction. Log thorax position and orientation, distal tarsus body origins, commanded and measured leg joints, foot clearances, adhesion and load every millisecond around 657014's 1550 ms restart (1250–1650 ms). Compare to the 15 stable original histories at the same elapsed times. Include actual restarts separately. No assumption that stable histories are in the same gait phase.
+
+Trace the left middle and right front feet from stop onset (1300 ms) through restart, scheduled swing onset (1560), prior decision (1580) and last upright sample (1613). Split signed clearance change exactly into thorax height, body rotation, leg motion relative to thorax and change in the offset from distal origin to lowest tarsal surface. Split the rotation × leg interaction equally using endpoint averages. Require reconstruction within 1e−7. Report largest joint excursions and timing of first gap >0.10 mm, vertical up <0.95 and height rise >0.10 mm relative to restart. Call a shared dominant contributor only if the same positive term explains ≥50% of each net rise from 1550 to 1580. This accounting is kinematic. It does not identify which force caused rotation.
+
+## Two earlier adjustments
+
+Compare original with two symmetric, hand-set interventions after each stopped-to-walking transition following prior walking. Leave first start unchanged. Half-lift scales only the swing lift component to 50% during the first 50 walking ms after restart, keeping stride and steering. Re-entry blends the resumed joint targets, including horizontal correction, from the frozen pose over the first 30 ms with smoothstep. Thereafter use normal targets. Keep phase, commanded adhesion, walking, turn filter and stops unchanged. No seed, odour timing, foot gap or future input to either rule. No external force. At most two low-priority workers.
+
+Require separate reporting for each rule. For mechanical rescue require 657014 and 657001 upright throughout, both target feet at least 0.10 mm closer to ground than original at 1580 ms, and either leg confirming A64 support during 1551–1613 ms (three consecutive tarsal samples with upward reaction minus commanded adhesion ≥10% body weight). Report first loss and both legs' support timing. Require no fewer correct reversals than original for steering preservation.
+
+For adoption require rescue, steering preservation and all ten A61 gates. Require 16/16 upright at 1 ms, ≥15/16 each upright pauses, physical recoveries, strong advances and correct initial turns, ≥110/135 reversals, ≥80% each direction, ≥36/48 late turns and ≥90% A56 median speed. Report A57 separately. Audit replay, phase, steering, restart timing, contacts and interventions. Reused development histories only. No retuning, default changes or follow-up. Stop after A66.
