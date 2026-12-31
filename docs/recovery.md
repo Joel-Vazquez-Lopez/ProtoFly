@@ -113,3 +113,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A57](phase2-a57.md) failed independent validation on longer, noisy histories. The sustained-drive rule increased median speed but produced 104/135 correct reversals versus 110/135 with the earlier walking rule. No A56 history passed every criterion. One body overturned. No default changes.
 
 [A58](phase2-a58.md) reproduced the overturn following a 100 ms walking burst during a turn. Omitting either half prevented the fall. Late errors also increased in stable histories, with poor overlap of walking and directional commands and misses despite correctly signed steering. Replaying individual turns from fresh posture halved the full-panel error gap but failed that criterion on stable histories.
+
+[A59](phase2-a59.md) tested blending steering during overlapping stance and adding a 10 ms gait-speed ramp. Blend improved late turns from 32 to 37 of 48, but both candidates overturned earlier in 657014. Ramp introduced another fall. Neither passed.
