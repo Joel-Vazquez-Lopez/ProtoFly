@@ -86,7 +86,7 @@ def verify(seed,h,f,archive,prior):
     return rows,feet,checks
 
 
-def compare(t,feet):
+def compare(t,feet,seed=711000):
     delivery,safety,pairs,summary = [],[],[],[]
     key = ["seed","epoch"]
     def section(arm,h):
@@ -117,7 +117,7 @@ def compare(t,feet):
     delivery = pd.DataFrame(delivery,columns="arm history leg n swing contact missing coverage passed".split())
     safety = pd.DataFrame(safety,columns="arm history min_up loss jump_ratio path_ratio support_ratio passed".split())
     pairs = pd.concat(pairs,ignore_index=True)
-    draws = np.random.default_rng(711000).integers(16,size=(10000,16))
+    draws = np.random.default_rng(seed).integers(16,size=(10000,16))
     groups = [np.flatnonzero(n0.index.get_level_values("seed")==s) for s in SEEDS]
     x = np.column_stack([pairs[pairs.arm==arm].yaw for arm in ACTIVE])
     estimates = np.array([np.median(x[np.concatenate([groups[k] for k in draw])],axis=0) for draw in draws])

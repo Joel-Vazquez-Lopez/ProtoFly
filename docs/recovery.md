@@ -161,3 +161,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A110](phase2-a110.md) measured joint configuration, foot placement and ground forces on 129 matched turns. Three of 48 features passed, one on each leg pair. Front-leg rightward torque was the clearest mechanical lead. No linked cause was established.
 
 [A111](phase2-a111.md) tested wider, narrower and mirrored lateral front-foot adjustments. All preserved balance. None reduced drift reliably. Left-front contact came after the pulse ended in every complete window, including unchanged walking.
+
+[A112](phase2-a112.md) used the same contact-triggered release rule on both feet. All delivery and stability checks passed. Narrowing gave the largest median drift reduction (0.26°), below target. No default change.

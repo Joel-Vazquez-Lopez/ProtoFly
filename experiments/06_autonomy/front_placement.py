@@ -66,7 +66,8 @@ class Placement(Trace):
                 self.out[f"{i}_state"] = self.snapshot()
             else:
                 np.testing.assert_array_equal(self.snapshot(),self.out[f"{i}_state"])
-            pattern = pulses(size,self.n,signs,self.plans)
+            pattern = (self.feedback_pattern(size,signs) if self.exp==112
+                       else pulses(size,self.n,signs,self.plans))
             self.tick = 0
             self.err = np.zeros(4)
             self.trace = np.zeros(((end-start)*50,6,19))
@@ -77,6 +78,8 @@ class Placement(Trace):
                 self.prepare = arm=="sham" and r.walking and w<2
                 if self.prepare:
                     self.swing = 0 if round(self.gait.tau/.05)%2 else 3
+                if self.exp==112:
+                    self.walk_now = r.walking
                 window(r,pulse=pattern[w] if r.walking and arm!="sham" else None)
                 w += int(r.walking)
             self.record = False
@@ -90,6 +93,8 @@ class Placement(Trace):
             compact = np.column_stack([contact,front[:,:,8],front[:,:,15].sum(1)/(10*self.weight),
                                         front[:,:,17].sum(1)/(10*self.weight)])
             key = f"{i}_{arm}_"
+            if self.exp==112 and arm!="sham":
+                self.out[key+"feedback"] = self.feedback
             self.out.update({key+"trace":compact,key+"checks":self.err,key+"sent":np.array(self.sent),
                              key+"poses":np.array(poses[i:end+1]),key+"control":np.array(control[i:end]),
                              key+"up":np.array(up[i*50:end*50+1])})
