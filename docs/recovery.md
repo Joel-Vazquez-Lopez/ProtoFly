@@ -151,3 +151,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A103](phase2-a103.md) found eight left misses despite positive steering and nonpositive walking yaw. [A104](phase2-a104.md) removed steering abruptly. [A105](phase2-a105.md) removed it smoothly and confirmed a rightward tendency across all 16 histories. Steering helped all eight selected left misses. The right-side interference result failed the smooth check.
 
 [A106](phase2-a106.md) compared neutral and inherited starts. Previous steering including the fade added a median 0.180 rad right across 129 paired turns. Both uninterrupted controls turned right during startup but fell below the sustained drift threshold. No controller change.
+
+[A107](phase2-a107.md) crossed starting history with the last 50 ms of steering. The state effect passed both comparisons, with positive medians in 15/16 histories. The fade effect dropped from 3.60° to 0.13° when the switch was smoothed. No controller change.

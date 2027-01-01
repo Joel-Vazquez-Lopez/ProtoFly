@@ -203,7 +203,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
 
             return initial, offsets, restore
 
-        if probe.exp in (98,104,105):
+        if probe.exp in (98,104,105,107):
             probe.setup(foot,gait,weight)
             i = 0
             while i < max(probe.ends.values()):

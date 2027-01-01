@@ -60,6 +60,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A103](docs/phase2-a103.md) traced steering to the gait. [A104](docs/phase2-a104.md) removed steering from matched starts. After [A105’s smooth fade](docs/phase2-a105.md), **all 16 histories had a rightward median turn**. Steering helped in eight selected left misses, but the fly still turned right. [A106](docs/phase2-a106.md) matched the walking and pause schedules from neutral starts. Previous steering, including the fade, added a median **10.3° of rightward rotation**. Uninterrupted walking showed a smaller drift after the first second.
 
+[A107](docs/phase2-a107.md) separated the fly’s starting state from the last 50 ms of steering. With smooth command changes, previous movement added **9.0° of rightward rotation** after steering ended. The final fade added 0.13°. Which part of the starting state carries the drift remains open.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
