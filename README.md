@@ -68,6 +68,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A112](docs/phase2-a112.md) held each adjustment until the foot sensed ground contact. The left foot landed 26–29 µm farther in the requested direction than with fixed release. All four patterns preserved balance, but the best median drift reduction was only 0.26° against a 2.86° target.
 
+[A113](docs/phase2-a113.md) traced the extra front-leg torque to changes in sideways ground force during stance. The force contribution was rightward in all 16 history medians and tracked the size of the drift. The fore–aft contact location contributed little directly. A causal intervention remains open.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

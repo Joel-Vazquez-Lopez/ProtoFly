@@ -163,3 +163,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A111](phase2-a111.md) tested wider, narrower and mirrored lateral front-foot adjustments. All preserved balance. None reduced drift reliably. Left-front contact came after the pulse ended in every complete window, including unchanged walking.
 
 [A112](phase2-a112.md) used the same contact-triggered release rule on both feet. All delivery and stability checks passed. Narrowing gave the largest median drift reduction (0.26°), below target. No default change.
+
+[A113](phase2-a113.md) split front-leg torque across 129 paired turns. Sideways force during shared stance dominated contact location and tracked yaw (ρ = 0.443). Unmatched stance opposed the excess. No controller change.

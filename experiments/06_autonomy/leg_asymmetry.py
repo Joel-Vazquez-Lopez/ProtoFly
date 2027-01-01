@@ -79,6 +79,8 @@ class Trace(Motion):
             a[3] += (c*y-s*x)*(c*f[0]+s*f[1])
             a[4] -= (c*x+s*y)*(c*f[1]-s*f[0])
             a[5] -= m[2]
+            if self.exp==113 and leg in (0,3):
+                self.contact(k,leg//3,gid,c*x+s*y,c*f[1]-s*f[0])
             if gid in self.tarsi:
                 a[6] = 1.
         if k%500==0:
@@ -110,6 +112,8 @@ class Trace(Motion):
         self.index,self.sent = 0,[]
         for r in rows[i:start]:
             window(r)
+        if self.exp==113:
+            self.begin((end-start)*500)
         self.tick = 0
         self.err = np.zeros(4)
         self.trace = np.zeros(((end-start)*50,6,len(FIELDS)))
