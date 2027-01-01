@@ -155,6 +155,17 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
         return first_jump
 
     rows = list(d.iloc[1:].itertuples())
+    if exp==106:
+        shifted = mode=="opposite"
+        if shifted:
+            gait.offset += np.pi
+            gait.leg_offset += np.pi
+        probe.setup(gait)
+        for r in rows:
+            window(r,shift=shifted)
+            probe.sample()
+        probe.finish(poses,up,control,events)
+        return
     if probe is not None:
         from copy import deepcopy
         mj = foot.mj

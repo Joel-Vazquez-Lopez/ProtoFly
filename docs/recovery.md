@@ -149,3 +149,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A100](phase2-a100.md) verified six-leg impulses against changes in angular momentum. No single leg passed the opposition criterion. [A101](phase2-a101.md) found shorter walking exposure in all 12 informative histories. [A102](phase2-a102.md) found useful steering during stops in 14 of 20 misses. Even crediting only favourable upstream stopped commands flipped just four command sums, all right. No controller change.
 
 [A103](phase2-a103.md) found eight left misses despite positive steering and nonpositive walking yaw. [A104](phase2-a104.md) removed steering abruptly. [A105](phase2-a105.md) removed it smoothly and confirmed a rightward tendency across all 16 histories. Steering helped all eight selected left misses. The right-side interference result failed the smooth check.
+
+[A106](phase2-a106.md) compared neutral and inherited starts. Previous steering including the fade added a median 0.180 rad right across 129 paired turns. Both uninterrupted controls turned right during startup but fell below the sustained drift threshold. No controller change.

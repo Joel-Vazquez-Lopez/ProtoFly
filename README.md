@@ -58,7 +58,7 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A100](docs/phase2-a100.md) measured the turning forces from all six legs. [A101](docs/phase2-a101.md) found that walk commands covered a median **80% of successful turns and 35% of misses**. [A102](docs/phase2-a102.md) found different problems on each side. Steering while walking already favoured left on 11 of 12 left misses, but favoured right on only 1 of 8 right misses.
 
-[A103](docs/phase2-a103.md) traced steering to the gait. [A104](docs/phase2-a104.md) removed steering from matched starts. After [A105’s smooth fade](docs/phase2-a105.md), **all 16 histories had a rightward median turn**. Steering helped in eight selected left misses, but the fly still turned right. The source of that drift remains open.
+[A103](docs/phase2-a103.md) traced steering to the gait. [A104](docs/phase2-a104.md) removed steering from matched starts. After [A105’s smooth fade](docs/phase2-a105.md), **all 16 histories had a rightward median turn**. Steering helped in eight selected left misses, but the fly still turned right. [A106](docs/phase2-a106.md) matched the walking and pause schedules from neutral starts. Previous steering, including the fade, added a median **10.3° of rightward rotation**. Uninterrupted walking showed a smaller drift after the first second.
 
 ## What one fly can do
 
