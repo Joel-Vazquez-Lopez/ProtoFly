@@ -1,0 +1,3 @@
+timing,min_up,clean,total,eligible,all_pairs,clean_pairs,larger
+early,0.8376718145429182,129,129,True,configuration,configuration,configuration
+late,0.8376718324158161,129,129,True,configuration,configuration,configuration

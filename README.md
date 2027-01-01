@@ -60,7 +60,7 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A103](docs/phase2-a103.md) traced steering to the gait. [A104](docs/phase2-a104.md) removed steering from matched starts. After [A105’s smooth fade](docs/phase2-a105.md), **all 16 histories had a rightward median turn**. Steering helped in eight selected left misses, but the fly still turned right. [A106](docs/phase2-a106.md) matched the walking and pause schedules from neutral starts. Previous steering, including the fade, added a median **10.3° of rightward rotation**. Uninterrupted walking showed a smaller drift after the first second.
 
-[A107](docs/phase2-a107.md) separated the fly’s starting state from the last 50 ms of steering. With smooth command changes, previous movement added **9.0° of rightward rotation** after steering ended. The final fade added 0.13°. Which part of the starting state carries the drift remains open.
+[A107](docs/phase2-a107.md) separated the fly’s starting state from the last 50 ms of steering. With smooth command changes, previous movement added **9.0° of rightward rotation** after steering ended. The final fade added 0.13°. [A108](docs/phase2-a108.md) exchanged body and leg velocities at identical gait phases. After steering ended, the fly’s retained configuration contributed **8.77°** of rightward rotation and transferred motion contributed **0.14°**. Posture, foot contact and controller state remain to be separated.
 
 ## What one fly can do
 
