@@ -58,6 +58,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A100](docs/phase2-a100.md) measured the turning forces from all six legs. [A101](docs/phase2-a101.md) found that walk commands covered a median **80% of successful turns and 35% of misses**. [A102](docs/phase2-a102.md) found different problems on each side. Steering while walking already favoured left on 11 of 12 left misses, but favoured right on only 1 of 8 right misses.
 
+[A103](docs/phase2-a103.md) traced steering to the gait. [A104](docs/phase2-a104.md) removed steering from matched starts. After [A105’s smooth fade](docs/phase2-a105.md), **all 16 histories had a rightward median turn**. Steering helped in eight selected left misses, but the fly still turned right. The source of that drift remains open.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

@@ -1,0 +1,11 @@
+test,side,hits,misses,histories,minimum,passed
+split,1,9,12,9,8,True
+split,-1,7,8,7,5,True
+ramp,1,2,12,2,6,False
+ramp,-1,0,8,0,4,False
+stop,1,1,12,1,6,False
+stop,-1,0,8,0,4,False
+restart,1,1,12,1,6,False
+restart,-1,0,8,0,4,False
+opposed,1,8,12,8,6,True
+opposed,-1,1,8,1,4,False

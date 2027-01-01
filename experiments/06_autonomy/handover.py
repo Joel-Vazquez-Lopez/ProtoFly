@@ -64,7 +64,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
     w, x, y, z = rotation()
     up.append(1-2*(x*x+y*y))
     sample()
-    def window(r, shift=False, blend=None, pulse=None):
+    def window(r, shift=False, blend=None, pulse=None, zero_turn=False):
         nonlocal ms, walking, turn, applied, prev, last, feet
         first_jump = 0.
         schedule = []
@@ -110,7 +110,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
             if r.walking:
                 u = smooth(min(1., (j+1)/duration))
                 applied = origin+(turn-origin)*u if j<duration else turn
-                sent = applied
+                sent = 0. if zero_turn else applied
                 if feedback is not None:
                     sent = decision(j,applied)
                     effective.append([applied,sent])
@@ -192,7 +192,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
 
             return initial, offsets, restore
 
-        if probe.exp==98:
+        if probe.exp in (98,104,105):
             probe.setup(foot,gait,weight)
             i = 0
             while i < max(probe.ends.values()):

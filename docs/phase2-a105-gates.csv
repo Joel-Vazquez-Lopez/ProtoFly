@@ -1,0 +1,4 @@
+test,n,hits,histories,effect,unstable,passed
+left_help,8,8,8,0.24165121944591472,0,True
+left_harm,8,0,0,0.24165121944591472,0,False
+right_harm,7,4,4,-0.20017579768459104,0,False
