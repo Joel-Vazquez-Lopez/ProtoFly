@@ -1,0 +1,15 @@
+# A107 · Inherited physical state or the last 50 ms of steering?
+
+## Plan and pass criteria before analysis or simulation
+
+Cross two physical histories with two steering waveforms. N starts from A106 walking with zero steering since warmup. H starts from the A81 steered history. The 0 waveform is zero throughout the branch. F is the exact steering recorded at the gait boundary during A105's fade, zero after the first 500 walking ticks. Use the same walk/stop schedule, gait phase, adhesion and support feedback. No cumulative interventions. Reuse H0 (A104), HF (A105) and N0 (A106), simulate NF from the restored N checkpoint and repeat N0 as a sham. Do not select by direction or outcome.
+
+Crossing commands can introduce a jump. Also simulate two smooth crossovers. For NF ease from zero to F, for H0 ease from F to zero. Use cubic smoothstep on walking ticks 1–100 (10 ms), then the assigned waveform exactly. HF and N0 remain unchanged. Repeat the original H trajectory for restoration checks. Two low-priority workers maximum.
+
+Verify checkpoints restored exactly within each history, H starts against A104/A105, N sham and H original poses, controls and 1 ms up against A106 and A81 within 1e−7. Require matching walking and gait time across arms, recorded gait inputs within 1e−10 of prescribed waveforms, and A106 post-window yaw and pair counts reproduced within 1e−7. Retain all 135 turns and score the same 129 with ≥100 ms walking after excluding the first 50 ms of walking from measured yaw. Right positive in radians. Report full yaw, minimum up and peak actuator target jumps. Require up ≥0.8 for interpretation. For each smooth crossover require median peak jump on the 133 exposed turns ≤1.25 times that of its native arm (HF or N0) and lower than the abrupt crossover in ≥90% of exposed turns. If smoothness fails, flag that comparison as unresolved.
+
+## Attribution
+
+Per turn compute state effects H0−N0 and HF−NF, fade effects NF−N0 and HF−H0, and interaction (HF−H0)−(NF−N0). Average the two state effects and the two fade effects separately. Verify their sum equals HF−N0. Report all four simple effects, the averages and interaction for exact and smooth comparisons. Smooth estimates include the history-specific 10 ms transition. They test sensitivity to the switch.
+
+For either average to count as a recurring rightward contribution require median ≥0.05 rad, positive medians on both cue sides and in ≥12/16 histories, in both comparisons. Apply symmetric criteria to leftward effects and interaction. Call one contribution larger only if it passes and the paired difference between averages in its favour meets the same criteria in both comparisons. Give 95% percentile intervals for pooled medians by resampling 16 whole histories 10,000 times with replacement, seed 707000. Report disagreements without changing criteria. Physical history includes posture, velocities, contacts and feedback memory. This does not isolate joint angles alone. No controller changes or independent validation claims.
