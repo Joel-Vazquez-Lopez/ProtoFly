@@ -64,6 +64,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A110](docs/phase2-a110.md) traced all six legs after steering ended. The front pair produced extra rightward torque. Middle-leg loading and hind-foot placement also tracked drift. No pair passed both geometry and force checks, so the cause remains open.
 
+[A111](docs/phase2-a111.md) tested four small front-foot adjustments. All preserved balance, but none reliably reduced drift. In the unchanged controls, the left front foot contacted the ground after the adjustment would have ended in all 214 complete left-front windows.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

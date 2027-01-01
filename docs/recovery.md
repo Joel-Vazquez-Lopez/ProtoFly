@@ -159,3 +159,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A109](phase2-a109.md) tested held targets and ongoing balance adjustments from identical physical checkpoints. Native targets matched at all 79 pauses. With both changes applied, 10.80° of median excess rotation remained. All four conditions stayed upright. No controller change.
 
 [A110](phase2-a110.md) measured joint configuration, foot placement and ground forces on 129 matched turns. Three of 48 features passed, one on each leg pair. Front-leg rightward torque was the clearest mechanical lead. No linked cause was established.
+
+[A111](phase2-a111.md) tested wider, narrower and mirrored lateral front-foot adjustments. All preserved balance. None reduced drift reliably. Left-front contact came after the pulse ended in every complete window, including unchanged walking.

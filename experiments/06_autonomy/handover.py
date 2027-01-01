@@ -146,7 +146,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
             sim.set_actuator_inputs(fly.name, ActuatorType.POSITION, angles)
             sim.set_leg_adhesion_states(fly.name, feet)
             sim.step()
-            if exp==110 and probe.record:
+            if exp in (110,111) and probe.record:
                 probe.read()
             if exp==108 and j<50:
                 probe.force()
@@ -211,7 +211,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
 
             return initial, offsets, restore
 
-        if probe.exp in (98,104,105,107,108,109,110):
+        if probe.exp in (98,104,105,107,108,109,110,111):
             probe.setup(foot,gait,weight)
             i = 0
             while i < max(probe.ends.values()):
