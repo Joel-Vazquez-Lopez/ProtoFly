@@ -62,6 +62,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A107](docs/phase2-a107.md) separated the fly’s starting state from the last 50 ms of steering. With smooth command changes, previous movement added **9.0° of rightward rotation** after steering ended. The final fade added 0.13°. [A108](docs/phase2-a108.md) exchanged body and leg velocities at identical gait phases. After steering ended, the fly’s retained configuration contributed **8.77°** of rightward rotation and transferred motion contributed **0.14°**. [A109](docs/phase2-a109.md) found identical held joint targets across 79 matched pauses. Disabling ongoing balance corrections increased rightward rotation in both histories. The cause of the extra drift remains open.
 
+[A110](docs/phase2-a110.md) traced all six legs after steering ended. The front pair produced extra rightward torque. Middle-leg loading and hind-foot placement also tracked drift. No pair passed both geometry and force checks, so the cause remains open.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.

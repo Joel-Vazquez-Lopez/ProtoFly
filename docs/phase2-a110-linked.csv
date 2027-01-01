@@ -1,0 +1,4 @@
+pair,geometry_leads,force_leads,moment,linked
+front,0,1,0.04373859166390481,False
+hind,1,0,-0.018020835435356375,False
+middle,0,1,-0.025456130357532303,False
