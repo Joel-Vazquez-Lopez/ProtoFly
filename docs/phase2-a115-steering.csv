@@ -1,0 +1,5 @@
+arm,side,turns,sham,correct,lost,gained,loss,passed
+shared,1,67,55,55,0,0,-0.023620051762124117,True
+shared,-1,68,60,59,1,0,0.0012043980992937353,True
+local,1,67,55,55,0,0,-0.02312320263947054,True
+local,-1,68,60,59,2,1,0.0105357628073115,True

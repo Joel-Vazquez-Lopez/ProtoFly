@@ -14,6 +14,7 @@ def request(force,contact,sign):
 
 class Reflex(Placement):
     exp = 114
+    arms = ARMS
 
     def setup(self,foot,gait,weight):
         super().setup(foot,gait,weight)
@@ -26,6 +27,10 @@ class Reflex(Placement):
             return step(dt,drive,turn)
         gait.action_step = log
 
+    def forces(self,ms):
+        row = self.trace[ms-1]
+        return [self.sign[leg]*row[leg,13]/(10*self.weight) for leg in self.legs]
+
     def adjust(self,angles,j):
         if not self.direction:
             return angles
@@ -36,8 +41,9 @@ class Reflex(Placement):
                 row = self.trace[ms-1]
                 c,s = self.d.xmat[self.th,[0,3]]
                 axis = np.array([-s,c,0])/np.hypot(c,s)
+                forces = self.forces(ms)
                 for k,leg in enumerate(self.legs):
-                    force = self.sign[leg]*row[leg,13]/(10*self.weight)
+                    force = forces[k]
                     x = request(force,row[leg,11],self.direction)
                     self.log[ms,k] = x
                     if x:
@@ -58,7 +64,8 @@ class Reflex(Placement):
         active = [k for k in range(i,end) if rows[k].walking]
         for h in (("H","S") if self.history=="H" else ("N",)):
             start = i if h=="S" else (active[0]+1 if len(active)>=2 else end)
-            for arm,self.direction in ARMS.items():
+            for arm,self.direction in self.arms.items():
+                self.arm = arm
                 if start==end and self.direction:
                     continue
                 restore()
@@ -66,7 +73,7 @@ class Reflex(Placement):
                 self.index,self.sent = 0,[]
                 for r in rows[i:start]:
                     window(r)
-                if arm=="yield":
+                if arm==next(iter(self.arms)):
                     initial = self.snapshot()
                 elif start<end:
                     np.testing.assert_array_equal(initial,self.snapshot())
@@ -84,7 +91,7 @@ class Reflex(Placement):
                 assert self.tick==10*len(self.walk)
                 if self.wave is not None:
                     np.testing.assert_array_equal(self.sent,self.wave)
-                if arm=="yield":
+                if arm==next(iter(self.arms)):
                     steering = self.sent
                 elif start<end:
                     np.testing.assert_array_equal(steering,self.sent)
@@ -105,8 +112,7 @@ class Reflex(Placement):
         # The last replay was the original unmodified trajectory.
 
 
-if __name__=="__main__":
-    seed = int(sys.argv[1])
+def run(seed,controller):
     assert seed in SEEDS
     for history in "NH":
         d = commands(seed,"memory")
@@ -114,6 +120,10 @@ if __name__=="__main__":
             d["target"] = 0.
             d["clear_turn"] = False
         output = {}
-        simulate(seed,"memory",114,d,probe=Reflex(seed,history,{},output))
+        simulate(seed,"memory",controller.exp,d,probe=controller(seed,history,{},output))
         for h in ("HS" if history=="H" else "N"):
-            np.savez_compressed(path(114,seed,h),**{k[2:]:v for k,v in output.items() if k.startswith(h+"_")})
+            np.savez_compressed(path(controller.exp,seed,h),**{k[2:]:v for k,v in output.items() if k.startswith(h+"_")})
+
+
+if __name__=="__main__":
+    run(int(sys.argv[1]),Reflex)

@@ -7,7 +7,7 @@ from front_placement_report import check, reference, schedule
 ACTIVE = ["yield","reverse"]
 
 
-def verify(seed,h,f,old,prior):
+def verify(seed,h,f,old,prior,arms=ARMS,rebuild=None):
     assert all(np.isfinite(v).all() for v in f.values())
     rows,validation = [],[]
     for j,(i,z,side,*_) in enumerate(schedule(seed)[1:-2],1):
@@ -36,7 +36,7 @@ def verify(seed,h,f,old,prior):
         if h!="S":
             ref = prior.loc[seed,j]
             assert ref.phase==phase and ref.side==side and len(ticks)==ref.walking_ms
-        for arm,sign in ARMS.items():
+        for arm,sign in arms.items():
             key = f"{i}_{arm}_"
             p,b,u,t,e = [f[key+k] for k in ("poses","control","up","trace","checks")]
             np.testing.assert_array_equal(b[:,[0,1,3]],c[:,[0,1,3]])
@@ -48,6 +48,8 @@ def verify(seed,h,f,old,prior):
             expected = np.zeros((len(t),2))
             valid = (walk[1:]&walk[:-1])[:,None] & (t[:-1,[0,3]]>0)
             expected[1:] = sign*np.clip(t[:-1,6:8]*.1,-.03,.03)*valid
+            if rebuild is not None:
+                expected = rebuild(t,walk,arm,seed,j,h)
             if sign:
                 check(f[key+"request"],expected,1e-12)
             validation.append([seed,j,h,arm,e[0]/e[1],e[3],e[4],np.count_nonzero(expected),
@@ -68,14 +70,14 @@ def verify(seed,h,f,old,prior):
     return rows,validation
 
 
-def compare(t):
+def compare(t,active=ACTIVE,seed=714000,require_advantage=True):
     safety,steering,pairs,gates = [],[],{},[]
     def section(arm,h):
         return t[(t.arm==arm)&(t.history==h)].set_index(["seed","epoch"]).sort_index()
     n0,h0,s0 = [section("sham",h) for h in "NHS"]
     assert len(n0)==len(h0)==129 and len(s0)==135
     assert n0.index.equals(h0.index)
-    for arm in ACTIVE:
+    for arm in active:
         n,b,s = [section(arm,h) for h in "NHS"]
         for h,g,base in zip("NHS",[n,b,s],[n0,h0,s0]):
             assert g.index.equals(base.index)
@@ -104,11 +106,11 @@ def compare(t):
         pairs[arm] = p
     safety = pd.DataFrame(safety,columns="arm history min_up loss jump path support forward passed".split())
     steering = pd.DataFrame(steering,columns="arm side turns sham correct lost gained loss passed".split())
-    draws = np.random.default_rng(714000).integers(16,size=(10000,16))
+    draws = np.random.default_rng(seed).integers(16,size=(10000,16))
     groups = [np.flatnonzero(n0.index.get_level_values("seed")==s) for s in SEEDS]
-    x = np.column_stack([pairs[a].yaw for a in ACTIVE])
+    x = np.column_stack([pairs[a].yaw for a in active])
     samples = [np.median(x[np.concatenate([groups[k] for k in draw])],axis=0) for draw in draws]
-    for arm,other,(lo,hi) in zip(ACTIVE,ACTIVE[::-1],np.percentile(samples,[1.25,98.75],axis=0).T):
+    for arm,other,(lo,hi) in zip(active,active[::-1],np.percentile(samples,[1.25,98.75],axis=0).T):
         g = pairs[arm]
         n,b = [section(arm,h) for h in "NH"]
         left,right = [g[g.side==side].yaw.median() for side in [1,-1]]
@@ -117,7 +119,8 @@ def compare(t):
         torque_pos = (g.groupby(level="seed").lateral.median()>0).sum()
         advantage = (g.yaw-pairs[other].yaw).median()
         torque_adv = (g.lateral-pairs[other].lateral).median()
-        drift = (g.yaw.median()>=.05 and min(left,right,p0,p1,lo,advantage,torque_adv)>0 and positives>=12
+        drift = (g.yaw.median()>=.05 and min(left,right,p0,p1,lo)>0
+                 and (not require_advantage or min(advantage,torque_adv)>0) and positives>=12
                  and g.H_yaw.median()>=.05 and b.yaw.abs().median()<h0.yaw.abs().median()
                  and n.yaw.abs().median()<=n0.yaw.abs().median()+.02)
         load = (min(g.N_load.median(),g.H_load.median(),g.lateral.median())>=.01
@@ -134,32 +137,32 @@ def compare(t):
     return dict(pairs=pd.concat(pairs.values()).reset_index(),safety=safety,steering=steering,gates=pd.DataFrame(gates))
 
 
-def analyze(archived):
+def analyze(archived,exp=114,base=BASE,verify_replay=verify,score=compare):
     rows,validation = [],[]
     prior = reference()
     for h in "NHS":
         name = "81-memory" if h=="S" else "110-"+h
         data = {s:{} for s in SEEDS}
         if archived:
-            with np.load(BASE+h+".npz") as f:
+            with np.load(base+h+".npz") as f:
                 for key in f.files:
                     s,k = key.split("_",1)
                     data[int(s)][k] = f[key]
         with np.load(f"docs/phase2-a{name}.npz") as old:
             for s in SEEDS:
                 if not archived:
-                    with np.load(path(114,s,h)) as f:
+                    with np.load(path(exp,s,h)) as f:
                         data[s] = dict(f)
-                a,b = verify(s,h,data[s],old,prior)
+                a,b = verify_replay(s,h,data[s],old,prior)
                 rows.extend(a)
                 validation.extend(b)
         if not archived:
-            np.savez_compressed(BASE+h+".npz",**{f"{s}_{k}":v for s in SEEDS for k,v in data[s].items()})
+            np.savez_compressed(base+h+".npz",**{f"{s}_{k}":v for s in SEEDS for k,v in data[s].items()})
     turns = pd.DataFrame(rows,columns=("seed epoch side phase history arm walking_ms yaw later min_up jump "
                                       "distance forward support load lateral front middle hind").split())
     checks = pd.DataFrame(validation,columns=("seed epoch history arm wrench_error force_error max_step "
                                               "requests saturated steering_ticks").split())
-    return dict(turns=turns,validation=checks,**compare(turns))
+    return dict(turns=turns,validation=checks,**score(turns))
 
 
 if __name__=="__main__":

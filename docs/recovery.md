@@ -167,3 +167,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A113](phase2-a113.md) split front-leg torque across 129 paired turns. Sideways force during shared stance dominated contact location and tracked yaw (ρ = 0.443). Unmatched stance opposed the excess. No controller change.
 
 [A114](phase2-a114.md) tested independent front-leg load feedback. Yielding reduced median drift by 0.45° (97.5% interval −0.20° to +1.03°). Both responses passed safety and steering tolerances. Neither passed load or drift criteria. No default change.
+
+[A115](phase2-a115.md) compared shared and independent 50 ms load memory. Median drift reductions were −0.003° and +0.376°. Both intervals included zero. Both controllers passed balance and steering tolerances but missed the load and drift targets. No default change.

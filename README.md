@@ -72,6 +72,8 @@ On the original development histories, [briefly retaining a motor burst](docs/ph
 
 [A114](docs/phase2-a114.md) let each front leg yield to sensed sideways pressure. Balance and steering stayed within tolerance, with two fewer correct right turns. Drift improved by a median 0.45° against a 2.86° target. The interval included zero.
 
+[A115](docs/phase2-a115.md) tested whether sharing recent loads between front legs improved control. Sharing changed commands on every eligible drift trial but produced essentially zero drift reduction. All flies stayed upright and 114/135 odour turns were correct, one fewer than sham.
+
 ## What one fly can do
 
 **8 of 10 runs reached food.** In eight-second trials, the simulated fly found the patch in all five runs with the source on the left and three of five with it on the right. Seven stayed after arrival. One left and returned. Activity in the feeding neuron MN9 rose three- to sixfold on food.
