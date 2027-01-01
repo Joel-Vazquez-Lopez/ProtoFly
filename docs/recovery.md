@@ -165,3 +165,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A112](phase2-a112.md) used the same contact-triggered release rule on both feet. All delivery and stability checks passed. Narrowing gave the largest median drift reduction (0.26°), below target. No default change.
 
 [A113](phase2-a113.md) split front-leg torque across 129 paired turns. Sideways force during shared stance dominated contact location and tracked yaw (ρ = 0.443). Unmatched stance opposed the excess. No controller change.
+
+[A114](phase2-a114.md) tested independent front-leg load feedback. Yielding reduced median drift by 0.45° (97.5% interval −0.20° to +1.03°). Both responses passed safety and steering tolerances. Neither passed load or drift criteria. No default change.

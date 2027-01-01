@@ -1,0 +1,5 @@
+arm,side,turns,sham,correct,lost,gained,loss,passed
+yield,1,67,55,55,0,0,-0.027612969034462864,True
+yield,-1,68,60,58,2,0,0.005717643221388347,True
+reverse,1,67,55,52,3,0,0.031701789263694824,True
+reverse,-1,68,60,60,0,0,-0.0029065639271963484,True

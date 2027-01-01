@@ -135,6 +135,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
                         gains[ms+1, leg] = gain
                 if pulse is not None:
                     angles = angles + pulse[j]
+                if exp==114 and probe.record:
+                    angles = probe.adjust(angles,j)
                 jump = max(jump, np.max(np.abs(angles-last)))
                 if j==0:
                     first_jump = jump
@@ -146,7 +148,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
             sim.set_actuator_inputs(fly.name, ActuatorType.POSITION, angles)
             sim.set_leg_adhesion_states(fly.name, feet)
             sim.step()
-            if exp in (110,111,112,113) and probe.record:
+            if exp in (110,111,112,113,114) and probe.record:
                 probe.read()
             if exp==108 and j<50:
                 probe.force()
@@ -211,7 +213,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
 
             return initial, offsets, restore
 
-        if probe.exp in (98,104,105,107,108,109,110,111,112,113):
+        if probe.exp in (98,104,105,107,108,109,110,111,112,113,114):
             probe.setup(foot,gait,weight)
             i = 0
             while i < max(probe.ends.values()):
