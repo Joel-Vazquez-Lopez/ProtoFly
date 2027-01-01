@@ -128,6 +128,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
                     step = (j%10+1)/10
                     t = age+step
                     gain = smooth(min(1., t/5, (30-t)/5))
+                    if exp==109 and probe.monitor:
+                        gain = probe.balance(gain,offset)
                     angles[ix] += gain*offset
                     if j%10==9:
                         gains[ms+1, leg] = gain
@@ -138,6 +140,8 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
                     first_jump = jump
             else:
                 angles, feet = last, np.ones(6)
+            if exp==109 and probe.monitor:
+                angles = probe.target(j,angles,last,r.walking)
             last = angles
             sim.set_actuator_inputs(fly.name, ActuatorType.POSITION, angles)
             sim.set_leg_adhesion_states(fly.name, feet)
@@ -205,7 +209,7 @@ def simulate(seed, mode, exp=68, commands=None, feedback=None, probe=None, obser
 
             return initial, offsets, restore
 
-        if probe.exp in (98,104,105,107,108):
+        if probe.exp in (98,104,105,107,108,109):
             probe.setup(foot,gait,weight)
             i = 0
             while i < max(probe.ends.values()):

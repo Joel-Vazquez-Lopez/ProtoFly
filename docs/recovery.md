@@ -155,3 +155,5 @@ for order in a39 a42; do "$py" "$p/signal_trace.py" "$order"; done
 [A107](phase2-a107.md) crossed starting history with the last 50 ms of steering. The state effect passed both comparisons, with positive medians in 15/16 histories. The fade effect dropped from 3.60° to 0.13° when the switch was smoothed. No controller change.
 
 [A108](phase2-a108.md) exchanged all body and joint velocities between matched gait phases. Retained configuration dominated at reversal and after 50 ms of walking. All 516 swaps passed the impact checks. Physical posture and retained controller state remain bundled.
+
+[A109](phase2-a109.md) tested held targets and ongoing balance adjustments from identical physical checkpoints. Native targets matched at all 79 pauses. With both changes applied, 10.80° of median excess rotation remained. All four conditions stayed upright. No controller change.
